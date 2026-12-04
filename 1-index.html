@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV Gulf</title>
+<style>
+:root{--c:#0f4c81}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef2f7;color:#1b2430}
+.hero{background:linear-gradient(135deg,#0f4c81,#1f8a5b);color:#fff;padding:26px 20px;text-align:center;position:relative}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;opacity:.9;font-size:14px}
+.lang{position:absolute;top:14px;inset-inline-start:16px;background:#fff;color:#0f4c81;border:0;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+.badges{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.badges span{background:#ffffff26;border-radius:20px;padding:4px 12px;font-size:12px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1280px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0001}
+.sec{border:1px solid #dde4ee;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.sec>h2{margin:0;font-size:15px;background:#f1f5fa;color:#0f4c81;padding:10px 12px}
+.sb{padding:10px 12px}
+label{display:block;font-size:12px;margin:8px 0 3px;color:#556}
+input,textarea,select{width:100%;padding:8px;border:1px solid #c3ccda;border-radius:6px;font:inherit;font-size:14px}textarea{min-height:64px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{border:1px dashed #b9c4d6;border-radius:8px;padding:8px;margin-bottom:8px;position:relative}
+button{font-family:inherit}.add{background:#e8f3ee;color:#1f8a5b;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.del{position:absolute;top:4px;inset-inline-end:4px;background:#fde8e8;color:#b00;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.main{background:#1f8a5b;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #aab;cursor:pointer;padding:0}
+.tip{background:#fff7e0;border-radius:8px;padding:8px 10px;font-size:12px;margin-top:8px}
+.score{background:#eaf6ef;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+#cv{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#111;background:#fff;padding:26px;border:1px solid #e3e8f0;min-height:700px;direction:ltr;text-align:left}
+#cv h1{font-size:25px;margin:0;color:var(--c)}#cv h3{font-size:13px;letter-spacing:.5px;color:var(--c);border-bottom:2px solid var(--c);margin:14px 0 5px;text-transform:uppercase}
+#cv ul{margin:3px 0;padding-left:18px}.sub{color:#333}.hd{display:flex;justify-content:space-between}
+@page{size:A4;margin:10mm}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#cv{padding:8mm;min-height:0}.hero,.form,.bar,.score,.tip{display:none}body{background:#fff}.wrap{display:block;padding:0}.card{box-shadow:none;padding:0}#cv{border:0}}
+</style></head><body>
+<div class="hero"><button class="lang" onclick="tog()">English</button><h1 id="h1">منشئ السي في للخليج</h1><p id="h2">سي في نظيف ومتوافق مع أنظمة ATS في دقايق، ببياناتك أنت</p>
+<div class="badges"><span id="b1">✔ عمود واحد</span><span id="b2">✔ بدون صور أو جداول</span><span id="b3">✔ عربي وإنجليزي</span><span id="b4">✔ مجاني</span></div></div>
+<div class="wrap"><div class="card form" id="form"></div>
+<div class="card"><div class="bar"><button class="main" id="pb" onclick="print()">تحميل PDF</button><span id="cl">اللون:</span>
+<button class="sw" style="background:#0f4c81" onclick="col('#0f4c81')"></button><button class="sw" style="background:#1f8a5b" onclick="col('#1f8a5b')"></button><button class="sw" style="background:#222" onclick="col('#222')"></button><button class="sw" style="background:#8a1f4c" onclick="col('#8a1f4c')"></button></div>
+<div class="score" id="score"></div><div id="cv"></div></div></div>
+<script>
+let en=false;const $=i=>document.getElementById(i);
+const L={ar:{personal:"البيانات الشخصية",name:"الاسم الكامل",title:"المسمى الوظيفي",email:"الإيميل",phone:"الموبايل",city:"المدينة / الدولة",nat:"الجنسية",link:"لينكدإن (اختياري)",summary:"نبذة مختصرة",exp:"الخبرة العملية",role:"الوظيفة",co:"الشركة",from:"من",to:"إلى",bul:"الإنجازات (كل سطر نقطة)",edu:"التعليم",deg:"الدرجة / التخصص",uni:"الجامعة / المعهد",yr:"السنة",skills:"المهارات",tech:"مهارات تقنية ومهنية (بفاصلة)",soft:"مهارات شخصية (بفاصلة)",tools:"البرامج والأدوات (بفاصلة)",langs:"اللغات",lang:"اللغة",lvl:"المستوى",certs:"الشهادات والكورسات (كل سطر شهادة)",add:"+ إضافة",pb:"تحميل PDF",h1:"منشئ السي في للخليج",h2:"سي في نظيف ومتوافق مع أنظمة ATS في دقايق، ببياناتك أنت",cl:"اللون:",tip:"نصيحة: اكتب نقاط الخبرة بأرقام لو تقدر، واستخدم كلمات من إعلان الوظيفة. الأمثلة هنا مجرد شكل، اكتب بياناتك الحقيقية.",btn:"English",lv:["أساسي","متوسط","جيد جدًا","طلاقة","لغة أم"]},
+en:{personal:"Personal details",name:"Full name",title:"Job title",email:"Email",phone:"Phone",city:"City / Country",nat:"Nationality",link:"LinkedIn (optional)",summary:"Summary",exp:"Work experience",role:"Role",co:"Company",from:"From",to:"To",bul:"Achievements (one bullet per line)",edu:"Education",deg:"Degree / Major",uni:"University / Institute",yr:"Year",skills:"Skills",tech:"Technical and professional skills (comma)",soft:"Soft skills (comma)",tools:"Software and tools (comma)",langs:"Languages",lang:"Language",lvl:"Level",certs:"Certifications and courses (one per line)",add:"+ Add",pb:"Download PDF",h1:"Gulf CV Builder",h2:"A clean, ATS-friendly CV in minutes, built from your own details",cl:"Color:",tip:"Tip: use numbers in your bullets when you can, and reuse keywords from the job ad. The sample text is a placeholder: enter your real details.",btn:"العربية",lv:["Basic","Intermediate","Advanced","Fluent","Native"]}};
+const lvEn=["Basic","Intermediate","Advanced","Fluent","Native"];
+let S={name:"",title:"",email:"",phone:"",city:"",nat:"",link:"",summary:"",exp:[{role:"",co:"",from:"",to:"",bul:""}],edu:[{deg:"",uni:"",yr:""}],tech:"",soft:"",tools:"",langs:[{lang:"",lvl:2}],certs:""};
+const PH={name:"Your Name",title:"Customer Experience Analyst",email:"name@email.com",phone:"+971 5X XXX XXXX",city:"Dubai, UAE",nat:"Your nationality",link:"linkedin.com/in/your-name",summary:"Short summary of your experience and strengths",role:"Team Leader",co:"Company name",from:"2018",to:"Present",bul:"Led a team handling customer queries",deg:"Bachelor's Degree",uni:"University",yr:"Year",tech:"Billing Analysis, Reporting, Process Improvement",soft:"Leadership, Communication",tools:"Excel, PowerPoint, Power BI",lang:"Arabic",certs:"Course or certificate name"};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function f(k,lbl,v,i,key,ta){const a=i===undefined?`S.${k}`:`S.${k}[${i}].${key}`;const p=esc(PH[key||k]||"");const h=ta?`<textarea placeholder="${p}" oninput="${a}=this.value;r()">${esc(v)}</textarea>`:`<input placeholder="${p}" value="${esc(v)}" oninput="${a}=this.value;r()">`;return `<div><label>${lbl}</label>${h}</div>`}
+function build(){const t=L[en?"en":"ar"];let h="";
+h+=`<div class="sec"><h2>${t.personal}</h2><div class="sb"><div class="row">${f("name",t.name,S.name)}${f("title",t.title,S.title)}${f("email",t.email,S.email)}${f("phone",t.phone,S.phone)}${f("city",t.city,S.city)}${f("nat",t.nat,S.nat)}</div>${f("link",t.link,S.link)}${f("summary",t.summary,S.summary,undefined,0,1)}</div></div>`;
+h+=`<div class="sec"><h2>${t.exp}</h2><div class="sb">`+S.exp.map((x,i)=>`<div class="item"><button class="del" onclick="S.exp.splice(${i},1);build()">×</button><div class="row">${f("exp",t.role,x.role,i,"role")}${f("exp",t.co,x.co,i,"co")}${f("exp",t.from,x.from,i,"from")}${f("exp",t.to,x.to,i,"to")}</div>${f("exp",t.bul,x.bul,i,"bul",1)}</div>`).join("")+`<button class="add" onclick="S.exp.push({role:'',co:'',from:'',to:'',bul:''});build()">${t.add}</button></div></div>`;
+h+=`<div class="sec"><h2>${t.edu}</h2><div class="sb">`+S.edu.map((x,i)=>`<div class="item"><button class="del" onclick="S.edu.splice(${i},1);build()">×</button><div class="row">${f("edu",t.deg,x.deg,i,"deg")}${f("edu",t.uni,x.uni,i,"uni")}${f("edu",t.yr,x.yr,i,"yr")}</div></div>`).join("")+`<button class="add" onclick="S.edu.push({deg:'',uni:'',yr:''});build()">${t.add}</button></div></div>`;
+h+=`<div class="sec"><h2>${t.skills}</h2><div class="sb">${f("tech",t.tech,S.tech,undefined,0,1)}${f("tools",t.tools,S.tools,undefined,0,1)}${f("soft",t.soft,S.soft,undefined,0,1)}</div></div>`;
+h+=`<div class="sec"><h2>${t.langs}</h2><div class="sb">`+S.langs.map((x,i)=>`<div class="item"><button class="del" onclick="S.langs.splice(${i},1);build()">×</button><div class="row">${f("langs",t.lang,x.lang,i,"lang")}<div><label>${t.lvl}</label><select onchange="S.langs[${i}].lvl=+this.value;r()">${t.lv.map((n,j)=>`<option value="${j}" ${x.lvl==j?"selected":""}>${n}</option>`).join("")}</select></div></div></div>`).join("")+`<button class="add" onclick="S.langs.push({lang:'',lvl:2});build()">${t.add}</button></div></div>`;
+h+=`<div class="sec"><h2>${t.certs}</h2><div class="sb">${f("certs","",S.certs,undefined,0,1)}</div></div><div class="tip">${t.tip}</div>`;
+$("form").innerHTML=h;$("pb").textContent=t.pb;$("h1").textContent=t.h1;$("h2").textContent=t.h2;$("cl").textContent=t.cl;document.querySelector(".lang").textContent=t.btn;
+$("b1").textContent=en?"✔ Single column":"✔ عمود واحد";$("b2").textContent=en?"✔ No photos or tables":"✔ بدون صور أو جداول";$("b3").textContent=en?"✔ Arabic and English":"✔ عربي وإنجليزي";$("b4").textContent=en?"✔ Free":"✔ مجاني";r()}
+function list(s){return s.split(/[,\n،]/).map(x=>x.trim()).filter(Boolean)}
+function r(){const c=[S.email,S.phone,S.city,S.nat&&("Nationality: "+S.nat),S.link].filter(Boolean).map(esc).join(" | ");
+let h=`<h1>${S.name?esc(S.name):`<span style="color:#aaa">${en?"Your Name":"اسمك هنا"}</span>`}</h1><div class="sub"><b>${esc(S.title)}</b></div><div class="sub">${c}</div>`;
+if(S.summary)h+=`<h3>Professional Summary</h3><div>${esc(S.summary)}</div>`;
+const ex=S.exp.filter(x=>x.role||x.co||x.bul);if(ex.length){h+=`<h3>Work Experience</h3>`;ex.forEach(x=>{h+=`<div class="hd"><b>${esc(x.role)}${x.co?", "+esc(x.co):""}</b><span>${esc(x.from)}${x.to?" - "+esc(x.to):""}</span></div>`;const b=x.bul.split("\n").map(s=>s.trim()).filter(Boolean);if(b.length)h+="<ul>"+b.map(s=>`<li>${esc(s)}</li>`).join("")+"</ul>"})}
+const ed=S.edu.filter(x=>x.deg||x.uni);if(ed.length){h+=`<h3>Education</h3>`;ed.forEach(x=>h+=`<div class="hd"><span><b>${esc(x.deg)}</b>${x.uni?", "+esc(x.uni):""}</span><span>${esc(x.yr)}</span></div>`)}
+const sk=[["Professional Skills",S.tech],["Software and Tools",S.tools],["Soft Skills",S.soft]].filter(a=>list(a[1]).length);
+if(sk.length){h+=`<h3>Skills</h3>`;sk.forEach(a=>h+=`<div><b>${a[0]}:</b> ${list(a[1]).map(esc).join(", ")}</div>`)}
+if(S.langs.some(x=>x.lang)){h+=`<h3>Languages</h3><div>`+S.langs.filter(x=>x.lang).map(x=>`${esc(x.lang)} (${lvEn[x.lvl]})`).join(" | ")+`</div>`}
+const ce=list(S.certs.replace(/,/g,"\n"));if(ce.length)h+=`<h3>Certifications</h3><ul>`+ce.map(s=>`<li>${esc(s)}</li>`).join("")+`</ul>`;
+$("cv").innerHTML=h;
+let p=0,m=[];[S.name,S.email,S.phone,S.summary].forEach(x=>x&&p++);p+=ex.length?2:0;p+=ed.length?1:0;p+=list(S.tech+","+S.tools).length>=5?1:0;p+=S.langs.some(x=>x.lang)?1:0;
+$("score").textContent=(en?"Completeness: ":"اكتمال السي في: ")+Math.round(p/10*100)+"%  "+(en?"| ATS check: single column, standard headings, no images or tables ✔":"| فحص ATS: عمود واحد، عناوين قياسية، بدون صور أو جداول ✔")}
+function col(c){document.documentElement.style.setProperty("--c",c)}
+function tog(){en=!en;document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";build()}
+build();if(location.hash=="#en")tog();
+</script><script data-goatcounter="https://gulfcvbuilder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>document.getElementById("pb").addEventListener("click",function(){try{window.goatcounter.count({path:"download-pdf",title:"Download PDF click",event:true})}catch(e){}})</script></body></html>
