@@ -26,7 +26,8 @@ button{font-family:inherit}.add{background:#e8f3ee;color:#1f8a5b;border:0;border
 #cv{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.5;color:#111;background:#fff;padding:26px;border:1px solid #e3e8f0;min-height:700px;direction:ltr;text-align:left}
 #cv h1{font-size:25px;margin:0;color:var(--c)}#cv h3{font-size:13px;letter-spacing:.5px;color:var(--c);border-bottom:2px solid var(--c);margin:14px 0 5px;text-transform:uppercase}
 #cv ul{margin:3px 0;padding-left:18px}.sub{color:#333}.hd{display:flex;justify-content:space-between}
-@page{size:A4;margin:10mm}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#cv{padding:8mm;min-height:0}.hero,.form,.bar,.score,.tip{display:none}body{background:#fff}.wrap{display:block;padding:0}.card{box-shadow:none;padding:0}#cv{border:0}}
+@page{size:A4;margin:10mm}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#cv{padding:8mm;min-height:0}.hero,.form,.bar,.score,.tip,.priv{display:none}body{background:#fff}.wrap{display:block;padding:0}.card{box-shadow:none;padding:0}#cv{border:0}}
+.priv{max-width:1280px;margin:0 auto;padding:4px 20px 24px;font-size:12px;color:#556;text-align:center}
 </style></head><body>
 <div class="hero"><button class="lang" onclick="tog()">English</button><h1 id="h1">منشئ السي في للخليج</h1><p id="h2">سي في نظيف ومتوافق مع أنظمة ATS في دقايق، ببياناتك أنت</p>
 <div class="badges"><span id="b1">✔ عمود واحد</span><span id="b2">✔ بدون صور أو جداول</span><span id="b3">✔ عربي وإنجليزي</span><span id="b4">✔ مجاني</span></div></div>
@@ -34,6 +35,7 @@ button{font-family:inherit}.add{background:#e8f3ee;color:#1f8a5b;border:0;border
 <div class="card"><div class="bar"><button class="main" id="pb" onclick="print()">تحميل PDF</button><span id="cl">اللون:</span>
 <button class="sw" style="background:#0f4c81" onclick="col('#0f4c81')"></button><button class="sw" style="background:#1f8a5b" onclick="col('#1f8a5b')"></button><button class="sw" style="background:#222" onclick="col('#222')"></button><button class="sw" style="background:#8a1f4c" onclick="col('#8a1f4c')"></button></div>
 <div class="score" id="score"></div><div id="cv"></div></div></div>
+<p class="priv" id="priv"></p>
 <script>
 let en=false;const $=i=>document.getElementById(i);
 const L={ar:{personal:"البيانات الشخصية",name:"الاسم الكامل",title:"المسمى الوظيفي",email:"الإيميل",phone:"الموبايل",city:"المدينة / الدولة",nat:"الجنسية",link:"لينكدإن (اختياري)",summary:"نبذة مختصرة",exp:"الخبرة العملية",role:"الوظيفة",co:"الشركة",from:"من",to:"إلى",bul:"الإنجازات (كل سطر نقطة)",edu:"التعليم",deg:"الدرجة / التخصص",uni:"الجامعة / المعهد",yr:"السنة",skills:"المهارات",tech:"مهارات تقنية ومهنية (بفاصلة)",soft:"مهارات شخصية (بفاصلة)",tools:"البرامج والأدوات (بفاصلة)",langs:"اللغات",lang:"اللغة",lvl:"المستوى",certs:"الشهادات والكورسات (كل سطر شهادة)",add:"+ إضافة",pb:"تحميل PDF",h1:"منشئ السي في للخليج",h2:"سي في نظيف ومتوافق مع أنظمة ATS في دقايق، ببياناتك أنت",cl:"اللون:",tip:"نصيحة: اكتب نقاط الخبرة بأرقام لو تقدر، واستخدم كلمات من إعلان الوظيفة. الأمثلة هنا مجرد شكل، اكتب بياناتك الحقيقية.",btn:"English",lv:["أساسي","متوسط","جيد جدًا","طلاقة","لغة أم"]},
@@ -51,7 +53,7 @@ h+=`<div class="sec"><h2>${t.skills}</h2><div class="sb">${f("tech",t.tech,S.tec
 h+=`<div class="sec"><h2>${t.langs}</h2><div class="sb">`+S.langs.map((x,i)=>`<div class="item"><button class="del" onclick="S.langs.splice(${i},1);build()">×</button><div class="row">${f("langs",t.lang,x.lang,i,"lang")}<div><label>${t.lvl}</label><select onchange="S.langs[${i}].lvl=+this.value;r()">${t.lv.map((n,j)=>`<option value="${j}" ${x.lvl==j?"selected":""}>${n}</option>`).join("")}</select></div></div></div>`).join("")+`<button class="add" onclick="S.langs.push({lang:'',lvl:2});build()">${t.add}</button></div></div>`;
 h+=`<div class="sec"><h2>${t.certs}</h2><div class="sb">${f("certs","",S.certs,undefined,0,1)}</div></div><div class="tip">${t.tip}</div>`;
 $("form").innerHTML=h;$("pb").textContent=t.pb;$("h1").textContent=t.h1;$("h2").textContent=t.h2;$("cl").textContent=t.cl;document.querySelector(".lang").textContent=t.btn;
-$("b1").textContent=en?"✔ Single column":"✔ عمود واحد";$("b2").textContent=en?"✔ No photos or tables":"✔ بدون صور أو جداول";$("b3").textContent=en?"✔ Arabic and English":"✔ عربي وإنجليزي";$("b4").textContent=en?"✔ Free":"✔ مجاني";r()}
+$("b1").textContent=en?"✔ Single column":"✔ عمود واحد";$("b2").textContent=en?"✔ No photos or tables":"✔ بدون صور أو جداول";$("b3").textContent=en?"✔ Arabic and English":"✔ عربي وإنجليزي";$("b4").textContent=en?"✔ Free":"✔ مجاني";$("priv").textContent=en?"Your CV details stay in your browser and are not sent to us. The site uses simple aggregate analytics (visit counts, country, browser type) and counts clicks on the Download PDF button.":"بيانات السي في بتفضل في متصفحك ومبتتبعتش لينا. الموقع بيستخدم إحصائيات عامة بسيطة (عدد الزيارات والبلد ونوع المتصفح) وبيحسب ضغطات زر تحميل PDF.";r()}
 function list(s){return s.split(/[,\n،]/).map(x=>x.trim()).filter(Boolean)}
 function r(){const c=[S.email,S.phone,S.city,S.nat&&("Nationality: "+S.nat),S.link].filter(Boolean).map(esc).join(" | ");
 let h=`<h1>${S.name?esc(S.name):`<span style="color:#aaa">${en?"Your Name":"اسمك هنا"}</span>`}</h1><div class="sub"><b>${esc(S.title)}</b></div><div class="sub">${c}</div>`;
@@ -63,7 +65,7 @@ if(sk.length){h+=`<h3>Skills</h3>`;sk.forEach(a=>h+=`<div><b>${a[0]}:</b> ${list
 if(S.langs.some(x=>x.lang)){h+=`<h3>Languages</h3><div>`+S.langs.filter(x=>x.lang).map(x=>`${esc(x.lang)} (${lvEn[x.lvl]})`).join(" | ")+`</div>`}
 const ce=list(S.certs.replace(/,/g,"\n"));if(ce.length)h+=`<h3>Certifications</h3><ul>`+ce.map(s=>`<li>${esc(s)}</li>`).join("")+`</ul>`;
 $("cv").innerHTML=h;
-let p=0,m=[];[S.name,S.email,S.phone,S.summary].forEach(x=>x&&p++);p+=ex.length?2:0;p+=ed.length?1:0;p+=list(S.tech+","+S.tools).length>=5?1:0;p+=S.langs.some(x=>x.lang)?1:0;
+let p=0,m=[];[S.name,S.title,S.email,S.phone,S.summary].forEach(x=>x&&p++);p+=ex.length?2:0;p+=ed.length?1:0;p+=list(S.tech+","+S.tools).length>=5?1:0;p+=S.langs.some(x=>x.lang)?1:0;
 $("score").textContent=(en?"Completeness: ":"اكتمال السي في: ")+Math.round(p/10*100)+"%  "+(en?"| ATS check: single column, standard headings, no images or tables ✔":"| فحص ATS: عمود واحد، عناوين قياسية، بدون صور أو جداول ✔")}
 function col(c){document.documentElement.style.setProperty("--c",c)}
 function tog(){en=!en;document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";build()}
