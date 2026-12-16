@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد فواتير مجاني | Free Invoice Generator</title>
+<meta name="description" content="اعمل فاتورة احترافية مجانًا بالعربي أو الإنجليزي وحمّلها PDF، من غير تسجيل.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
+  main { max-width:520px; margin:0 auto; padding:36px 18px 48px; }
+  h1 { font-size:24px; text-align:center; margin:0 0 6px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 20px; font-size:15px; }
+  #langBtn { display:block; margin:0 auto 16px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+  label { display:block; margin:16px 0 6px; font-size:15px; }
+  input, select, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; font-family:inherit; }
+  .row2 { display:flex; gap:10px; }
+  .row2 > div { flex:1; }
+  .item { background:#16294d; border:1px solid #2b4470; border-radius:14px; padding:14px; margin-top:14px; }
+  .item .row2 { margin-top:10px; }
+  .item label { margin-top:0; font-size:13px; color:#c9d6f2; }
+  .removeBtn { width:100%; margin-top:12px; padding:9px; border:1px solid #7a3b3b; border-radius:10px; background:transparent; color:#ffb3b3; font-size:14px; cursor:pointer; }
+  #addBtn { width:100%; margin-top:14px; padding:12px; border:1px dashed #3d5a8f; border-radius:12px; background:transparent; color:#ffd9a8; font-size:16px; cursor:pointer; }
+  #printBtn { width:100%; margin-top:22px; padding:14px; border:0; border-radius:12px; background:#e8730c; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+  #preview { margin-top:26px; background:#fff; color:#12233f; border-radius:16px; padding:22px; line-height:1.7; }
+  #preview h2 { margin:0 0 4px; font-size:22px; }
+  #preview .meta { color:#4a5a75; font-size:14px; margin-bottom:14px; }
+  #preview table { width:100%; border-collapse:collapse; font-size:15px; }
+  #preview th, #preview td { padding:8px 6px; border-bottom:1px solid #e2e8f2; text-align:start; }
+  #preview th { color:#4a5a75; font-size:13px; }
+  #preview td.num, #preview th.num { text-align:end; }
+  #preview .totals { margin-top:14px; font-size:16px; }
+  #preview .totals div { display:flex; justify-content:space-between; padding:4px 0; }
+  #preview .totals .grand { font-weight:800; font-size:18px; color:#c2540a; border-top:2px solid #e2e8f2; margin-top:6px; padding-top:10px; }
+  #preview .notes { margin-top:14px; color:#4a5a75; font-size:14px; white-space:pre-wrap; }
+  .note { color:#8fa3c8; font-size:13px; margin-top:20px; line-height:1.7; }
+  a { color:#ffd9a8; }
+  @media print {
+    body { background:#fff; }
+    main { max-width:none; padding:0; }
+    #langBtn, h1, p.sub, #form, #printBtn, .note { display:none !important; }
+    #preview { margin:0; border-radius:0; padding:10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button id="langBtn" onclick="toggleLang()">English</button>
+  <h1 data-ar="🧾 مولد فواتير مجاني" data-en="🧾 Free Invoice Generator">🧾 مولد فواتير مجاني</h1>
+  <p class="sub" data-ar="اعمل فاتورة احترافية وحمّلها PDF، من غير تسجيل" data-en="Create a professional invoice and save it as PDF, no signup needed">اعمل فاتورة احترافية وحمّلها PDF، من غير تسجيل</p>
+
+  <div id="form">
+    <label data-ar="اسمك / اسم شركتك" data-en="Your name / company name">اسمك / اسم شركتك</label>
+    <input type="text" id="seller" data-ph-ar="مثال: أحمد محمد" data-ph-en="e.g. Ahmed Mohamed" placeholder="مثال: أحمد محمد" oninput="render()">
+    <label data-ar="اسم العميل" data-en="Client name">اسم العميل</label>
+    <input type="text" id="client" data-ph-ar="مثال: شركة النور" data-ph-en="e.g. Al Noor Company" placeholder="مثال: شركة النور" oninput="render()">
+    <div class="row2">
+      <div>
+        <label data-ar="رقم الفاتورة" data-en="Invoice number">رقم الفاتورة</label>
+        <input type="text" id="invNo" value="001" oninput="render()">
+      </div>
+      <div>
+        <label data-ar="التاريخ" data-en="Date">التاريخ</label>
+        <input type="date" id="invDate" oninput="render()">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label data-ar="العملة" data-en="Currency">العملة</label>
+        <select id="currency" onchange="render()">
+          <option value="AED" data-ar="درهم إماراتي (AED)" data-en="UAE Dirham (AED)">درهم إماراتي (AED)</option>
+          <option value="SAR" data-ar="ريال سعودي (SAR)" data-en="Saudi Riyal (SAR)">ريال سعودي (SAR)</option>
+          <option value="EGP" data-ar="جنيه مصري (EGP)" data-en="Egyptian Pound (EGP)">جنيه مصري (EGP)</option>
+          <option value="USD" data-ar="دولار أمريكي (USD)" data-en="US Dollar (USD)">دولار أمريكي (USD)</option>
+        </select>
+      </div>
+      <div>
+        <label data-ar="ضريبة القيمة المضافة %" data-en="VAT %">ضريبة القيمة المضافة %</label>
+        <input type="number" id="vat" value="5" min="0" step="0.1" oninput="render()">
+      </div>
+    </div>
+
+    <div id="items"></div>
+    <button id="addBtn" onclick="addItem()" data-ar="➕ إضافة بند" data-en="➕ Add item">➕ إضافة بند</button>
+
+    <label data-ar="ملاحظات (اختياري)" data-en="Notes (optional)">ملاحظات (اختياري)</label>
+    <textarea id="notes" rows="3" data-ph-ar="مثال: الدفع خلال 14 يوم" data-ph-en="e.g. Payment due within 14 days" placeholder="مثال: الدفع خلال 14 يوم" oninput="render()"></textarea>
+  </div>
+
+  <div id="preview"></div>
+
+  <button id="printBtn" onclick="window.print()" data-ar="🖨️ طباعة / حفظ PDF" data-en="🖨️ Print / Save PDF">🖨️ طباعة / حفظ PDF</button>
+
+  <p class="note"><a href="../kind-eagle/" data-ar="← كل الأدوات والمنتجات" data-en="← All tools and products">← كل الأدوات والمنتجات</a></p>
+</main>
+<script>
+  var lang = 'ar';
+  var TITLES = { ar: 'مولد فواتير مجاني | Free Invoice Generator', en: 'Free Invoice Generator | مولد فواتير مجاني' };
+  var T = {
+    ar: { invoice:'فاتورة', from:'من', to:'إلى', number:'رقم الفاتورة', date:'التاريخ',
+          desc:'الوصف', qty:'الكمية', price:'السعر', amount:'المبلغ',
+          subtotal:'المجموع الفرعي', vat:'ضريبة القيمة المضافة', total:'الإجمالي',
+          notes:'ملاحظات', itemDesc:'وصف البند', remove:'🗑️ حذف البند',
+          descPh:'مثال: تصميم شعار' },
+    en: { invoice:'Invoice', from:'From', to:'To', number:'Invoice No.', date:'Date',
+          desc:'Description', qty:'Qty', price:'Price', amount:'Amount',
+          subtotal:'Subtotal', vat:'VAT', total:'Total',
+          notes:'Notes', itemDesc:'Item description', remove:'🗑️ Remove item',
+          descPh:'e.g. Logo design' }
+  };
+
+  function toggleLang() {
+    lang = (lang === 'ar') ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.title = TITLES[lang];
+    document.querySelectorAll('[data-ar]').forEach(function(el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('[data-ph-ar]').forEach(function(el) {
+      el.placeholder = el.getAttribute('data-ph-' + lang);
+    });
+    document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+    buildItemLabels();
+    render();
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function fmt(n) {
+    return n.toLocaleString(lang === 'ar' ? 'ar-AE' : 'en-AE', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function addItem(desc, qty, price) {
+    var wrap = document.getElementById('items');
+    var div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML =
+      '<label class="descLabel"></label>' +
+      '<input type="text" class="iDesc" oninput="render()">' +
+      '<div class="row2">' +
+        '<div><label class="qtyLabel"></label><input type="number" class="iQty" min="0" step="any" oninput="render()"></div>' +
+        '<div><label class="priceLabel"></label><input type="number" class="iPrice" min="0" step="any" oninput="render()"></div>' +
+      '</div>' +
+      '<button class="removeBtn" onclick="this.parentNode.remove();render()"></button>';
+    wrap.appendChild(div);
+    div.querySelector('.iDesc').value = desc || '';
+    div.querySelector('.iQty').value = (qty === undefined) ? 1 : qty;
+    div.querySelector('.iPrice').value = (price === undefined) ? '' : price;
+    buildItemLabels();
+    render();
+  }
+
+  function buildItemLabels() {
+    var t = T[lang];
+    document.querySelectorAll('.item').forEach(function(div) {
+      div.querySelector('.descLabel').textContent = t.itemDesc;
+      div.querySelector('.qtyLabel').textContent = t.qty;
+      div.querySelector('.priceLabel').textContent = t.price;
+      div.querySelector('.removeBtn').textContent = t.remove;
+      div.querySelector('.iDesc').placeholder = t.descPh;
+    });
+  }
+
+  function totals() {
+    var subtotal = 0, rows = [];
+    document.querySelectorAll('.item').forEach(function(div) {
+      var desc = div.querySelector('.iDesc').value;
+      var qty = parseFloat(div.querySelector('.iQty').value) || 0;
+      var price = parseFloat(div.querySelector('.iPrice').value) || 0;
+      var amount = qty * price;
+      subtotal += amount;
+      rows.push({desc:desc, qty:qty, price:price, amount:amount});
+    });
+    var vatPct = parseFloat(document.getElementById('vat').value) || 0;
+    var vat = subtotal * vatPct / 100;
+    return { rows:rows, subtotal:subtotal, vatPct:vatPct, vat:vat, total:subtotal + vat };
+  }
+
+  function render() {
+    var t = T[lang];
+    var cur = document.getElementById('currency').value;
+    var seller = document.getElementById('seller').value;
+    var client = document.getElementById('client').value;
+    var invNo = document.getElementById('invNo').value;
+    var invDate = document.getElementById('invDate').value;
+    var notes = document.getElementById('notes').value;
+    var r = totals();
+    var html = '<h2>' + t.invoice + '</h2>';
+    html += '<div class="meta">' + t.number + ': ' + esc(invNo) +
+            (invDate ? ' &nbsp;·&nbsp; ' + t.date + ': ' + esc(invDate) : '') + '</div>';
+    if (seller) html += '<div><strong>' + t.from + ':</strong> ' + esc(seller) + '</div>';
+    if (client) html += '<div><strong>' + t.to + ':</strong> ' + esc(client) + '</div>';
+    html += '<table><tr><th>' + t.desc + '</th><th class="num">' + t.qty + '</th>' +
+            '<th class="num">' + t.price + '</th><th class="num">' + t.amount + '</th></tr>';
+    r.rows.forEach(function(row) {
+      html += '<tr><td>' + esc(row.desc) + '</td><td class="num">' + fmt(row.qty) + '</td>' +
+              '<td class="num">' + fmt(row.price) + '</td><td class="num">' + fmt(row.amount) + '</td></tr>';
+    });
+    html += '</table>';
+    html += '<div class="totals">' +
+      '<div><span>' + t.subtotal + '</span><span>' + fmt(r.subtotal) + ' ' + cur + '</span></div>';
+    if (r.vatPct > 0) {
+      html += '<div><span>' + t.vat + ' (' + r.vatPct + '%)</span><span>' + fmt(r.vat) + ' ' + cur + '</span></div>';
+    }
+    html += '<div class="grand"><span>' + t.total + '</span><span>' + fmt(r.total) + ' ' + cur + '</span></div></div>';
+    if (notes) html += '<div class="notes"><strong>' + t.notes + ':</strong> ' + esc(notes) + '</div>';
+    document.getElementById('preview').innerHTML = html;
+  }
+
+  document.getElementById('invDate').value = new Date().toISOString().slice(0,10);
+  addItem('', 1, '');
+</script>
+</body>
+</html>
