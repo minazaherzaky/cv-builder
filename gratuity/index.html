@@ -12,6 +12,7 @@ h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
 label{display:block;font-weight:700;margin:18px 0 6px}
 input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px}
 button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
 .result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
 .amount{font-size:34px;font-weight:900;color:#075f42}
 .cta{margin-top:24px;background:#fff7e6;border:1px solid #ffe1a8;border-radius:16px;padding:18px;line-height:1.9}
@@ -22,55 +23,79 @@ button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;backg
 </head>
 <body>
 <main class="card">
-<h1>حاسبة مكافأة نهاية الخدمة في الإمارات 🇦🇪</h1>
-<p class="sub">احسب مكافأتك على <b>الراتب الأساسي</b> بس، من غير البدلات: 21 يوم عن كل سنة من أول 5 سنين، و30 يوم عن كل سنة بعد كده.</p>
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة مكافأة نهاية الخدمة في الإمارات 🇦🇪" data-en="UAE End-of-Service Gratuity Calculator 🇦🇪">حاسبة مكافأة نهاية الخدمة في الإمارات 🇦🇪</h1>
+<p class="sub"><span data-ar="احسب مكافأتك على" data-en="Calculate your gratuity on your">احسب مكافأتك على</span> <b data-ar="الراتب الأساسي" data-en="basic salary">الراتب الأساسي</b> <span data-ar="بس، من غير البدلات: 21 يوم عن كل سنة من أول 5 سنين، و30 يوم عن كل سنة بعد كده." data-en="only, excluding allowances: 21 days for each of the first 5 years, and 30 days for each year after that.">بس، من غير البدلات: 21 يوم عن كل سنة من أول 5 سنين، و30 يوم عن كل سنة بعد كده.</span></p>
 
-<label for="basic">الراتب الأساسي الشهري (درهم)</label>
-<input id="basic" type="number" min="0" step="any" placeholder="مثال: 6000">
+<label for="basic" data-ar="الراتب الأساسي الشهري (درهم)" data-en="Monthly basic salary (AED)">الراتب الأساسي الشهري (درهم)</label>
+<input id="basic" type="number" min="0" step="any" placeholder="مثال: 6000" data-ph-ar="مثال: 6000" data-ph-en="e.g. 6000">
 
-<label for="start">تاريخ بداية الشغل</label>
+<label for="start" data-ar="تاريخ بداية الشغل" data-en="Employment start date">تاريخ بداية الشغل</label>
 <input id="start" type="date">
 
-<label for="end">تاريخ آخر يوم شغل</label>
+<label for="end" data-ar="تاريخ آخر يوم شغل" data-en="Last working day">تاريخ آخر يوم شغل</label>
 <input id="end" type="date">
 
-<label for="unpaid">أيام إجازة بدون راتب (لو فيه)</label>
+<label for="unpaid" data-ar="أيام إجازة بدون راتب (لو فيه)" data-en="Unpaid leave days (if any)">أيام إجازة بدون راتب (لو فيه)</label>
 <input id="unpaid" type="number" min="0" step="1" value="0">
 
-<button id="calc">احسب المكافأة</button>
+<button id="calc" data-ar="احسب المكافأة" data-en="Calculate gratuity">احسب المكافأة</button>
 
 <section class="result" id="result" aria-live="polite"></section>
 
 <section class="cta">
-<b>بتفكر تسيب شغلك أو تدور على فرصة أحسن؟</b><br>
-اعمل CV احترافي مجانًا، وخلي جاهز قبل ما تقدم.
-<a href="https://minazaherzaky.github.io/cv-builder/">اعمل CV مجانًا</a>
-<a class="alt" href="https://payhip.com/b/hOgeP">قوالب CV جاهزة للخليج — $4.99</a>
+<b data-ar="بتفكر تسيب شغلك أو تدور على فرصة أحسن؟" data-en="Thinking of leaving your job or looking for a better opportunity?">بتفكر تسيب شغلك أو تدور على فرصة أحسن؟</b><br>
+<span data-ar="اعمل CV احترافي مجانًا، وخلي جاهز قبل ما تقدم." data-en="Build a professional CV for free and be ready before you apply.">اعمل CV احترافي مجانًا، وخلي جاهز قبل ما تقدم.</span>
+<a href="https://minazaherzaky.github.io/cv-builder/" data-ar="اعمل CV مجانًا" data-en="Build your CV for free">اعمل CV مجانًا</a>
+<a class="alt" href="https://payhip.com/b/hOgeP" data-ar="قوالب CV جاهزة للخليج — $4.99" data-en="Ready Gulf CV templates — $4.99">قوالب CV جاهزة للخليج — $4.99</a>
 </section>
 
-<p class="note">تنبيه: دي حاسبة تقديرية للعاملين بدوام كامل في القطاع الخاص بالإمارات حسب المادة 51 من المرسوم بقانون اتحادي رقم 33 لسنة 2021. الاستحقاق بيبدأ بعد سنة خدمة متصلة، وبيتحسب على آخر راتب أساسي، وبحد أقصى أجر سنتين. الحالات الخاصة (دوام جزئي، مناطق حرة معينة، مواطنين، خصومات قانونية) ممكن تختلف، فراجع عقدك أو وزارة الموارد البشرية والتوطين للتأكيد.</p>
+<p class="note" data-ar="تنبيه: دي حاسبة تقديرية للعاملين بدوام كامل في القطاع الخاص بالإمارات حسب المادة 51 من المرسوم بقانون اتحادي رقم 33 لسنة 2021. الاستحقاق بيبدأ بعد سنة خدمة متصلة، وبيتحسب على آخر راتب أساسي، وبحد أقصى أجر سنتين. الحالات الخاصة (دوام جزئي، مناطق حرة معينة، مواطنين، خصومات قانونية) ممكن تختلف، فراجع عقدك أو وزارة الموارد البشرية والتوطين للتأكيد." data-en="Note: This is an estimated calculator for full-time private-sector employees in the UAE under Article 51 of Federal Decree-Law No. 33 of 2021. Entitlement starts after one year of continuous service, is calculated on the last basic salary, and is capped at two years' wage. Special cases (part-time work, certain free zones, UAE nationals, lawful deductions) may differ, so check your contract or the Ministry of Human Resources and Emiratisation to confirm.">تنبيه: دي حاسبة تقديرية للعاملين بدوام كامل في القطاع الخاص بالإمارات حسب المادة 51 من المرسوم بقانون اتحادي رقم 33 لسنة 2021. الاستحقاق بيبدأ بعد سنة خدمة متصلة، وبيتحسب على آخر راتب أساسي، وبحد أقصى أجر سنتين. الحالات الخاصة (دوام جزئي، مناطق حرة معينة، مواطنين، خصومات قانونية) ممكن تختلف، فراجع عقدك أو وزارة الموارد البشرية والتوطين للتأكيد.</p>
 </main>
 <script>
-const fmt=n=>n.toLocaleString('ar-AE',{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById('calc').onclick=()=>{
+var lang = 'ar';
+function toggleLang() {
+  lang = (lang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = (lang === 'ar') ? 'حاسبة مكافأة نهاية الخدمة في الإمارات | احسبها في ثواني' : 'UAE End-of-Service Gratuity Calculator | Calculate it in seconds';
+  document.querySelectorAll('[data-ar]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.querySelectorAll('[data-ph-ar]').forEach(function(el) {
+    el.placeholder = el.getAttribute('data-ph-' + lang);
+  });
+  document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  if (document.getElementById('result').style.display === 'block') calcGratuity();
+}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-AE':'en-AE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calcGratuity(){
   const basic=parseFloat(document.getElementById('basic').value);
   const start=new Date(document.getElementById('start').value+'T00:00:00');
   const end=new Date(document.getElementById('end').value+'T00:00:00');
   const unpaid=Math.max(0,parseInt(document.getElementById('unpaid').value||'0',10));
   const box=document.getElementById('result'); box.style.display='block';
-  if(!(basic>0)||isNaN(start)||isNaN(end)||end<start){box.innerHTML='راجع البيانات: الراتب الأساسي وتاريخ البداية وآخر يوم شغل.';return;}
+  if(!(basic>0)||isNaN(start)||isNaN(end)||end<start){box.innerHTML=(lang==='ar')?'راجع البيانات: الراتب الأساسي وتاريخ البداية وآخر يوم شغل.':'Please check your details: basic salary, start date, and last working day.';return;}
   const days=Math.max(0,Math.round((end-start)/86400000)+1-unpaid);
   const years=days/365;
-  if(years<1){box.innerHTML='<div class="amount">0 درهم</div>لسه ما كملتش سنة خدمة متصلة، فالمكافأة ما بتستحقش لحد دلوقتي.<br>مدة الخدمة المحسوبة: '+days+' يوم.';return;}
+  if(years<1){box.innerHTML=(lang==='ar')
+    ? '<div class="amount">0 درهم</div>لسه ما كملتش سنة خدمة متصلة، فالمكافأة ما بتستحقش لحد دلوقتي.<br>مدة الخدمة المحسوبة: '+days+' يوم.'
+    : '<div class="amount">0 AED</div>You have not yet completed one year of continuous service, so no gratuity is due yet.<br>Calculated length of service: '+days+' days.';return;}
   const daily=basic/30;
   const first=Math.min(years,5), extra=Math.max(years-5,0);
   const gratuityDays=21*first+30*extra;
   const amount=Math.min(gratuityDays*daily,24*basic);
-  box.innerHTML='<div class="amount">'+fmt(amount)+' درهم</div>'+
-    'مدة الخدمة: '+years.toFixed(2)+' سنة ('+days+' يوم بعد خصم الإجازة بدون راتب)<br>'+
-    'الأجر اليومي الأساسي: '+fmt(daily)+' درهم<br>'+
-    'أيام المكافأة: '+gratuityDays.toFixed(2)+' يوم ('+first.toFixed(2)+' سنة × 21'+(extra>0?' + '+extra.toFixed(2)+' سنة × 30':'')+')';
-};
+  box.innerHTML=(lang==='ar')
+    ? '<div class="amount">'+fmt(amount)+' درهم</div>'+
+      'مدة الخدمة: '+years.toFixed(2)+' سنة ('+days+' يوم بعد خصم الإجازة بدون راتب)<br>'+
+      'الأجر اليومي الأساسي: '+fmt(daily)+' درهم<br>'+
+      'أيام المكافأة: '+gratuityDays.toFixed(2)+' يوم ('+first.toFixed(2)+' سنة × 21'+(extra>0?' + '+extra.toFixed(2)+' سنة × 30':'')+')'
+    : '<div class="amount">'+fmt(amount)+' AED</div>'+
+      'Length of service: '+years.toFixed(2)+' years ('+days+' days after deducting unpaid leave)<br>'+
+      'Daily basic wage: '+fmt(daily)+' AED<br>'+
+      'Gratuity days: '+gratuityDays.toFixed(2)+' days ('+first.toFixed(2)+' years × 21'+(extra>0?' + '+extra.toFixed(2)+' years × 30':'')+')';
+}
+document.getElementById('calc').onclick=calcGratuity;
 </script>
 </body>
 </html>
