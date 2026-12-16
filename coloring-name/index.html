@@ -46,6 +46,8 @@
   <select id="theme" onchange="render()">
     <option value="tree" data-ar="🎄 شجرة كريسماس" data-en="🎄 Christmas tree">🎄 شجرة كريسماس</option>
     <option value="santa" data-ar="🎅 بابا نويل" data-en="🎅 Santa">🎅 بابا نويل</option>
+    <option value="jamal" data-ar="🐪 جمل (حرف ج)" data-en="🐪 Camel (letter Jeem)">🐪 جمل (حرف ج)</option>
+    <option value="falcon" data-ar="🦅 صقر (حرف ص)" data-en="🦅 Falcon (letter Saad)">🦅 صقر (حرف ص)</option>
   </select>
 
   <button onclick="window.print()" data-ar="🖨️ اطبع / احفظ PDF" data-en="🖨️ Print / Save PDF">🖨️ اطبع / احفظ PDF</button>
@@ -70,7 +72,7 @@
     var name = document.getElementById('childName').value.trim();
     var theme = document.getElementById('theme').value;
     document.getElementById('nameOut').textContent = name || (lang === 'ar' ? 'اسمك هنا' : 'Your Name');
-    var THEMES = ['tree','santa'];
+    var THEMES = ['tree','santa','jamal','falcon'];
     if (THEMES.indexOf(theme) < 0) theme = 'tree';
     document.getElementById('themeOut').innerHTML = '<img src="img/' + theme + '.jpg" alt="">';
   }
