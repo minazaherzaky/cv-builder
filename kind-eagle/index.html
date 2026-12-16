@@ -4,57 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kind Eagle Tools</title>
-<meta name="description" content="كتاب تلوين الكريسماس للأطفال، باقة CV للخليج، وأدوات مجانية: منشئ سيرة ذاتية وحاسبة مكافأة نهاية الخدمة في الإمارات.">
+<meta name="description" content="كتب أطفال بالعربي، باقة CV للخليج، وأدوات مجانية: منشئ سيرة ذاتية وحاسبة مكافأة نهاية الخدمة في الإمارات.">
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
   main { max-width:520px; margin:0 auto; padding:36px 18px 48px; }
   h1 { font-size:26px; margin:0 0 6px; text-align:center; }
-  p.sub { text-align:center; color:#c9d6f2; margin:0 0 28px; font-size:15px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 20px; font-size:15px; }
+  h2 { font-size:18px; margin:26px 0 12px; color:#ffd9a8; }
   a.card { display:block; text-decoration:none; color:#12233f; background:#fff; border-radius:16px; padding:18px; margin-bottom:14px; }
   a.card strong { display:block; font-size:18px; margin-bottom:4px; }
   a.card span { display:block; font-size:14px; color:#4a5a75; line-height:1.6; }
   a.card .price { color:#c2540a; font-weight:700; }
   a.free { background:#e8f6ec; }
   footer { text-align:center; color:#8fa3c8; font-size:13px; margin-top:26px; }
+  #langBtn { display:block; margin:0 auto 8px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
 </style>
 </head>
 <body>
 <main>
-  <h1>أهلًا بيك 👋</h1>
-  <p class="sub">كل منتجاتي وأدواتي المجانية في مكان واحد</p>
+  <button id="langBtn" onclick="toggleLang()">English</button>
+  <h1 data-ar="أهلًا بيك 👋" data-en="Welcome 👋">أهلًا بيك 👋</h1>
+  <p class="sub" data-ar="كل منتجاتي وأدواتي المجانية في مكان واحد" data-en="All my products and free tools in one place">كل منتجاتي وأدواتي المجانية في مكان واحد</p>
+
+  <h2 data-ar="💳 أدوات ومنتجات مدفوعة" data-en="💳 Paid products">💳 أدوات ومنتجات مدفوعة</h2>
 
   <a class="card" href="https://payhip.com/b/gfXTA">
-    <strong>🎄 كتاب تلوين وأنشطة الكريسماس للأطفال</strong>
-    <span>30 صفحة بالعربي للأطفال من 3 لـ7 سنين، جاهز للطباعة في البيت أو الحضانة أو خدمة الأطفال. <span class="price">4.99$</span></span>
+    <strong data-ar="🎄 كتاب تلوين وأنشطة الكريسماس للأطفال" data-en="🎄 Arabic Christmas Coloring & Activity Book for Kids">🎄 كتاب تلوين وأنشطة الكريسماس للأطفال</strong>
+    <span><span data-ar="30 صفحة بالعربي للأطفال من 3 لـ7 سنين، جاهز للطباعة في البيت أو الحضانة أو خدمة الأطفال." data-en="30 Arabic pages for kids ages 3-7, ready to print at home, nursery, or kids ministry.">30 صفحة بالعربي للأطفال من 3 لـ7 سنين، جاهز للطباعة في البيت أو الحضانة أو خدمة الأطفال.</span> <span class="price">4.99$</span></span>
   </a>
 
   <a class="card" href="https://payhip.com/b/DPqG1">
-    <strong>🔤 كتاب الحروف العربية للأطفال</strong>
-    <span>تلوين وتتبع الحروف العربية الـ28 وأرقام 1-10 للأطفال من 3 لـ7 سنين، 38 صفحة جاهزة للطباعة. <span class="price">4.99$</span></span>
+    <strong data-ar="🔤 كتاب الحروف العربية للأطفال" data-en="🔤 Arabic Alphabet Coloring & Tracing Book">🔤 كتاب الحروف العربية للأطفال</strong>
+    <span><span data-ar="تلوين وتتبع الحروف العربية الـ28 وأرقام 1-10 للأطفال من 3 لـ7 سنين، 38 صفحة جاهزة للطباعة." data-en="Color and trace all 28 Arabic letters and numbers 1-10, ages 3-7, 38 printable pages.">تلوين وتتبع الحروف العربية الـ28 وأرقام 1-10 للأطفال من 3 لـ7 سنين، 38 صفحة جاهزة للطباعة.</span> <span class="price">4.99$</span></span>
   </a>
 
   <a class="card" href="https://payhip.com/b/GSdse">
-    <strong>🌙 جمّول في رمضان</strong>
-    <span>كتاب تلوين وأنشطة رمضان والعيد للأطفال من 3 لـ7 سنين مع جمّول الجمل، 31 صفحة جاهزة للطباعة. <span class="price">5.99$</span></span>
+    <strong data-ar="🌙 جمّول في رمضان" data-en="🌙 Jammool in Ramadan">🌙 جمّول في رمضان</strong>
+    <span><span data-ar="كتاب تلوين وأنشطة رمضان والعيد للأطفال من 3 لـ7 سنين مع جمّول الجمل، 31 صفحة جاهزة للطباعة." data-en="Ramadan and Eid coloring and activity book for kids ages 3-7 with Jammool the camel, 31 printable pages.">كتاب تلوين وأنشطة رمضان والعيد للأطفال من 3 لـ7 سنين مع جمّول الجمل، 31 صفحة جاهزة للطباعة.</span> <span class="price">5.99$</span></span>
   </a>
 
   <a class="card" href="https://payhip.com/b/hOgeP">
-    <strong>💼 باقة CV احترافية للخليج</strong>
-    <span>قوالب ATS وأمثلة جاهزة للكول سنتر والمبيعات والإدارة، وكلمات مفتاحية وأسئلة مقابلة. <span class="price">4.99$</span></span>
+    <strong data-ar="💼 باقة CV احترافية للخليج" data-en="💼 Gulf CV Pro Pack">💼 باقة CV احترافية للخليج</strong>
+    <span><span data-ar="قوالب ATS وأمثلة جاهزة للكول سنتر والمبيعات والإدارة، وكلمات مفتاحية وأسئلة مقابلة." data-en="ATS templates and ready examples for call center, sales, and admin, plus keywords and interview questions.">قوالب ATS وأمثلة جاهزة للكول سنتر والمبيعات والإدارة، وكلمات مفتاحية وأسئلة مقابلة.</span> <span class="price">4.99$</span></span>
   </a>
 
+  <h2 data-ar="🆓 أدوات مجانية" data-en="🆓 Free tools">🆓 أدوات مجانية</h2>
+
   <a class="card free" href="https://minazaherzaky.github.io/cv-builder/">
-    <strong>🆓 منشئ سيرة ذاتية مجاني</strong>
-    <span>اعمل CV متوافق مع أنظمة ATS وحمّله PDF، من غير تسجيل.</span>
+    <strong data-ar="منشئ سيرة ذاتية مجاني" data-en="Free CV Builder">منشئ سيرة ذاتية مجاني</strong>
+    <span data-ar="اعمل CV متوافق مع أنظمة ATS وحمّله PDF، من غير تسجيل." data-en="Build an ATS-friendly CV and download it as PDF, no signup needed.">اعمل CV متوافق مع أنظمة ATS وحمّله PDF، من غير تسجيل.</span>
   </a>
 
   <a class="card free" href="https://minazaherzaky.github.io/cv-builder/gratuity/">
-    <strong>🆓 حاسبة مكافأة نهاية الخدمة في الإمارات</strong>
-    <span>احسب مكافأتك بالعربي في ثواني على حسب راتبك الأساسي وسنين شغلك.</span>
+    <strong data-ar="حاسبة مكافأة نهاية الخدمة في الإمارات" data-en="UAE End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في الإمارات</strong>
+    <span data-ar="احسب مكافأتك بالعربي في ثواني على حسب راتبك الأساسي وسنين شغلك." data-en="Calculate your gratuity in seconds from your basic salary and years of service.">احسب مكافأتك بالعربي في ثواني على حسب راتبك الأساسي وسنين شغلك.</span>
   </a>
 
-  <footer>Kind_Eagle · منتجات رقمية وأدوات مجانية</footer>
+  <footer data-ar="Kind_Eagle · منتجات رقمية وأدوات مجانية" data-en="Kind_Eagle · Digital products and free tools">Kind_Eagle · منتجات رقمية وأدوات مجانية</footer>
 </main>
+<script>
+  var lang = 'ar';
+  function toggleLang() {
+    lang = (lang === 'ar') ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  }
+</script>
 </body>
 </html>
