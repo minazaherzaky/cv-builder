@@ -45,7 +45,6 @@
   <label data-ar="اختار الشكل" data-en="Pick a shape">اختار الشكل</label>
   <select id="theme" onchange="render()">
     <option value="tree" data-ar="🎄 شجرة كريسماس" data-en="🎄 Christmas tree">🎄 شجرة كريسماس</option>
-    <option value="star" data-ar="⭐ نجمة" data-en="⭐ Star">⭐ نجمة</option>
     <option value="santa" data-ar="🎅 بابا نويل" data-en="🎅 Santa">🎅 بابا نويل</option>
   </select>
 
@@ -71,7 +70,7 @@
     var name = document.getElementById('childName').value.trim();
     var theme = document.getElementById('theme').value;
     document.getElementById('nameOut').textContent = name || (lang === 'ar' ? 'اسمك هنا' : 'Your Name');
-    var THEMES = ['tree','star','santa'];
+    var THEMES = ['tree','santa'];
     if (THEMES.indexOf(theme) < 0) theme = 'tree';
     document.getElementById('themeOut').innerHTML = '<img src="img/' + theme + '.jpg" alt="">';
   }
