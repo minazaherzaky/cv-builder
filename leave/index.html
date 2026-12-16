@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة إجازات الإمارات | UAE Annual Leave Calculator</title>
+<meta name="description" content="احسب رصيد إجازتك السنوية ومقابلها المادي في الإمارات حسب المادة 29 من قانون العمل.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
+  main { max-width:520px; margin:0 auto; padding:36px 18px 48px; }
+  h1 { font-size:24px; text-align:center; margin:0 0 6px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 24px; font-size:15px; }
+  label { display:block; margin:16px 0 6px; font-size:15px; }
+  input { width:100%; padding:12px; border-radius:10px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
+  button { width:100%; margin-top:22px; padding:14px; border:0; border-radius:12px; background:#e8730c; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+  #result { margin-top:22px; background:#fff; color:#12233f; border-radius:16px; padding:18px; display:none; line-height:1.9; font-size:16px; }
+  #result strong { color:#c2540a; }
+  .note { color:#8fa3c8; font-size:13px; margin-top:20px; line-height:1.7; }
+  a { color:#ffd9a8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏖️ حاسبة إجازات الإمارات</h1>
+  <p class="sub">رصيد إجازتك السنوية ومقابلها المادي حسب المادة 29 من قانون العمل الإماراتي</p>
+
+  <label>تاريخ بداية الشغل</label>
+  <input type="date" id="start">
+  <label>تاريخ الحساب (النهاردة أو آخر يوم شغل)</label>
+  <input type="date" id="end">
+  <label>أيام الإجازة اللي أخدتها قبل كده</label>
+  <input type="number" id="taken" value="0" min="0">
+  <label>الراتب الأساسي الشهري (درهم)</label>
+  <input type="number" id="basic" placeholder="مثال: 5000" min="0">
+  <button onclick="calc()">احسب</button>
+
+  <div id="result"></div>
+
+  <p class="note">الحساب تقديري حسب قانون العمل الإماراتي (المرسوم بقانون 33 لسنة 2021، المادة 29): أقل من 6 شهور خدمة لا يوجد استحقاق، من 6 شهور لسنة يومان عن كل شهر، وسنة فأكثر 30 يومًا عن كل سنة. مقابل رصيد الإجازة عند انتهاء الخدمة يُحسب على الراتب الأساسي ÷ 30 × الأيام المتبقية. الإجازة أثناء الخدمة تُدفع بالأجر الكامل. لا ينطبق على DIFC وADGM.</p>
+  <p class="note"><a href="../kind-eagle/">← كل الأدوات والمنتجات</a> · <a href="../gratuity/">حاسبة نهاية الخدمة</a></p>
+</main>
+<script>
+  document.getElementById('end').value = new Date().toISOString().slice(0,10);
+  function calc() {
+    var s = new Date(document.getElementById('start').value);
+    var e = new Date(document.getElementById('end').value);
+    var taken = parseFloat(document.getElementById('taken').value) || 0;
+    var basic = parseFloat(document.getElementById('basic').value) || 0;
+    var box = document.getElementById('result');
+    if (isNaN(s) || isNaN(e) || e <= s) { box.style.display='block'; box.innerHTML='دخل تاريخ بداية وتاريخ حساب صح.'; return; }
+    var days = Math.floor((e - s) / 86400000);
+    var months = days / 30.44;
+    var earned;
+    if (months < 6) earned = 0;
+    else if (days < 365) earned = Math.floor(months) * 2;
+    else earned = 30 * days / 365;
+    var balance = Math.max(earned - taken, 0);
+    var money = basic / 30 * balance;
+    box.style.display = 'block';
+    box.innerHTML =
+      'مدة الخدمة: <strong>' + days + ' يوم</strong><br>' +
+      'إجازة مستحقة: <strong>' + earned.toFixed(1) + ' يوم</strong><br>' +
+      'الرصيد المتبقي: <strong>' + balance.toFixed(1) + ' يوم</strong><br>' +
+      'مقابل الرصيد عند انتهاء الخدمة: <strong>' + money.toFixed(2) + ' درهم</strong>';
+  }
+</script>
+</body>
+</html>
