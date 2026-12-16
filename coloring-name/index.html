@@ -74,7 +74,7 @@
     document.getElementById('nameOut').textContent = name || (lang === 'ar' ? 'اسمك هنا' : 'Your Name');
     var THEMES = ['tree','santa','jamal','falcon'];
     if (THEMES.indexOf(theme) < 0) theme = 'tree';
-    document.getElementById('themeOut').innerHTML = '<img src="img/' + theme + '.jpg" alt="">';
+    document.getElementById('themeOut').innerHTML = '<img src="img/' + theme + '.jpg?v=2" alt="">';
   }
   function toggleLang() {
     lang = (lang === 'ar') ? 'en' : 'ar';
