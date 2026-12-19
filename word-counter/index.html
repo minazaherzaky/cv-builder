@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عداد الكلمات والحروف | Kind Eagle Tools</title><meta name="description" content="احسب الكلمات والحروف والجمل والفقرات ووقت القراءة للنص العربي أو الإنجليزي مجانًا."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0f1f3d;color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 44px}h1{font-size:25px;text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:#c9d6f2;margin:0 0 18px;line-height:1.7}.card{background:#fff;color:#12233f;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e6;border-radius:10px;font:inherit;background:#fff;color:#12233f}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700}.primary{background:#147a3d;color:#fff}.secondary{background:#e8eef8;color:#12233f}
+#langBtn{display:block;margin:0 auto;background:#1d3a6b;color:#fff;border:1px solid #3d5a8f}
+.alltools{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px;margin-top:18px}
+.note{font-size:13px;color:#4a5a75;line-height:1.7}.preview{background:#fff;color:#111;border-radius:8px;padding:34px 30px;line-height:1.9;min-height:300px}
+.preview h2{text-align:center;margin:0 0 18px}.preview table{width:100%;border-collapse:collapse;margin:14px 0}.preview th,.preview td{border:1px solid #bbb;padding:8px;text-align:start}
+.preview .total{text-align:end;font-weight:800}.sig{margin-top:44px;display:flex;justify-content:space-between;gap:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:#e8f6ec;border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:13px;color:#40536e}
+.result{font-size:20px;line-height:1.9;background:#e8f6ec;border-radius:14px;padding:18px;word-break:break-word}.itemrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:560px){.itemrow{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.no-print{display:none!important}.preview{border-radius:0;padding:10mm}}
+</style></head><body><main>
+<button id="langBtn" class="no-print" onclick="toggleLang()">English</button>
+<h1 class="no-print" data-t="title"></h1><p class="sub no-print" data-t="sub"></p>
+<section class="card"><label data-t="text"></label><textarea id="text" data-ph="textPh" style="min-height:180px"></textarea>
+<div class="actions"><button class="secondary" onclick="document.getElementById('text').value='';render()" data-t="clear"></button></div>
+<p class="note" data-t="privacy"></p></section><section class="card"><div class="statgrid" id="stats"></div></section>
+<a class="alltools no-print" href="https://minazaherzaky.github.io/cv-builder/kind-eagle/">🧰 كل الأدوات | All Tools</a>
+</main><script>const T={ar:{title:'عداد الكلمات والحروف',sub:'احسب الكلمات والحروف والجمل والفقرات ووقت القراءة للنص العربي أو الإنجليزي.',text:'النص',textPh:'الصق النص هنا...',clear:'مسح النص',privacy:'النص بيتحسب على جهازك بس، ومفيش حاجة بتتبعت لأي خادم.',words:'كلمة',chars:'حرف مع المسافات',charsNo:'حرف بدون مسافات',sentences:'جملة',paragraphs:'فقرة',reading:'وقت القراءة (دقيقة)',min:'دقيقة'},
+en:{title:'Word & Character Counter',sub:'Count words, characters, sentences, paragraphs, and reading time for Arabic or English text.',text:'Text',textPh:'Paste your text here...',clear:'Clear text',privacy:'Counting happens on your device only; nothing is sent to any server.',words:'Words',chars:'Characters (with spaces)',charsNo:'Characters (no spaces)',sentences:'Sentences',paragraphs:'Paragraphs',reading:'Reading time (min)',min:'min'}};
+let lang='ar';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>($(id)?$(id).value.trim():'');
+const num=id=>parseFloat(val(id))||0;
+function fmt(n){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(v){if(!v)return '____';const d=new Date(v+'T00:00:00');return d.toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'})}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=T[lang].title;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||'');
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.ph]||'');
+$('langBtn').textContent=lang==='ar'?'English':'العربية';render();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+document.addEventListener('input',()=>render());document.addEventListener('change',()=>render());
+window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('input[type=date].today').forEach(e=>{if(!e.value)e.value=new Date().toISOString().slice(0,10)});applyLang();});
+
+//__WC_START__
+function countText(s){const trimmed=s.trim();
+const words=trimmed?trimmed.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
+const chars=[...s].length;const charsNo=[...s.replace(/\s/g,'')].length;
+const sentences=trimmed?trimmed.split(/[.!?؟…]+/).filter(x=>x.trim()).length:0;
+const paragraphs=trimmed?trimmed.split(/\n\s*\n/).filter(x=>x.trim()).length:0;
+const reading=words?Math.max(1,Math.round(words/200*10)/10):0;
+return{words,chars,charsNo,sentences,paragraphs,reading};}
+//__WC_END__
+function render(){const t=T[lang],c=countText(val('text'));
+$('stats').innerHTML=[['words',c.words],['chars',c.chars],['charsNo',c.charsNo],['sentences',c.sentences],['paragraphs',c.paragraphs],['reading',c.reading]]
+.map(([k,v])=>`<div class="stat"><b>${v.toLocaleString(lang==='ar'?'ar-EG':'en-US')}</b><span>${t[k]}</span></div>`).join('');}
+</script></body></html>

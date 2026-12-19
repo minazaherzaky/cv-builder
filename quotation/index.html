@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولد عرض سعر مجاني | Kind Eagle Tools</title><meta name="description" content="اعمل عرض سعر احترافي بالعربي أو الإنجليزي مع ضريبة القيمة المضافة واطبعه PDF مجانًا."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0f1f3d;color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 44px}h1{font-size:25px;text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:#c9d6f2;margin:0 0 18px;line-height:1.7}.card{background:#fff;color:#12233f;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e6;border-radius:10px;font:inherit;background:#fff;color:#12233f}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700}.primary{background:#147a3d;color:#fff}.secondary{background:#e8eef8;color:#12233f}
+#langBtn{display:block;margin:0 auto;background:#1d3a6b;color:#fff;border:1px solid #3d5a8f}
+.alltools{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px;margin-top:18px}
+.note{font-size:13px;color:#4a5a75;line-height:1.7}.preview{background:#fff;color:#111;border-radius:8px;padding:34px 30px;line-height:1.9;min-height:300px}
+.preview h2{text-align:center;margin:0 0 18px}.preview table{width:100%;border-collapse:collapse;margin:14px 0}.preview th,.preview td{border:1px solid #bbb;padding:8px;text-align:start}
+.preview .total{text-align:end;font-weight:800}.sig{margin-top:44px;display:flex;justify-content:space-between;gap:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:#e8f6ec;border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:13px;color:#40536e}
+.result{font-size:20px;line-height:1.9;background:#e8f6ec;border-radius:14px;padding:18px;word-break:break-word}.itemrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:560px){.itemrow{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.no-print{display:none!important}.preview{border-radius:0;padding:10mm}}
+</style></head><body><main>
+<button id="langBtn" class="no-print" onclick="toggleLang()">English</button>
+<h1 class="no-print" data-t="title"></h1><p class="sub no-print" data-t="sub"></p>
+<section class="card no-print"><div class="grid">
+<div><label data-t="seller"></label><input id="seller" type="text" data-ph="sellerPh" ></div><div><label data-t="client"></label><input id="client" type="text" data-ph="clientPh" ></div>
+<div><label data-t="qno"></label><input id="qno" type="text" value="Q-001"></div><div><label data-t="date"></label><input id="date" type="date" class="today"></div>
+<div><label data-t="valid"></label><input id="valid" type="number" value="30" min="0"></div><div><label data-t="currency"></label><select id="currency"><option value="AED">AED</option><option value="SAR">SAR</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="OMR">OMR</option><option value="BHD">BHD</option><option value="EGP">EGP</option><option value="USD">USD</option></select></div>
+<div><label data-t="vat"></label><input id="vat" type="number" value="5" min="0" step="0.01"></div><div><label data-t="contact"></label><input id="contact" type="text" data-ph="contactPh" ></div>
+</div><label data-t="items"></label><div id="items"></div>
+<div class="actions"><button class="secondary" onclick="addItem()" data-t="addItem"></button></div>
+<div><label data-t="notes"></label><textarea id="notes" data-ph="notesPh"></textarea></div><p class="note" data-t="privacy"></p></section>
+<section class="preview" id="preview"></section><div class="actions no-print"><button class="primary" onclick="window.print()" data-t="print"></button></div>
+<a class="alltools no-print" href="https://minazaherzaky.github.io/cv-builder/kind-eagle/">🧰 كل الأدوات | All Tools</a>
+</main><script>const T={ar:{title:'مولد عرض سعر مجاني',sub:'اعمل عرض سعر احترافي بالعربي أو الإنجليزي واطبعه أو احفظه PDF.',seller:'اسم شركتك / البائع',sellerPh:'مثال: شركة النسر للخدمات',client:'العميل',clientPh:'اسم العميل أو شركته',qno:'رقم عرض السعر',date:'التاريخ',valid:'صالح لمدة (يوم)',currency:'العملة',vat:'ضريبة القيمة المضافة % (0 لو لا توجد)',contact:'بيانات التواصل',contactPh:'هاتف / بريد إلكتروني',items:'البنود (الوصف، الكمية، سعر الوحدة)',addItem:'+ إضافة بند',notes:'ملاحظات وشروط',notesPh:'مثال: الدفع 50% مقدمًا، والتسليم خلال أسبوعين.',privacy:'بياناتك بتفضل على جهازك، ومفيش حاجة بتتبعت لأي خادم.',print:'طباعة / حفظ PDF',docTitle:'عرض سعر',to:'إلى',from:'من',desc:'الوصف',qty:'الكمية',unit:'سعر الوحدة',line:'الإجمالي',subtotal:'المجموع قبل الضريبة',vatLabel:'ضريبة القيمة المضافة',grand:'الإجمالي',validText:'هذا العرض صالح لمدة',days:'يوم من تاريخه.',remove:'حذف',itemPh:'وصف الخدمة أو المنتج'},
+en:{title:'Free Quotation Generator',sub:'Create a professional quotation in Arabic or English and print or save it as PDF.',seller:'Your company / seller',sellerPh:'e.g. Eagle Services LLC',client:'Client',clientPh:'Client or company name',qno:'Quotation number',date:'Date',valid:'Valid for (days)',currency:'Currency',vat:'VAT % (0 if none)',contact:'Contact details',contactPh:'Phone / email',items:'Items (description, quantity, unit price)',addItem:'+ Add item',notes:'Notes & terms',notesPh:'e.g. 50% upfront, delivery within two weeks.',privacy:'Your data stays on your device; nothing is sent to any server.',print:'Print / Save PDF',docTitle:'Quotation',to:'To',from:'From',desc:'Description',qty:'Qty',unit:'Unit price',line:'Total',subtotal:'Subtotal',vatLabel:'VAT',grand:'Grand total',validText:'This quotation is valid for',days:'days from its date.',remove:'Remove',itemPh:'Service or product description'}};
+let lang='ar';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>($(id)?$(id).value.trim():'');
+const num=id=>parseFloat(val(id))||0;
+function fmt(n){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(v){if(!v)return '____';const d=new Date(v+'T00:00:00');return d.toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'})}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=T[lang].title;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||'');
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.ph]||'');
+$('langBtn').textContent=lang==='ar'?'English':'العربية';render();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+document.addEventListener('input',()=>render());document.addEventListener('change',()=>render());
+window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('input[type=date].today').forEach(e=>{if(!e.value)e.value=new Date().toISOString().slice(0,10)});applyLang();});
+
+function addItem(d='',q=1,p=''){const r=document.createElement('div');r.className='itemrow';
+r.innerHTML=`<input class="idesc" placeholder="${T[lang].itemPh}" value="${esc(d)}"><input class="iqty" type="number" min="0" step="any" value="${q}"><input class="iprice" type="number" min="0" step="any" value="${p}"><button class="secondary" onclick="this.parentElement.remove();render()">${T[lang].remove}</button>`;
+$('items').appendChild(r);render();}
+function render(){const t=T[lang];let sub=0,rows='';
+document.querySelectorAll('.itemrow').forEach(r=>{const d=r.querySelector('.idesc').value,q=parseFloat(r.querySelector('.iqty').value)||0,p=parseFloat(r.querySelector('.iprice').value)||0;sub+=q*p;
+rows+=`<tr><td>${esc(d)||'—'}</td><td>${q}</td><td>${fmt(p)}</td><td>${fmt(q*p)}</td></tr>`;});
+const vat=sub*num('vat')/100,cur=val('currency');
+$('preview').innerHTML=`<h2>${t.docTitle}</h2><p><b>${t.from}:</b> ${esc(val('seller'))||'____'}<br><b>${t.to}:</b> ${esc(val('client'))||'____'}<br>${t.qno}: ${esc(val('qno'))} · ${t.date}: ${fmtDate(val('date'))}${val('contact')?'<br>'+esc(val('contact')):''}</p>
+<table><tr><th>${t.desc}</th><th>${t.qty}</th><th>${t.unit}</th><th>${t.line}</th></tr>${rows}</table>
+<p class="total">${t.subtotal}: ${fmt(sub)} ${cur}<br>${t.vatLabel} (${num('vat')}%): ${fmt(vat)} ${cur}<br>${t.grand}: ${fmt(sub+vat)} ${cur}</p>
+<p>${t.validText} ${num('valid')} ${t.days}</p>${val('notes')?'<p>'+esc(val('notes')).replace(/\n/g,'<br>')+'</p>':''}`;}
+addItem('',1,'');addItem('',1,'');
+</script></body></html>

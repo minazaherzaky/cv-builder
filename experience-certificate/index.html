@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولد شهادة خبرة | Kind Eagle Tools</title><meta name="description" content="اعمل شهادة خبرة احترافية بالعربي أو الإنجليزي واطبعها أو احفظها PDF مجانًا."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0f1f3d;color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 44px}h1{font-size:25px;text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:#c9d6f2;margin:0 0 18px;line-height:1.7}.card{background:#fff;color:#12233f;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e6;border-radius:10px;font:inherit;background:#fff;color:#12233f}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700}.primary{background:#147a3d;color:#fff}.secondary{background:#e8eef8;color:#12233f}
+#langBtn{display:block;margin:0 auto;background:#1d3a6b;color:#fff;border:1px solid #3d5a8f}
+.alltools{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px;margin-top:18px}
+.note{font-size:13px;color:#4a5a75;line-height:1.7}.preview{background:#fff;color:#111;border-radius:8px;padding:34px 30px;line-height:1.9;min-height:300px}
+.preview h2{text-align:center;margin:0 0 18px}.preview table{width:100%;border-collapse:collapse;margin:14px 0}.preview th,.preview td{border:1px solid #bbb;padding:8px;text-align:start}
+.preview .total{text-align:end;font-weight:800}.sig{margin-top:44px;display:flex;justify-content:space-between;gap:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:#e8f6ec;border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:13px;color:#40536e}
+.result{font-size:20px;line-height:1.9;background:#e8f6ec;border-radius:14px;padding:18px;word-break:break-word}.itemrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:560px){.itemrow{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.no-print{display:none!important}.preview{border-radius:0;padding:10mm}}
+</style></head><body><main>
+<button id="langBtn" class="no-print" onclick="toggleLang()">English</button>
+<h1 class="no-print" data-t="title"></h1><p class="sub no-print" data-t="sub"></p>
+<section class="card no-print"><div class="grid">
+<div><label data-t="company"></label><input id="company" type="text" data-ph="companyPh" ></div><div><label data-t="name"></label><input id="name" type="text" data-ph="namePh" ></div>
+<div><label data-t="job"></label><input id="job" type="text" data-ph="jobPh" ></div><div><label data-t="dept"></label><input id="dept" type="text" data-ph="deptPh" ></div>
+<div><label data-t="from"></label><input id="from" type="date" ></div><div><label data-t="to"></label><input id="to" type="date" ></div>
+<div><label data-t="signatory"></label><input id="signatory" type="text" data-ph="signatoryPh" ></div><div><label data-t="date"></label><input id="date" type="date" class="today"></div>
+</div><div><label data-t="duties"></label><textarea id="duties" data-ph="dutiesPh"></textarea></div><p class="note" data-t="privacy"></p><p class="note" data-t="warn"></p></section>
+<section class="preview" id="preview"></section><div class="actions no-print"><button class="primary" onclick="window.print()" data-t="print"></button></div>
+<a class="alltools no-print" href="https://minazaherzaky.github.io/cv-builder/kind-eagle/">🧰 كل الأدوات | All Tools</a>
+</main><script>const T={ar:{title:'مولد شهادة خبرة',sub:'اعمل شهادة خبرة احترافية بالعربي أو الإنجليزي واطبعها PDF.',company:'اسم الشركة',companyPh:'اسم الشركة',name:'اسم الموظف',namePh:'الاسم الكامل',job:'المسمى الوظيفي',jobPh:'مثال: ممثل خدمة عملاء',dept:'القسم (اختياري)',deptPh:'مثال: مركز الاتصال',from:'تاريخ الالتحاق',to:'تاريخ انتهاء الخدمة',signatory:'اسم الموقّع ووظيفته',signatoryPh:'مثال: مدير الموارد البشرية',date:'تاريخ الإصدار',duties:'أهم المهام (اختياري)',dutiesPh:'اكتب أهم المهام أو الإنجازات',privacy:'بياناتك بتفضل على جهازك، ومفيش حاجة بتتبعت لأي خادم.',warn:'ده قالب جاهز؛ الشهادة الرسمية لازم تصدر على ورق الشركة وتتوقع وتتختم من جهة العمل.',print:'طباعة / حفظ PDF',docTitle:'شهادة خبرة',certify:'تشهد',that:'بأن السيد/ة',worked:'قد عمل لدينا بوظيفة',inDept:'بقسم',period:'وذلك من',toWord:'إلى',dutiesText:'وكان من أهم مهامه',wish:'وقد أدى عمله بكفاءة والتزام، ونتمنى له التوفيق.',issued:'حررت هذه الشهادة بناءً على طلبه.',sign:'التوقيع والختم'},
+en:{title:'Experience Certificate Generator',sub:'Create a professional experience certificate in Arabic or English and save it as PDF.',company:'Company name',companyPh:'Company name',name:'Employee name',namePh:'Full name',job:'Job title',jobPh:'e.g. Customer Service Representative',dept:'Department (optional)',deptPh:'e.g. Contact Center',from:'Start date',to:'End date',signatory:'Signatory name & title',signatoryPh:'e.g. HR Manager',date:'Issue date',duties:'Key duties (optional)',dutiesPh:'Main duties or achievements',privacy:'Your data stays on your device; nothing is sent to any server.',warn:'This is a template; an official certificate must be issued on company letterhead and signed/stamped by the employer.',print:'Print / Save PDF',docTitle:'Experience Certificate',certify:'This is to certify that',that:'',worked:'was employed with us as',inDept:'in the',period:'from',toWord:'to',dutiesText:'Key duties included',wish:'He/She performed the role efficiently and professionally. We wish him/her every success.',issued:'This certificate is issued upon request.',sign:'Signature & stamp'}};
+let lang='ar';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>($(id)?$(id).value.trim():'');
+const num=id=>parseFloat(val(id))||0;
+function fmt(n){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(v){if(!v)return '____';const d=new Date(v+'T00:00:00');return d.toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'})}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=T[lang].title;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||'');
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.ph]||'');
+$('langBtn').textContent=lang==='ar'?'English':'العربية';render();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+document.addEventListener('input',()=>render());document.addEventListener('change',()=>render());
+window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('input[type=date].today').forEach(e=>{if(!e.value)e.value=new Date().toISOString().slice(0,10)});applyLang();});
+
+function render(){const t=T[lang];
+const who=lang==='ar'?`${t.certify} <b>${esc(val('company'))||'____'}</b> ${t.that} <b>${esc(val('name'))||'____'}</b> ${t.worked} <b>${esc(val('job'))||'____'}</b>${val('dept')?' '+t.inDept+' '+esc(val('dept')):''} ${t.period} <b>${fmtDate(val('from'))}</b> ${t.toWord} <b>${fmtDate(val('to'))}</b>.`
+:`${t.certify} <b>${esc(val('name'))||'____'}</b> ${t.worked} <b>${esc(val('job'))||'____'}</b>${val('dept')?' '+t.inDept+' '+esc(val('dept'))+' department':''} at <b>${esc(val('company'))||'____'}</b> ${t.period} <b>${fmtDate(val('from'))}</b> ${t.toWord} <b>${fmtDate(val('to'))}</b>.`;
+$('preview').innerHTML=`<h2>${t.docTitle}</h2><p>${who}</p>
+${val('duties')?`<p>${t.dutiesText}: ${esc(val('duties')).replace(/\n/g,'<br>')}</p>`:''}
+<p>${t.wish}</p><p>${t.issued}</p><p>${t.date}: ${fmtDate(val('date'))}</p>
+<div class="sig"><span>${esc(val('signatory'))||'____'}</span><span>${t.sign}: ____________</span></div>`;}
+</script></body></html>

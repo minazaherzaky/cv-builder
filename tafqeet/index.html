@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفقيط الأرقام | Kind Eagle Tools</title><meta name="description" content="حوّل أي مبلغ إلى كلمات بالعربي والإنجليزي للشيكات والعقود والإيصالات، بعملات الخليج ومصر والدولار."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0f1f3d;color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 44px}h1{font-size:25px;text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:#c9d6f2;margin:0 0 18px;line-height:1.7}.card{background:#fff;color:#12233f;border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6e6;border-radius:10px;font:inherit;background:#fff;color:#12233f}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700}.primary{background:#147a3d;color:#fff}.secondary{background:#e8eef8;color:#12233f}
+#langBtn{display:block;margin:0 auto;background:#1d3a6b;color:#fff;border:1px solid #3d5a8f}
+.alltools{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px;margin-top:18px}
+.note{font-size:13px;color:#4a5a75;line-height:1.7}.preview{background:#fff;color:#111;border-radius:8px;padding:34px 30px;line-height:1.9;min-height:300px}
+.preview h2{text-align:center;margin:0 0 18px}.preview table{width:100%;border-collapse:collapse;margin:14px 0}.preview th,.preview td{border:1px solid #bbb;padding:8px;text-align:start}
+.preview .total{text-align:end;font-weight:800}.sig{margin-top:44px;display:flex;justify-content:space-between;gap:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:#e8f6ec;border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:26px}.stat span{font-size:13px;color:#40536e}
+.result{font-size:20px;line-height:1.9;background:#e8f6ec;border-radius:14px;padding:18px;word-break:break-word}.itemrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:560px){.itemrow{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.no-print{display:none!important}.preview{border-radius:0;padding:10mm}}
+</style></head><body><main>
+<button id="langBtn" class="no-print" onclick="toggleLang()">English</button>
+<h1 class="no-print" data-t="title"></h1><p class="sub no-print" data-t="sub"></p>
+<section class="card"><div class="grid">
+<div><label data-t="amount"></label><input id="amount" type="text" inputmode="decimal" value="1234567.89"></div>
+<div><label data-t="currency"></label><select id="currency"><option value="AED">AED</option><option value="SAR">SAR</option><option value="QAR">QAR</option><option value="KWD">KWD</option><option value="OMR">OMR</option><option value="BHD">BHD</option><option value="EGP">EGP</option><option value="USD">USD</option></select></div>
+</div><p class="note" data-t="hint"></p></section>
+<section class="card"><label data-t="arResult"></label><div class="result" id="arOut" dir="rtl" lang="ar"></div>
+<label data-t="enResult"></label><div class="result" id="enOut" dir="ltr" lang="en"></div>
+<div class="actions"><button class="secondary" onclick="copyOut('arOut')" data-t="copyAr"></button><button class="secondary" onclick="copyOut('enOut')" data-t="copyEn"></button></div></section>
+<a class="alltools no-print" href="https://minazaherzaky.github.io/cv-builder/kind-eagle/">🧰 كل الأدوات | All Tools</a>
+</main><script>const T={ar:{title:'تفقيط الأرقام: تحويل الرقم إلى كلمات',sub:'حوّل أي مبلغ إلى كلمات بالعربي والإنجليزي للشيكات والعقود والإيصالات.',amount:'المبلغ',currency:'العملة',hint:'اكتب المبلغ بالأرقام، والكسور بعد النقطة. الدينار والريال العُماني كسورهما 3 خانات (فلس/بيسة).',arResult:'بالعربي',enResult:'بالإنجليزي',copyAr:'نسخ العربي',copyEn:'نسخ الإنجليزي',copied:'اتنسخ ✓'},
+en:{title:'Number to Words (Tafqeet)',sub:'Convert any amount to words in Arabic and English for cheques, contracts, and receipts.',amount:'Amount',currency:'Currency',hint:'Type the amount in digits, decimals after the point. Dinar and Omani rial use 3 decimal places (fils/baisa).',arResult:'In Arabic',enResult:'In English',copyAr:'Copy Arabic',copyEn:'Copy English',copied:'Copied ✓'}};
+let lang='ar';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>($(id)?$(id).value.trim():'');
+const num=id=>parseFloat(val(id))||0;
+function fmt(n){return n.toLocaleString(lang==='ar'?'ar-EG':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(v){if(!v)return '____';const d=new Date(v+'T00:00:00');return d.toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{year:'numeric',month:'long',day:'numeric'})}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=T[lang].title;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||'');
+document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T[lang][e.dataset.ph]||'');
+$('langBtn').textContent=lang==='ar'?'English':'العربية';render();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+document.addEventListener('input',()=>render());document.addEventListener('change',()=>render());
+window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('input[type=date].today').forEach(e=>{if(!e.value)e.value=new Date().toISOString().slice(0,10)});applyLang();});
+
+//__TAFQ_START__
+const CUR={AED:{ar:['درهم','درهمان','دراهم','درهمًا'],subAr:['فلس','فلسان','فلوس','فلسًا'],en:['dirham','dirhams'],subEn:['fils','fils'],dec:2},
+SAR:{ar:['ريال','ريالان','ريالات','ريالًا'],subAr:['هللة','هللتان','هللات','هللة'],en:['riyal','riyals'],subEn:['halala','halalas'],dec:2},
+QAR:{ar:['ريال','ريالان','ريالات','ريالًا'],subAr:['درهم','درهمان','دراهم','درهمًا'],en:['riyal','riyals'],subEn:['dirham','dirhams'],dec:2},
+KWD:{ar:['دينار','ديناران','دنانير','دينارًا'],subAr:['فلس','فلسان','فلوس','فلسًا'],en:['dinar','dinars'],subEn:['fils','fils'],dec:3},
+OMR:{ar:['ريال','ريالان','ريالات','ريالًا'],subAr:['بيسة','بيستان','بيسات','بيسة'],en:['rial','rials'],subEn:['baisa','baisa'],dec:3},
+BHD:{ar:['دينار','ديناران','دنانير','دينارًا'],subAr:['فلس','فلسان','فلوس','فلسًا'],en:['dinar','dinars'],subEn:['fils','fils'],dec:3},
+EGP:{ar:['جنيه','جنيهان','جنيهات','جنيهًا'],subAr:['قرش','قرشان','قروش','قرشًا'],en:['pound','pounds'],subEn:['piaster','piasters'],dec:2},
+USD:{ar:['دولار','دولاران','دولارات','دولارًا'],subAr:['سنت','سنتان','سنتات','سنتًا'],en:['dollar','dollars'],subEn:['cent','cents'],dec:2}};
+const AR1=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+const AR10=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+const AR100=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function arBelow1000(n){const p=[];const h=Math.floor(n/100),r=n%100;if(h)p.push(AR100[h]);
+if(r){if(r<20)p.push(AR1[r]);else{const o=r%10,t=Math.floor(r/10);p.push(o?AR1[o]+' و'+AR10[t]:AR10[t]);}}return p.join(' و');}
+function arScale(n,forms){ // forms [one,two,plural(3-10),accusative(11+)]
+if(n===1)return forms[0];if(n===2)return forms[1];
+if(n<=10)return arBelow1000(n)+' '+forms[2];return arBelow1000(n)+' '+forms[3];}
+function arNumber(n){if(n===0)return 'صفر';const p=[];
+const b=Math.floor(n/1e9),m=Math.floor(n%1e9/1e6),th=Math.floor(n%1e6/1e3),r=n%1000;
+if(b)p.push(arScale(b,['مليار','ملياران','مليارات','مليارًا']));
+if(m)p.push(arScale(m,['مليون','مليونان','ملايين','مليونًا']));
+if(th)p.push(arScale(th,['ألف','ألفان','آلاف','ألفًا']));
+if(r)p.push(arBelow1000(r));return p.join(' و');}
+function arUnit(n,forms){if(n===0)return '';if(n===1)return forms[0]+' واحد';if(n===2)return forms[1];
+if(n<=10)return arNumber(n)+' '+forms[2];if(n%100===0)return arNumber(n)+' '+forms[0];return arNumber(n)+' '+forms[3];}
+const EN1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const EN10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function enBelow1000(n){const p=[];const h=Math.floor(n/100),r=n%100;if(h)p.push(EN1[h]+' hundred');
+if(r){if(r<20)p.push(EN1[r]);else{const o=r%10;p.push(EN10[Math.floor(r/10)]+(o?'-'+EN1[o]:''));}}return p.join(' ');}
+function enNumber(n){if(n===0)return 'zero';const p=[];
+const scales=[[1e9,'billion'],[1e6,'million'],[1e3,'thousand']];
+for(const[v,w]of scales){const q=Math.floor(n/v);if(q){p.push(enBelow1000(q)+' '+w);n%=v;}}
+if(n)p.push(enBelow1000(n));return p.join(' ');}
+function tafqeet(amountStr,curCode){
+const c=CUR[curCode];let s=String(amountStr).replace(/,/g,'').trim();
+if(!/^\d*(\.\d*)?$/.test(s)||s===''||s==='.')return{ar:'—',en:'—'};
+let[intPart,decPart='']=s.split('.');intPart=intPart||'0';
+decPart=(decPart+'000').slice(0,c.dec);const whole=parseInt(intPart,10),sub=parseInt(decPart||'0',10);
+let ar=whole===0&&sub===0?'صفر '+c.ar[2]:arUnit(whole,c.ar);
+if(sub)ar+=(ar?' و':'')+arUnit(sub,c.subAr);
+let en=(whole===0&&sub===0)?'zero '+c.en[1]:whole?enNumber(whole)+' '+(whole===1?c.en[0]:c.en[1]):'';
+if(sub)en+=(en?' and ':'')+enNumber(sub)+' '+(sub===1?c.subEn[0]:c.subEn[1]);
+return{ar,en:en.charAt(0).toUpperCase()+en.slice(1)};}
+//__TAFQ_END__
+function copyOut(id){navigator.clipboard&&navigator.clipboard.writeText($(id).textContent);}
+function render(){const r=tafqeet(val('amount'),val('currency'));$('arOut').textContent=r.ar;$('enOut').textContent=r.en;}
+</script></body></html>
