@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة صافي الراتب في الإمارات | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية لصافي الراتب في الإمارات للوافدين والمواطنين مع خصم المعاشات 5% أو 11%.">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة صافي الراتب في الإمارات" data-en="UAE Net Salary Calculator">حاسبة صافي الراتب في الإمارات</h1><p class="sub" data-ar="في الإمارات مفيش ضريبة دخل على الأفراد، والوافد غير الخليجي ما بيتخصمش منه معاشات، فصافي راتبه هو إجمالي راتبه. المواطن الإماراتي بيتخصم منه اشتراك معاشات حسب تاريخ التحاقه بالعمل." data-en="The UAE has no personal income tax, and non-GCC expats have no pension deduction, so net pay equals gross pay. UAE nationals have a pension contribution deducted depending on when they first joined the workforce.">في الإمارات مفيش ضريبة دخل على الأفراد، والوافد غير الخليجي ما بيتخصمش منه معاشات، فصافي راتبه هو إجمالي راتبه. المواطن الإماراتي بيتخصم منه اشتراك معاشات حسب تاريخ التحاقه بالعمل.</p><div class="row"><div><label data-ar="الراتب الأساسي الشهري (درهم)" data-en="Monthly basic salary (AED)">الراتب الأساسي الشهري (درهم)</label><input id="basic" type="number" min="0" step="any" value="8000"></div><div><label data-ar="البدلات الشهرية الثابتة (درهم)" data-en="Fixed monthly allowances (AED)">البدلات الشهرية الثابتة (درهم)</label><input id="allow" type="number" min="0" step="any" value="3000"></div></div><label data-ar="الفئة" data-en="Category">الفئة</label><select id="cat"><option value="0" data-ar="وافد (غير خليجي): من غير خصم" data-en="Expat (non-GCC): no deduction">وافد (غير خليجي): من غير خصم</option><option value="5" data-ar="مواطن التحق بالعمل قبل 31 أكتوبر 2023: خصم 5%" data-en="UAE national joined before 31 Oct 2023: 5% deduction">مواطن التحق بالعمل قبل 31 أكتوبر 2023: خصم 5%</option><option value="11" data-ar="مواطن التحق بالعمل من 31 أكتوبر 2023: خصم 11%" data-en="UAE national joined from 31 Oct 2023: 11% deduction">مواطن التحق بالعمل من 31 أكتوبر 2023: خصم 11%</option><option value="custom" data-ar="نسبة مخصوصة" data-en="Custom percentage">نسبة مخصوصة</option></select><label data-ar="النسبة المخصوصة % (لو اخترتها)" data-en="Custom percentage % (if selected)">النسبة المخصوصة % (لو اخترتها)</label><input id="custom" type="number" min="0" step="any" value="5"><label style="font-weight:400"><input id="iloe" type="checkbox" style="width:auto"> <span data-ar="اخصم قسط التأمين ضد التعطل ILOE (5 دراهم لو الأساسي أقل من 16,000 و10 دراهم لو أكتر، وبيتدفع منفصل مش خصم من صاحب العمل)" data-en="Subtract ILOE unemployment insurance premium (AED 5 if basic under 16,000, AED 10 if above; paid separately, not an employer deduction)">اخصم قسط التأمين ضد التعطل ILOE (5 دراهم لو الأساسي أقل من 16,000 و10 دراهم لو أكتر، وبيتدفع منفصل مش خصم من صاحب العمل)</span></label><button id="calc" data-ar="احسب الصافي" data-en="Calculate net salary">احسب الصافي</button><div class="result" id="result"></div><p class="note" data-ar="اشتراك معاشات المواطن في القطاع الخاص بيتحسب على راتب العقد شامل البدلات الثابتة مش الأساسي بس، وبحد أقصى لراتب الاشتراك 50,000 درهم في نظام قانون 1999 و70,000 درهم في نظام المرسوم بقانون 57 لسنة 2023، والحاسبة بتطبق الحدين دول. أبوظبي لها صندوق معاشات خاص بنفس نسبتي 5% و11% تقريبًا وتواريخ التحاق قريبة. أرقام تقديرية ومش استشارة قانونية، راجع جهة عملك أو هيئة المعاشات." data-en="For UAE nationals in the private sector, pension contribution is based on contract salary including fixed allowances, not basic only, capped at AED 50,000 under the 1999 law regime and AED 70,000 under Decree-Law 57 of 2023; this calculator applies those caps. Abu Dhabi has its own pension fund with similar 5% and 11% rates and close joining dates. Indicative only, not legal advice; check your employer or GPSSA.">اشتراك معاشات المواطن في القطاع الخاص بيتحسب على راتب العقد شامل البدلات الثابتة مش الأساسي بس، وبحد أقصى لراتب الاشتراك 50,000 درهم في نظام قانون 1999 و70,000 درهم في نظام المرسوم بقانون 57 لسنة 2023، والحاسبة بتطبق الحدين دول. أبوظبي لها صندوق معاشات خاص بنفس نسبتي 5% و11% تقريبًا وتواريخ التحاق قريبة. أرقام تقديرية ومش استشارة قانونية، راجع جهة عملك أو هيئة المعاشات.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة صافي الراتب في الإمارات | احسبها في ثواني',en:'UAE Net Salary Calculator'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('option[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+function onLangChange(){if(document.getElementById('result').style.display==='block')calc();}
+
+function calc(){var basic=val('basic'),allow=val('allow'),gross=basic+allow;var cat=document.getElementById('cat').value;var box=document.getElementById('result');box.style.display='block';
+if(!(gross>0)){box.innerHTML=(lang==='ar')?'اكتب الراتب الأساسي والبدلات.':'Please enter basic salary and allowances.';return;}
+var pct=(cat==='custom')?val('custom'):parseFloat(cat);var cap=(cat==='5')?50000:(cat==='11')?70000:Infinity;var base=Math.min(gross,cap);var deduction=base*pct/100;
+var iloe=document.getElementById('iloe').checked?(basic<16000?5:10):0;var net=gross-deduction-iloe;
+box.innerHTML='<div class="amount">'+fmt(net)+((lang==='ar')?' درهم':' AED')+'</div>'
++((lang==='ar')?('إجمالي الراتب: '+fmt(gross)+' درهم<br>خصم المعاشات ('+pct+'% من '+fmt(base)+'): '+fmt(deduction)+' درهم'+(iloe?'<br>قسط ILOE: '+fmt(iloe)+' درهم':'')+'<br>الصافي: '+fmt(net)+' درهم')
+:('Gross salary: '+fmt(gross)+' AED<br>Pension deduction ('+pct+'% of '+fmt(base)+'): '+fmt(deduction)+' AED'+(iloe?'<br>ILOE premium: '+fmt(iloe)+' AED':'')+'<br>Net: '+fmt(net)+' AED'));}
+document.getElementById('calc').onclick=calc;
+</script>
+</body>
+</html>

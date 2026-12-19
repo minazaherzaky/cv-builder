@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مكافأة نهاية الخدمة في البحرين | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية لمكافأة نهاية الخدمة في البحرين حسب المادة 116 وقرار 109 لسنة 2023.">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة مكافأة نهاية الخدمة في البحرين" data-en="Bahrain End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في البحرين</h1><p class="sub" data-ar="حسب قانون العمل رقم 36 لسنة 2012، المادة 116: نصف راتب شهر عن كل سنة من أول 3 سنين وراتب شهر عن كل سنة بعدها، على آخر راتب أساسي مضافًا إليه العلاوة الاجتماعية إن وجدت، ومن غير تخفيض عند الاستقالة." data-en="Under Labour Law No. 36 of 2012, Article 116: half a month per year for the first 3 years and one month per year after, on the last basic wage plus social allowance if any, with no reduction on resignation.">حسب قانون العمل رقم 36 لسنة 2012، المادة 116: نصف راتب شهر عن كل سنة من أول 3 سنين وراتب شهر عن كل سنة بعدها، على آخر راتب أساسي مضافًا إليه العلاوة الاجتماعية إن وجدت، ومن غير تخفيض عند الاستقالة.</p><label data-ar="آخر راتب أساسي + العلاوة الاجتماعية شهريًا (دينار بحريني)" data-en="Last basic wage + social allowance per month (BHD)">آخر راتب أساسي + العلاوة الاجتماعية شهريًا (دينار بحريني)</label><input id="wage" type="number" min="0" step="any" value="600"><div class="row"><div><label data-ar="إجمالي سنين الخدمة" data-en="Total years of service">إجمالي سنين الخدمة</label><input id="years" type="number" min="0" step="any" value="5"></div><div><label data-ar="منها سنين قبل 1 مارس 2024" data-en="Of which, years before 1 March 2024">منها سنين قبل 1 مارس 2024</label><input id="pre" type="number" min="0" step="any" value="0"></div></div><button id="calc" data-ar="احسب المكافأة" data-en="Calculate gratuity">احسب المكافأة</button><div class="result" id="result"></div><p class="note" data-ar="لغير البحرينيين في القطاع الخاص: خدمة ما قبل 1 مارس 2024 بيدفعها صاحب العمل مباشرة، وخدمة ما بعد التاريخ ده بتدفعها هيئة التأمين الاجتماعي من اشتراكات صاحب العمل (4.2% أول 3 سنين و8.4% بعدها) حسب قرار رئيس مجلس الوزراء 109 لسنة 2023، وبحد أقصى الاشتراكات المدفوعة فعليًا. البحرينيون على نظام معاشات التأمين الاجتماعي مش المكافأة دي. أرقام تقديرية ومش استشارة قانونية، راجع سجلك عند الهيئة أو عقدك." data-en="For non-Bahrainis in the private sector: service before 1 March 2024 is paid directly by the employer; service after that date is paid by the Social Insurance Organization from employer contributions (4.2% for the first 3 years, 8.4% after) under Prime Minister Decision 109 of 2023, capped at contributions actually paid. Bahrainis are under the SIO pension system, not this gratuity. Indicative only, not legal advice; check your SIO record or contract.">لغير البحرينيين في القطاع الخاص: خدمة ما قبل 1 مارس 2024 بيدفعها صاحب العمل مباشرة، وخدمة ما بعد التاريخ ده بتدفعها هيئة التأمين الاجتماعي من اشتراكات صاحب العمل (4.2% أول 3 سنين و8.4% بعدها) حسب قرار رئيس مجلس الوزراء 109 لسنة 2023، وبحد أقصى الاشتراكات المدفوعة فعليًا. البحرينيون على نظام معاشات التأمين الاجتماعي مش المكافأة دي. أرقام تقديرية ومش استشارة قانونية، راجع سجلك عند الهيئة أو عقدك.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة مكافأة نهاية الخدمة في البحرين | احسبها في ثواني',en:'Bahrain End-of-Service Gratuity Calculator'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('option[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+function onLangChange(){if(document.getElementById('result').style.display==='block')calc();}
+
+function F(y,w){return (Math.min(y,3)*0.5+Math.max(y-3,0)*1)*w;}
+function calc(){var wage=val('wage'),years=val('years'),pre=Math.min(val('pre'),years);var box=document.getElementById('result');box.style.display='block';
+if(!(wage>0)||!(years>0)){box.innerHTML=(lang==='ar')?'اكتب الراتب وسنين الخدمة.':'Please enter wage and years of service.';return;}
+var total=F(years,wage),employer=F(pre,wage),sio=total-employer;
+box.innerHTML='<div class="amount">'+fmt(total)+((lang==='ar')?' دينار بحريني':' BHD')+'</div>'
++((lang==='ar')?('على صاحب العمل (خدمة قبل مارس 2024): '+fmt(employer)+' دينار<br>على هيئة التأمين الاجتماعي (خدمة بعد مارس 2024): '+fmt(sio)+' دينار')
+:('Payable by employer (pre-March 2024 service): '+fmt(employer)+' BHD<br>Payable by SIO (post-March 2024 service): '+fmt(sio)+' BHD'));}
+document.getElementById('calc').onclick=calc;
+</script>
+</body>
+</html>

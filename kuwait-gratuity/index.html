@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مكافأة نهاية الخدمة في الكويت | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية لمكافأة نهاية الخدمة في الكويت حسب المواد 51 إلى 53 من قانون العمل رقم 6 لسنة 2010.">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة مكافأة نهاية الخدمة في الكويت" data-en="Kuwait End-of-Service Indemnity Calculator">حاسبة مكافأة نهاية الخدمة في الكويت</h1><p class="sub" data-ar="حسب قانون العمل في القطاع الأهلي رقم 6 لسنة 2010، المواد 51 إلى 53: للعامل بأجر شهري 15 يوم عن كل سنة من أول 5 سنين، وراتب شهر عن كل سنة بعدها، بحد أقصى راتب سنة ونصف. الحساب على آخر أجر إجمالي شامل البدلات الدورية." data-en="Under Private Sector Labour Law No. 6 of 2010, Articles 51-53: monthly-paid workers get 15 days per year for the first 5 years and one month per year after, capped at 18 months. Based on the last total wage including regular allowances.">حسب قانون العمل في القطاع الأهلي رقم 6 لسنة 2010، المواد 51 إلى 53: للعامل بأجر شهري 15 يوم عن كل سنة من أول 5 سنين، وراتب شهر عن كل سنة بعدها، بحد أقصى راتب سنة ونصف. الحساب على آخر أجر إجمالي شامل البدلات الدورية.</p><label data-ar="آخر أجر إجمالي شهري (دينار كويتي)" data-en="Last total monthly wage (KWD)">آخر أجر إجمالي شهري (دينار كويتي)</label><input id="wage" type="number" min="0" step="any" value="1000"><div class="row"><div><label data-ar="سنين الخدمة" data-en="Years of service">سنين الخدمة</label><input id="years" type="number" min="0" step="any" value="7"></div><div><label data-ar="سبب انتهاء الخدمة" data-en="Reason for leaving">سبب انتهاء الخدمة</label><select id="reason"><option value="full" data-ar="إنهاء من صاحب العمل / انتهاء العقد" data-en="Employer termination / contract end">إنهاء من صاحب العمل / انتهاء العقد</option><option value="resign" data-ar="استقالة (عقد غير محدد المدة)" data-en="Resignation (open-ended contract)">استقالة (عقد غير محدد المدة)</option></select></div></div><label data-ar="أيام العمل في الشهر لحساب الأجر اليومي" data-en="Working days per month for daily wage">أيام العمل في الشهر لحساب الأجر اليومي</label><input id="divisor" type="number" min="1" step="any" value="26"><button id="calc" data-ar="احسب المكافأة" data-en="Calculate indemnity">احسب المكافأة</button><div class="result" id="result"></div><p class="note" data-ar="الاستقالة من عقد غير محدد المدة (المادة 53): أقل من 3 سنين لا شيء، من 3 إلى أقل من 5 النصف، من 5 إلى أقل من 10 الثلثان، و10 سنين فأكثر المكافأة كاملة. الأجر اليومي هنا الأجر الشهري مقسوم على أيام العمل الفعلية (26 يومًا مع يوم راحة أسبوعي حسب المادة 67)، وتقدر تغير الرقم لو عقدك بيحسب بطريقة مختلفة. الحاسبة للعاملين بأجر شهري في القطاع الأهلي، وأرقامها تقديرية ومش استشارة قانونية، راجع عقدك أو الهيئة العامة للقوى العاملة." data-en="Resignation from an open-ended contract (Article 53): under 3 years nothing, 3 to under 5 years half, 5 to under 10 years two thirds, 10+ years full. Daily wage here is monthly wage divided by actual working days (26 with one weekly rest day, Article 67); change it if your contract calculates differently. For monthly-paid private-sector workers; indicative only, not legal advice. Check your contract or the Public Authority for Manpower.">الاستقالة من عقد غير محدد المدة (المادة 53): أقل من 3 سنين لا شيء، من 3 إلى أقل من 5 النصف، من 5 إلى أقل من 10 الثلثان، و10 سنين فأكثر المكافأة كاملة. الأجر اليومي هنا الأجر الشهري مقسوم على أيام العمل الفعلية (26 يومًا مع يوم راحة أسبوعي حسب المادة 67)، وتقدر تغير الرقم لو عقدك بيحسب بطريقة مختلفة. الحاسبة للعاملين بأجر شهري في القطاع الأهلي، وأرقامها تقديرية ومش استشارة قانونية، راجع عقدك أو الهيئة العامة للقوى العاملة.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة مكافأة نهاية الخدمة في الكويت | احسبها في ثواني',en:'Kuwait End-of-Service Indemnity Calculator'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('option[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+function onLangChange(){if(document.getElementById('result').style.display==='block')calc();}
+
+function calc(){var wage=val('wage'),years=val('years'),div=val('divisor')||26,reason=document.getElementById('reason').value;var box=document.getElementById('result');box.style.display='block';
+if(!(wage>0)||!(years>0)){box.innerHTML=(lang==='ar')?'اكتب الأجر وسنين الخدمة.':'Please enter wage and years of service.';return;}
+var daily=wage/div,first=Math.min(years,5),rest=Math.max(years-5,0);
+var accrued=first*15*daily+rest*wage;var cap=18*wage;if(accrued>cap)accrued=cap;
+var share=1,shareTxt='';
+if(reason==='resign'){if(years<3){share=0;shareTxt=(lang==='ar')?'الاستقالة قبل 3 سنين: لا تستحق مكافأة (المادة 53).':'Resignation before 3 years: no indemnity (Article 53).';}
+else if(years<5){share=0.5;shareTxt=(lang==='ar')?'نصيب الاستقالة: النصف.':'Resignation share: one half.';}
+else if(years<10){share=2/3;shareTxt=(lang==='ar')?'نصيب الاستقالة: الثلثان.':'Resignation share: two thirds.';}
+else{share=1;shareTxt=(lang==='ar')?'نصيب الاستقالة: المكافأة كاملة.':'Resignation share: full indemnity.';}}
+var amount=accrued*share;
+box.innerHTML='<div class="amount">'+fmt(amount)+((lang==='ar')?' دينار كويتي':' KWD')+'</div>'
++((lang==='ar')?('الأجر اليومي: '+fmt(daily)+' دينار<br>المكافأة المستحقة قبل نسبة الاستقالة: '+fmt(accrued)+' دينار'+(shareTxt?'<br>'+shareTxt:''))
+:('Daily wage: '+fmt(daily)+' KWD<br>Accrued indemnity before resignation share: '+fmt(accrued)+' KWD'+(shareTxt?'<br>'+shareTxt:'')));}
+document.getElementById('calc').onclick=calc;
+</script>
+</body>
+</html>

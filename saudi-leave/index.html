@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الإجازة السنوية في السعودية | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية للإجازة السنوية في السعودية حسب المادتين 109 و111 من نظام العمل.">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة الإجازة السنوية في السعودية" data-en="Saudi Annual Leave Calculator">حاسبة الإجازة السنوية في السعودية</h1><p class="sub" data-ar="حسب نظام العمل السعودي، المادة 109: إجازة سنوية مدفوعة لا تقل عن 21 يوم، و30 يوم بعد 5 سنين متصلة عند نفس صاحب العمل. والمادة 111: عند انتهاء الخدمة تستحق أجر أيام الإجازة المستحقة غير المستخدمة." data-en="Under the Saudi Labour Law, Article 109: paid annual leave of at least 21 days, and 30 days after 5 consecutive years with the same employer. Article 111: on leaving, you are paid for accrued unused leave days.">حسب نظام العمل السعودي، المادة 109: إجازة سنوية مدفوعة لا تقل عن 21 يوم، و30 يوم بعد 5 سنين متصلة عند نفس صاحب العمل. والمادة 111: عند انتهاء الخدمة تستحق أجر أيام الإجازة المستحقة غير المستخدمة.</p><div class="row"><div><label data-ar="سنين الخدمة عند نفس صاحب العمل" data-en="Years with the same employer">سنين الخدمة عند نفس صاحب العمل</label><input id="years" type="number" min="0" step="any" value="3"></div><div><label data-ar="الأجر الشهري الفعلي (ريال)" data-en="Monthly actual wage (SAR)">الأجر الشهري الفعلي (ريال)</label><input id="wage" type="number" min="0" step="any" value="6000"></div></div><label data-ar="أيام إجازة مستحقة غير مستخدمة" data-en="Accrued unused leave days">أيام إجازة مستحقة غير مستخدمة</label><input id="unused" type="number" min="0" step="any" value="14"><button id="calc" data-ar="احسب الإجازة" data-en="Calculate leave">احسب الإجازة</button><div class="result" id="result"></div><p class="note" data-ar="الأجر الفعلي عادة الأساسي مضافًا إليه البدلات الثابتة في العقد مثل السكن والنقل، والأجر اليومي الأجر الشهري مقسوم على 30. الإجازة ما بتتبدلش بفلوس أثناء الخدمة (المادة 109)، والمقابل النقدي بيستحق عند انتهاء الخدمة عن الأيام غير المستخدمة (المادة 111) أو كأجر إجازة مقدم قبل السفر. العقد ممكن يديك أكتر من الحد الأدنى. أرقام تقديرية ومش استشارة قانونية." data-en="Actual wage usually means basic plus fixed contractual allowances such as housing and transport; daily wage is monthly wage divided by 30. Leave cannot be exchanged for cash during service (Article 109); cash value is due on leaving for unused days (Article 111) or as advance leave pay. Your contract may give more than the minimum. Indicative only, not legal advice.">الأجر الفعلي عادة الأساسي مضافًا إليه البدلات الثابتة في العقد مثل السكن والنقل، والأجر اليومي الأجر الشهري مقسوم على 30. الإجازة ما بتتبدلش بفلوس أثناء الخدمة (المادة 109)، والمقابل النقدي بيستحق عند انتهاء الخدمة عن الأيام غير المستخدمة (المادة 111) أو كأجر إجازة مقدم قبل السفر. العقد ممكن يديك أكتر من الحد الأدنى. أرقام تقديرية ومش استشارة قانونية.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة الإجازة السنوية في السعودية | احسبها في ثواني',en:'Saudi Annual Leave Calculator'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('option[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+function onLangChange(){if(document.getElementById('result').style.display==='block')calc();}
+
+function calc(){var years=val('years'),wage=val('wage'),unused=val('unused');var box=document.getElementById('result');box.style.display='block';
+if(!(wage>0)){box.innerHTML=(lang==='ar')?'اكتب الأجر الشهري الفعلي.':'Please enter your monthly actual wage.';return;}
+var entitlement=(years>=5)?30:21;var accrual=entitlement/12;var daily=wage/30;var amount=unused*daily;
+box.innerHTML='<div class="amount">'+fmt(amount)+((lang==='ar')?' ريال':' SAR')+'</div>'
++((lang==='ar')?('استحقاقك السنوي: '+entitlement+' يوم (بيتراكم '+accrual.toFixed(2)+' يوم كل شهر)<br>الأجر اليومي: '+fmt(daily)+' ريال<br>قيمة '+unused+' يوم غير مستخدم: '+fmt(amount)+' ريال')
+:('Your annual entitlement: '+entitlement+' days (accrues '+accrual.toFixed(2)+' days per month)<br>Daily wage: '+fmt(daily)+' SAR<br>Value of '+unused+' unused days: '+fmt(amount)+' SAR'));}
+document.getElementById('calc').onclick=calc;
+</script>
+</body>
+</html>
