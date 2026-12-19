@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة صافي الراتب في السعودية | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية لصافي الراتب في السعودية بعد خصم التأمينات الاجتماعية GOSI، مع الفرق بين المسجلين قبل وبعد 3 يوليو 2024.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+canvas{display:block;margin:20px auto;max-width:100%;height:auto;border:1px solid #e3e9f0;border-radius:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+
+<h1 data-ar="حاسبة صافي الراتب في السعودية" data-en="Saudi Net Salary Calculator">حاسبة صافي الراتب في السعودية</h1>
+<p class="sub" data-ar="احسب صافي راتبك بعد خصم التأمينات الاجتماعية (GOSI). الخصم بيتحسب على الأساسي + بدل السكن بس، بحد أقصى 45,000 ريال، وبدل النقل وباقي البدلات مش داخلين في الخصم." data-en="Calculate your net salary after GOSI social insurance. The deduction applies to basic salary + housing allowance only, capped at SAR 45,000; transport and other allowances are not included.">احسب صافي راتبك بعد خصم التأمينات الاجتماعية (GOSI). الخصم بيتحسب على الأساسي + بدل السكن بس، بحد أقصى 45,000 ريال، وبدل النقل وباقي البدلات مش داخلين في الخصم.</p>
+
+<label data-ar="الراتب الأساسي الشهري (ريال)" data-en="Monthly basic salary (SAR)">الراتب الأساسي الشهري (ريال)</label>
+<input id="basic" type="number" min="0" step="any" value="8000">
+<div class="row">
+<div><label data-ar="بدل السكن (ريال)" data-en="Housing allowance (SAR)">بدل السكن (ريال)</label>
+<input id="housing" type="number" min="0" step="any" value="2000"></div>
+<div><label data-ar="بدل النقل (ريال)" data-en="Transport allowance (SAR)">بدل النقل (ريال)</label>
+<input id="transport" type="number" min="0" step="any" value="1000"></div>
+</div>
+<div class="row">
+<div><label data-ar="بدلات أخرى (ريال)" data-en="Other allowances (SAR)">بدلات أخرى (ريال)</label>
+<input id="otherAllow" type="number" min="0" step="any" value="0"></div>
+<div><label data-ar="خصومات أخرى (ريال)" data-en="Other deductions (SAR)">خصومات أخرى (ريال)</label>
+<input id="otherDeduct" type="number" min="0" step="any" value="0"></div>
+</div>
+
+<label data-ar="حالتك في التأمينات" data-en="Your GOSI status">حالتك في التأمينات</label>
+<select id="cohort">
+<option value="old" data-ar="سعودي مسجل في التأمينات قبل 3 يوليو 2024" data-en="Saudi registered with GOSI before 3 July 2024">سعودي مسجل في التأمينات قبل 3 يوليو 2024</option>
+<option value="new" data-ar="سعودي أول تسجيل ليه من 3 يوليو 2024" data-en="Saudi first registered on/after 3 July 2024">سعودي أول تسجيل ليه من 3 يوليو 2024</option>
+<option value="nonsaudi" data-ar="غير سعودي" data-en="Non-Saudi">غير سعودي</option>
+</select>
+
+<button id="calc" data-ar="احسب صافي الراتب" data-en="Calculate net salary">احسب صافي الراتب</button>
+<div class="result" id="result"></div>
+
+<p class="note" data-ar="ملحوظة مهمة: السعودي المسجل قبل 3 يوليو 2024 خصمه 9.75% (9% معاشات + 0.75% ساند) وثابت. السعودي اللي أول تسجيل ليه من 3 يوليو 2024 بيخضع لنظام التأمينات الجديد: نسبة المعاشات بتزيد 0.5% كل يوليو لحد 11% في يوليو 2028، فخصمه من يوليو 2026 هو 10.75%. غير السعودي ما بيتخصمش منه حاجة، وصاحب العمل بيدفع 2% أخطار مهنية بس. الحاسبة بتطبق نسبة الشهر الحالي تلقائيًا. دي أرقام تقديرية للاسترشاد، راجع قسيمة راتبك أو التأمينات الاجتماعية للتأكيد." data-en="Important: a Saudi registered before 3 July 2024 pays a fixed 9.75% (9% annuities + 0.75% SANED). A Saudi first registered on/after 3 July 2024 is under the new Social Insurance Law: the annuities rate rises 0.5% each July up to 11% in July 2028, so the deduction is 10.75% from July 2026. A non-Saudi has nothing deducted; the employer pays 2% occupational hazards only. This calculator applies the current month's rate automatically. Figures are indicative; check your payslip or GOSI to confirm.">ملحوظة مهمة: السعودي المسجل قبل 3 يوليو 2024 خصمه 9.75% (9% معاشات + 0.75% ساند) وثابت. السعودي اللي أول تسجيل ليه من 3 يوليو 2024 بيخضع لنظام التأمينات الجديد: نسبة المعاشات بتزيد 0.5% كل يوليو لحد 11% في يوليو 2028، فخصمه من يوليو 2026 هو 10.75%. غير السعودي ما بيتخصمش منه حاجة، وصاحب العمل بيدفع 2% أخطار مهنية بس. الحاسبة بتطبق نسبة الشهر الحالي تلقائيًا. دي أرقام تقديرية للاسترشاد، راجع قسيمة راتبك أو التأمينات الاجتماعية للتأكيد.</p>
+
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var lang = 'ar';
+var TITLES = {ar: 'حاسبة صافي الراتب في السعودية | احسبها في ثواني', en: 'Saudi Net Salary Calculator | Calculate it in seconds'};
+function toggleLang() {
+  lang = (lang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = TITLES[lang];
+  document.querySelectorAll('[data-ar]').forEach(function(el) { el.textContent = el.getAttribute('data-' + lang); });
+  document.querySelectorAll('[data-ph-ar]').forEach(function(el) { el.placeholder = el.getAttribute('data-ph-' + lang); });
+  document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  if (typeof onLangChange === 'function') onLangChange();
+}
+const fmt = n => n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val = id => parseFloat(document.getElementById(id).value) || 0;
+
+function annuitiesRate(cohort){
+  if(cohort==='nonsaudi') return 0;
+  if(cohort==='old') return 9;
+  var now=new Date();
+  var steps=[[2028,7,11],[2027,7,10.5],[2026,7,10],[2025,7,9.5]];
+  for(var i=0;i<steps.length;i++){
+    var d=new Date(steps[i][0],steps[i][1]-1,1);
+    if(now>=d) return steps[i][2];
+  }
+  return 9;
+}
+function calcSalary(){
+  var basic=val('basic'),housing=val('housing'),transport=val('transport'),
+      otherAllow=val('otherAllow'),otherDeduct=val('otherDeduct');
+  var cohort=document.getElementById('cohort').value;
+  var gross=basic+housing+transport+otherAllow;
+  var contributory=Math.min(basic+housing,45000);
+  var ann=annuitiesRate(cohort);
+  var saned=(cohort==='nonsaudi')?0:0.75;
+  var empRate=ann+saned;
+  var annAmt=contributory*ann/100, sanedAmt=contributory*saned/100;
+  var gosi=annAmt+sanedAmt;
+  var net=gross-gosi-otherDeduct;
+  var employerRate=(cohort==='nonsaudi')?2:ann+saned+2;
+  var employerAmt=contributory*employerRate/100;
+  var box=document.getElementById('result'); box.style.display='block';
+  if(!(basic>0)){box.innerHTML=(lang==='ar')?'اكتب الراتب الأساسي الأول.':'Please enter your basic salary first.';return;}
+  box.innerHTML=(lang==='ar')
+    ? '<div class="amount">'+fmt(net)+' ريال</div>'
+      +'إجمالي الراتب قبل الخصم: '+fmt(gross)+' ريال<br>'
+      +'الأجر الخاضع للتأمينات (أساسي + سكن، حد أقصى 45,000): '+fmt(contributory)+' ريال<br>'
+      +'خصم المعاشات '+ann+'%: '+fmt(annAmt)+' ريال<br>'
+      +'خصم ساند '+saned+'%: '+fmt(sanedAmt)+' ريال<br>'
+      +'إجمالي خصم التأمينات '+empRate+'%: '+fmt(gosi)+' ريال<br>'
+      +(otherDeduct>0?'خصومات أخرى: '+fmt(otherDeduct)+' ريال<br>':'')
+      +'حصة صاحب العمل (للعلم بس، مش من راتبك) '+employerRate+'%: '+fmt(employerAmt)+' ريال'
+    : '<div class="amount">'+fmt(net)+' SAR</div>'
+      +'Gross salary before deductions: '+fmt(gross)+' SAR<br>'
+      +'Contributory wage (basic + housing, capped at 45,000): '+fmt(contributory)+' SAR<br>'
+      +'Annuities deduction '+ann+'%: '+fmt(annAmt)+' SAR<br>'
+      +'SANED deduction '+saned+'%: '+fmt(sanedAmt)+' SAR<br>'
+      +'Total GOSI deduction '+empRate+'%: '+fmt(gosi)+' SAR<br>'
+      +(otherDeduct>0?'Other deductions: '+fmt(otherDeduct)+' SAR<br>':'')
+      +'Employer share (for info only, not from your salary) '+employerRate+'%: '+fmt(employerAmt)+' SAR';
+}
+function onLangChange(){ if(document.getElementById('result').style.display==='block') calcSalary(); }
+document.getElementById('calc').onclick=calcSalary;
+
+</script>
+</body>
+</html>

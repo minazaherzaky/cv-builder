@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ضريبة القيمة المضافة | إضافة واستخراج</title>
+<meta name="description" content="حاسبة مجانية لضريبة القيمة المضافة بنسب الخليج: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%، مع إضافة أو استخراج الضريبة.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+canvas{display:block;margin:20px auto;max-width:100%;height:auto;border:1px solid #e3e9f0;border-radius:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+
+<h1 data-ar="حاسبة ضريبة القيمة المضافة" data-en="VAT Calculator">حاسبة ضريبة القيمة المضافة</h1>
+<p class="sub" data-ar="ضيف الضريبة على مبلغ أو استخرجها من مبلغ شامل الضريبة، بنسب الخليج الجاهزة أو نسبة مخصوصة." data-en="Add VAT to an amount or extract it from a VAT-inclusive amount, with Gulf preset rates or a custom rate.">ضيف الضريبة على مبلغ أو استخرجها من مبلغ شامل الضريبة، بنسب الخليج الجاهزة أو نسبة مخصوصة.</p>
+
+<label data-ar="المبلغ" data-en="Amount">المبلغ</label>
+<input id="amount" type="number" min="0" step="any" value="1000">
+<div class="row">
+<div><label data-ar="طريقة الحساب" data-en="Calculation mode">طريقة الحساب</label>
+<select id="mode">
+<option value="add" data-ar="إضافة الضريبة على المبلغ" data-en="Add VAT to the amount">إضافة الضريبة على المبلغ</option>
+<option value="extract" data-ar="استخراج الضريبة من مبلغ شامل" data-en="Extract VAT from an inclusive amount">استخراج الضريبة من مبلغ شامل</option>
+</select></div>
+<div><label data-ar="نسبة الضريبة" data-en="VAT rate">نسبة الضريبة</label>
+<select id="preset">
+<option value="5" data-ar="الإمارات وعُمان 5%" data-en="UAE & Oman 5%">الإمارات وعُمان 5%</option>
+<option value="15" data-ar="السعودية 15%" data-en="Saudi Arabia 15%">السعودية 15%</option>
+<option value="10" data-ar="البحرين 10%" data-en="Bahrain 10%">البحرين 10%</option>
+<option value="custom" data-ar="نسبة مخصوصة" data-en="Custom rate">نسبة مخصوصة</option>
+</select></div>
+</div>
+<div id="customWrap" style="display:none">
+<label data-ar="النسبة المخصوصة %" data-en="Custom rate %">النسبة المخصوصة %</label>
+<input id="customRate" type="number" min="0" step="any" value="5">
+</div>
+
+<button id="calc" data-ar="احسب الضريبة" data-en="Calculate VAT">احسب الضريبة</button>
+<div class="result" id="result"></div>
+
+<p class="note" data-ar="النسب الجاهزة: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%. قطر والكويت لسه ما طبقوش ضريبة قيمة مضافة. دي حاسبة للاسترشاد، راجع الجهة الضريبية في بلدك للتأكيد." data-en="Preset rates: UAE and Oman 5%, Saudi Arabia 15%, Bahrain 10%. Qatar and Kuwait have not introduced VAT yet. This calculator is indicative; check your country's tax authority to confirm.">النسب الجاهزة: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%. قطر والكويت لسه ما طبقوش ضريبة قيمة مضافة. دي حاسبة للاسترشاد، راجع الجهة الضريبية في بلدك للتأكيد.</p>
+
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var lang = 'ar';
+var TITLES = {ar: 'حاسبة ضريبة القيمة المضافة | إضافة واستخراج', en: 'VAT Calculator | Add or Extract VAT'};
+function toggleLang() {
+  lang = (lang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = TITLES[lang];
+  document.querySelectorAll('[data-ar]').forEach(function(el) { el.textContent = el.getAttribute('data-' + lang); });
+  document.querySelectorAll('[data-ph-ar]').forEach(function(el) { el.placeholder = el.getAttribute('data-ph-' + lang); });
+  document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  if (typeof onLangChange === 'function') onLangChange();
+}
+const fmt = n => n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val = id => parseFloat(document.getElementById(id).value) || 0;
+
+function currentRate(){
+  var p=document.getElementById('preset').value;
+  return p==='custom' ? val('customRate') : parseFloat(p);
+}
+function calcVat(){
+  var amount=val('amount'), rate=currentRate(), mode=document.getElementById('mode').value;
+  var box=document.getElementById('result'); box.style.display='block';
+  if(!(amount>0)||rate<0){box.innerHTML=(lang==='ar')?'اكتب مبلغ صحيح ونسبة ضريبة.':'Please enter a valid amount and VAT rate.';return;}
+  var net, vat, total;
+  if(mode==='add'){ net=amount; vat=amount*rate/100; total=amount+vat; }
+  else { total=amount; net=amount/(1+rate/100); vat=total-net; }
+  box.innerHTML=(lang==='ar')
+    ? '<div class="amount">'+fmt(total)+'</div>'
+      +'المبلغ من غير ضريبة: '+fmt(net)+'<br>'
+      +'ضريبة القيمة المضافة '+rate+'%: '+fmt(vat)+'<br>'
+      +'الإجمالي شامل الضريبة: '+fmt(total)
+    : '<div class="amount">'+fmt(total)+'</div>'
+      +'Amount excluding VAT: '+fmt(net)+'<br>'
+      +'VAT '+rate+'%: '+fmt(vat)+'<br>'
+      +'Total including VAT: '+fmt(total);
+}
+function onLangChange(){ if(document.getElementById('result').style.display==='block') calcVat(); }
+document.getElementById('preset').onchange=function(){
+  document.getElementById('customWrap').style.display=(this.value==='custom')?'block':'none';
+};
+document.getElementById('calc').onclick=calcVat;
+
+</script>
+</body>
+</html>
