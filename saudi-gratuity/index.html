@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مكافأة نهاية الخدمة في السعودية | احسبها في ثواني</title>
+<meta name="description" content="حاسبة مجانية لمكافأة نهاية الخدمة في السعودية حسب المادتين 84 و85: نص شهر عن كل سنة من أول 5 سنين، وشهر كامل عن كل سنة بعد كده، على الأجر الفعلي الأخير.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.cta{margin-top:24px;background:#fff7e6;border:1px solid #ffe1a8;border-radius:16px;padding:18px;line-height:1.9}
+.cta a{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:10px;background:#17202a;color:#fff;text-decoration:none;font-weight:800}
+.cta a.alt{background:#fff;color:#17202a;border:1px solid #17202a}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة مكافأة نهاية الخدمة في السعودية 🇸🇦" data-en="Saudi End-of-Service Award Calculator 🇸🇦">حاسبة مكافأة نهاية الخدمة في السعودية 🇸🇦</h1>
+<p class="sub"><span data-ar="احسب مكافأتك على" data-en="Calculate your award on your">احسب مكافأتك على</span> <b data-ar="الأجر الفعلي الأخير" data-en="last actual wage">الأجر الفعلي الأخير</b> <span data-ar="(الأساسي + البدلات الثابتة): نص شهر عن كل سنة من أول 5 سنين، وشهر كامل عن كل سنة بعد كده." data-en="(basic salary + fixed allowances): half a month for each of the first 5 years, and a full month for each year after that.">(الأساسي + البدلات الثابتة): نص شهر عن كل سنة من أول 5 سنين، وشهر كامل عن كل سنة بعد كده.</span></p>
+
+<label for="wage" data-ar="الأجر الشهري الأخير (ريال)" data-en="Last monthly wage (SAR)">الأجر الشهري الأخير (ريال)</label>
+<input id="wage" type="number" min="0" step="any" placeholder="مثال: 8000" data-ph-ar="مثال: 8000" data-ph-en="e.g. 8000">
+
+<label for="start" data-ar="تاريخ بداية الشغل" data-en="Employment start date">تاريخ بداية الشغل</label>
+<input id="start" type="date">
+
+<label for="end" data-ar="تاريخ آخر يوم شغل" data-en="Last working day">تاريخ آخر يوم شغل</label>
+<input id="end" type="date">
+
+<label for="reason" data-ar="سبب انتهاء الشغل" data-en="Reason employment ended">سبب انتهاء الشغل</label>
+<select id="reason">
+<option value="termination" data-ar="إنهاء من صاحب الشغل أو انتهاء العقد" data-en="Termination by employer or contract expiry">إنهاء من صاحب الشغل أو انتهاء العقد</option>
+<option value="resignation" data-ar="استقالة مني" data-en="I resigned">استقالة مني</option>
+</select>
+
+<button id="calc" data-ar="احسب المكافأة" data-en="Calculate award">احسب المكافأة</button>
+
+<section class="result" id="result" aria-live="polite"></section>
+
+<section class="cta">
+<b data-ar="بتفكر تسيب شغلك أو تدور على فرصة أحسن؟" data-en="Thinking of leaving your job or looking for a better opportunity?">بتفكر تسيب شغلك أو تدور على فرصة أحسن؟</b><br>
+<span data-ar="اعمل CV احترافي مجانًا، وخلي جاهز قبل ما تقدم." data-en="Build a professional CV for free and be ready before you apply.">اعمل CV احترافي مجانًا، وخلي جاهز قبل ما تقدم.</span>
+<a href="https://minazaherzaky.github.io/cv-builder/" data-ar="اعمل CV مجانًا" data-en="Build your CV for free">اعمل CV مجانًا</a>
+<a class="alt" href="https://payhip.com/b/hOgeP" data-ar="قوالب CV جاهزة للخليج — $4.99" data-en="Ready Gulf CV templates — $4.99">قوالب CV جاهزة للخليج — $4.99</a>
+</section>
+
+<p class="note" data-ar="تنبيه: دي حاسبة تقديرية حسب المادتين 84 و85 من نظام العمل السعودي. المكافأة بتتحسب على الأجر الفعلي الأخير (الأساسي + البدلات الثابتة في العقد)، وأجزاء السنة بتتحسب بنسبة مدة الشغل. في حالة الاستقالة: أقل من سنتين لا تستحق، من سنتين لخمس سنين الثلث، أكتر من خمس سنين وأقل من عشر سنين الثلثان، وعشر سنين فأكثر المكافأة كاملة. الحالات الخاصة (المادة 80، العمالة المنزلية، موظفي الحكومة) ممكن تختلف، فراجع عقدك أو وزارة الموارد البشرية للتأكيد." data-en="Note: This is an estimated calculator under Articles 84 and 85 of the Saudi Labor Law. The award is calculated on the last actual wage (basic salary + fixed contractual allowances), with part-years counted pro rata. On resignation: nothing under 2 years, one third from 2 to 5 years, two thirds over 5 and under 10 years, and the full award at 10 years or more. Special cases (Article 80, domestic workers, civil servants) may differ, so check your contract or the Ministry of Human Resources to confirm.">تنبيه: دي حاسبة تقديرية حسب المادتين 84 و85 من نظام العمل السعودي. المكافأة بتتحسب على الأجر الفعلي الأخير (الأساسي + البدلات الثابتة في العقد)، وأجزاء السنة بتتحسب بنسبة مدة الشغل. في حالة الاستقالة: أقل من سنتين لا تستحق، من سنتين لخمس سنين الثلث، أكتر من خمس سنين وأقل من عشر سنين الثلثان، وعشر سنين فأكثر المكافأة كاملة. الحالات الخاصة (المادة 80، العمالة المنزلية، موظفي الحكومة) ممكن تختلف، فراجع عقدك أو وزارة الموارد البشرية للتأكيد.</p>
+</main>
+<script>
+var lang = 'ar';
+function toggleLang() {
+  lang = (lang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = (lang === 'ar') ? 'حاسبة مكافأة نهاية الخدمة في السعودية | احسبها في ثواني' : 'Saudi End-of-Service Award Calculator | Calculate it in seconds';
+  document.querySelectorAll('[data-ar]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.querySelectorAll('[data-ph-ar]').forEach(function(el) {
+    el.placeholder = el.getAttribute('data-ph-' + lang);
+  });
+  document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  if (document.getElementById('result').style.display === 'block') calcAward();
+}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-SA':'en-SA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calcAward(){
+  const wage=parseFloat(document.getElementById('wage').value);
+  const start=new Date(document.getElementById('start').value+'T00:00:00');
+  const end=new Date(document.getElementById('end').value+'T00:00:00');
+  const reason=document.getElementById('reason').value;
+  const box=document.getElementById('result'); box.style.display='block';
+  if(!(wage>0)||isNaN(start)||isNaN(end)||end<start){box.innerHTML=(lang==='ar')?'راجع البيانات: الأجر الشهري وتاريخ البداية وآخر يوم شغل.':'Please check your details: monthly wage, start date, and last working day.';return;}
+  const days=Math.round((end-start)/86400000)+1;
+  const years=days/365;
+  const first=Math.min(years,5), extra=Math.max(years-5,0);
+  const months=0.5*first+extra;
+  const full=months*wage;
+  let share=1, shareAr='المكافأة كاملة', shareEn='the full award';
+  if(reason==='resignation'){
+    if(years<2){share=0;shareAr='لا تستحق (أقل من سنتين)';shareEn='nothing (under 2 years)';}
+    else if(years<=5){share=1/3;shareAr='الثلث';shareEn='one third';}
+    else if(years<10){share=2/3;shareAr='الثلثان';shareEn='two thirds';}
+    else{share=1;shareAr='المكافأة كاملة';shareEn='the full award';}
+  }
+  const amount=full*share;
+  box.innerHTML=(lang==='ar')
+    ? '<div class="amount">'+fmt(amount)+' ريال</div>'+
+      'مدة الخدمة: '+years.toFixed(2)+' سنة ('+days+' يوم)<br>'+
+      'المكافأة الكاملة قبل نسبة الاستقالة: '+fmt(full)+' ريال ('+months.toFixed(2)+' شهر أجر)<br>'+
+      'نصيبك: '+shareAr
+    : '<div class="amount">'+fmt(amount)+' SAR</div>'+
+      'Length of service: '+years.toFixed(2)+' years ('+days+' days)<br>'+
+      'Full award before any resignation share: '+fmt(full)+' SAR ('+months.toFixed(2)+' months of wage)<br>'+
+      'Your share: '+shareEn;
+}
+document.getElementById('calc').onclick=calcAward;
+</script>
+</body>
+</html>
