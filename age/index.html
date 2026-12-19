@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة العمر | بالسنوات والشهور والأيام</title>
+<meta name="description" content="حاسبة عمر مجانية بالسنوات والشهور والأيام مع عيد الميلاد القادم ويوم الولادة.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة العمر" data-en="Age Calculator">حاسبة العمر</h1>
+<p class="sub" data-ar="احسب عمرك بالسنوات والشهور والأيام، واعرف عيد ميلادك الجاي ويوم الأسبوع اللي اتولدت فيه." data-en="Calculate your age in years, months, and days, plus your next birthday and the weekday you were born.">احسب عمرك بالسنوات والشهور والأيام، واعرف عيد ميلادك الجاي ويوم الأسبوع اللي اتولدت فيه.</p>
+<div class="row">
+<div><label data-ar="تاريخ الميلاد" data-en="Date of birth">تاريخ الميلاد</label><input id="birth" type="date" value="1990-06-15"></div>
+<div><label data-ar="احسب العمر في تاريخ" data-en="Calculate age on">احسب العمر في تاريخ</label><input id="asof" type="date"></div>
+</div>
+<button id="calcBtn" data-ar="احسب العمر" data-en="Calculate age">احسب العمر</button>
+<div class="result" id="result"></div>
+<p class="note" data-ar="الحساب بالميلادي. لو تاريخ الميلاد 29 فبراير، عيد الميلاد في السنين غير الكبيسة بيتحسب 28 فبراير هنا." data-en="Gregorian calendar. For 29 February births, the birthday in non-leap years is counted as 28 February here.">الحساب بالميلادي. لو تاريخ الميلاد 29 فبراير، عيد الميلاد في السنين غير الكبيسة بيتحسب 28 فبراير هنا.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة العمر | بالسنوات والشهور والأيام',en:'Age Calculator | Years, Months & Days'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('[data-ph-ar]').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=(n,d=2)=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+const T=(ar,en)=>lang==='ar'?ar:en;
+function show(html){var b=document.getElementById('result');b.style.display='block';b.innerHTML=html;}
+function onLangChange(){if(typeof beforeLang==='function')beforeLang();if(document.getElementById('result').style.display==='block')calc();}
+
+document.getElementById('asof').value=new Date().toISOString().slice(0,10);
+function parseDate(id){var p=document.getElementById(id).value.split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null;}
+function calc(){var b=parseDate('birth'),a=parseDate('asof');
+if(!b||!a||isNaN(b)||isNaN(a))return show(T('اختار تاريخ ميلاد صحيح.','Choose a valid date of birth.'));
+if(b>a)return show(T('تاريخ الميلاد بعد تاريخ الحساب.','Date of birth is after the calculation date.'));
+var y=a.getFullYear()-b.getFullYear(),m=a.getMonth()-b.getMonth(),d=a.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(a.getFullYear(),a.getMonth(),0).getDate();}
+if(m<0){y--;m+=12;}
+var totalDays=Math.round((a-b)/86400000);
+function bday(year){var bd=new Date(year,b.getMonth(),b.getDate());if(bd.getMonth()!==b.getMonth())bd=new Date(year,1,28);return bd;}
+var next=bday(a.getFullYear());if(next<a)next=bday(a.getFullYear()+1);
+var until=Math.round((next-a)/86400000);
+var daysAr=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],daysEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var wd=lang==='ar'?daysAr[b.getDay()]:daysEn[b.getDay()];
+var nextStr=next.toLocaleDateString(lang==='ar'?'ar-SA-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+show('<div class="amount">'+y+' '+T('سنة','years')+'</div>'+T('العمر: ','Age: ')+y+' '+T('سنة و','years, ')+m+' '+T('شهر و','months, ')+d+' '+T('يوم','days')+'<br>'+T('إجمالي الأيام: ','Total days lived: ')+fmt(totalDays,0)+'<br>'+T('يوم الولادة: ','Born on: ')+wd+'<br>'+(until===0?T('عيد ميلادك النهاردة، كل سنة وانت طيب!','Your birthday is today — happy birthday!'):T('عيد الميلاد القادم: ','Next birthday: ')+nextStr+' ('+T('بعد ','in ')+until+' '+T('يوم','days')+')'));}
+document.getElementById('calcBtn').onclick=calc;
+</script>
+</body>
+</html>

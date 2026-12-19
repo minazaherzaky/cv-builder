@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة قسط القرض | فائدة ثابتة ومتناقصة</title>
+<meta name="description" content="حاسبة مجانية لقسط القرض الشهري وإجمالي الفائدة بطريقتي الفائدة الثابتة والمتناقصة.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة قسط القرض" data-en="Loan Installment Calculator">حاسبة قسط القرض</h1>
+<p class="sub" data-ar="احسب القسط الشهري وإجمالي الفائدة، وقارن بين الفائدة المتناقصة على الرصيد والفائدة الثابتة على أصل المبلغ." data-en="Calculate the monthly installment and total interest, comparing reducing-balance and flat-rate methods.">احسب القسط الشهري وإجمالي الفائدة، وقارن بين الفائدة المتناقصة على الرصيد والفائدة الثابتة على أصل المبلغ.</p>
+<label data-ar="مبلغ القرض" data-en="Loan amount">مبلغ القرض</label>
+<input id="amount" type="number" min="0" step="any" value="100000">
+<div class="row">
+<div><label data-ar="نسبة الفائدة السنوية %" data-en="Annual interest rate %">نسبة الفائدة السنوية %</label><input id="rate" type="number" min="0" step="any" value="5"></div>
+<div><label data-ar="طريقة الفائدة" data-en="Interest method">طريقة الفائدة</label>
+<select id="method">
+<option value="reducing" data-ar="متناقصة على الرصيد المتبقي" data-en="Reducing balance">متناقصة على الرصيد المتبقي</option>
+<option value="flat" data-ar="ثابتة على أصل المبلغ" data-en="Flat on original amount">ثابتة على أصل المبلغ</option>
+</select></div>
+</div>
+<div class="row">
+<div><label data-ar="مدة القرض" data-en="Loan term">مدة القرض</label><input id="term" type="number" min="0" step="any" value="5"></div>
+<div><label data-ar="المدة بـ" data-en="Term in">المدة بـ</label>
+<select id="termUnit">
+<option value="years" data-ar="سنوات" data-en="Years">سنوات</option>
+<option value="months" data-ar="شهور" data-en="Months">شهور</option>
+</select></div>
+</div>
+<button id="calcBtn" data-ar="احسب القسط" data-en="Calculate installment">احسب القسط</button>
+<div class="result" id="result"></div>
+<p class="note" data-ar="النتيجة تقديرية ولا تشمل الرسوم أو التأمين أو أي تكاليف إضافية. الفائدة الثابتة عادة أغلى فعليًا من نفس النسبة المتناقصة؛ راجع عرض البنك أو جهة التمويل قبل التوقيع." data-en="Estimate only; excludes fees, insurance, and other costs. A flat rate usually costs more in practice than the same reducing rate. Check the lender offer before signing.">النتيجة تقديرية ولا تشمل الرسوم أو التأمين أو أي تكاليف إضافية. الفائدة الثابتة عادة أغلى فعليًا من نفس النسبة المتناقصة؛ راجع عرض البنك أو جهة التمويل قبل التوقيع.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة قسط القرض | فائدة ثابتة ومتناقصة',en:'Loan Installment Calculator | Flat & Reducing'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('[data-ph-ar]').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=(n,d=2)=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+const T=(ar,en)=>lang==='ar'?ar:en;
+function show(html){var b=document.getElementById('result');b.style.display='block';b.innerHTML=html;}
+function onLangChange(){if(typeof beforeLang==='function')beforeLang();if(document.getElementById('result').style.display==='block')calc();}
+
+function calc(){var P=val('amount'),rate=val('rate'),term=val('term'),unit=document.getElementById('termUnit').value,method=document.getElementById('method').value;
+var months=unit==='years'?Math.round(term*12):Math.round(term);
+if(!(P>0)||rate<0||!(months>0))return show(T('اكتب مبلغًا ومدة صحيحين ونسبة فائدة.','Enter a valid amount, term, and interest rate.'));
+var interest,total,monthly;
+if(method==='flat'){interest=P*rate/100*(months/12);total=P+interest;monthly=total/months;}
+else{var r=rate/100/12;monthly=r===0?P/months:P*r/(1-Math.pow(1+r,-months));total=monthly*months;interest=total-P;}
+show('<div class="amount">'+fmt(monthly)+'</div>'+T('القسط الشهري: ','Monthly installment: ')+fmt(monthly)+'<br>'+T('عدد الأقساط: ','Number of payments: ')+months+'<br>'+T('إجمالي الفائدة: ','Total interest: ')+fmt(interest)+'<br>'+T('إجمالي المبلغ المسدد: ','Total repaid: ')+fmt(total)+'<br>'+T('الطريقة: ','Method: ')+(method==='flat'?T('فائدة ثابتة على أصل المبلغ','Flat on original amount'):T('فائدة متناقصة على الرصيد','Reducing balance')));}
+document.getElementById('calcBtn').onclick=calc;
+</script>
+</body>
+</html>

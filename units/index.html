@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محول الوحدات | طول ووزن وحرارة ومساحة وحجم وسرعة</title>
+<meta name="description" content="محول وحدات مجاني للطول والوزن والحرارة والمساحة والحجم والسرعة.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="محول الوحدات" data-en="Unit Converter">محول الوحدات</h1>
+<p class="sub" data-ar="حوّل بين وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة بسرعة." data-en="Convert length, weight, temperature, area, volume, and speed units quickly.">حوّل بين وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة بسرعة.</p>
+<label data-ar="نوع الوحدة" data-en="Unit type">نوع الوحدة</label>
+<select id="cat">
+<option value="length" data-ar="الطول" data-en="Length">الطول</option>
+<option value="weight" data-ar="الوزن" data-en="Weight">الوزن</option>
+<option value="temp" data-ar="الحرارة" data-en="Temperature">الحرارة</option>
+<option value="area" data-ar="المساحة" data-en="Area">المساحة</option>
+<option value="volume" data-ar="الحجم" data-en="Volume">الحجم</option>
+<option value="speed" data-ar="السرعة" data-en="Speed">السرعة</option>
+</select>
+<label data-ar="القيمة" data-en="Value">القيمة</label>
+<input id="value" type="number" step="any" value="1">
+<div class="row">
+<div><label data-ar="من" data-en="From">من</label><select id="from"></select></div>
+<div><label data-ar="إلى" data-en="To">إلى</label><select id="to"></select></div>
+</div>
+<button id="swap" type="button" style="background:#17202a" data-ar="بدّل الوحدتين" data-en="Swap units">بدّل الوحدتين</button>
+<button id="calcBtn" data-ar="حوّل" data-en="Convert">حوّل</button>
+<div class="result" id="result"></div>
+<p class="note" data-ar="التحويلات بمعاملات قياسية دقيقة. الجالون المستخدم هو الجالون الأمريكي." data-en="Conversions use standard exact factors. Gallon means US gallon.">التحويلات بمعاملات قياسية دقيقة. الجالون المستخدم هو الجالون الأمريكي.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'محول الوحدات | طول ووزن وحرارة ومساحة وحجم وسرعة',en:'Unit Converter | Length, Weight, Temperature & More'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('[data-ph-ar]').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=(n,d=2)=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+const T=(ar,en)=>lang==='ar'?ar:en;
+function show(html){var b=document.getElementById('result');b.style.display='block';b.innerHTML=html;}
+function onLangChange(){if(typeof beforeLang==='function')beforeLang();if(document.getElementById('result').style.display==='block')calc();}
+
+const UNITS={
+length:{mm:[0.001,'ملليمتر','Millimetre'],cm:[0.01,'سنتيمتر','Centimetre'],m:[1,'متر','Metre'],km:[1000,'كيلومتر','Kilometre'],inch:[0.0254,'بوصة','Inch'],ft:[0.3048,'قدم','Foot'],yd:[0.9144,'ياردة','Yard'],mile:[1609.344,'ميل','Mile']},
+weight:{g:[0.001,'جرام','Gram'],kg:[1,'كيلوجرام','Kilogram'],ton:[1000,'طن','Tonne'],oz:[0.028349523125,'أونصة','Ounce'],lb:[0.45359237,'رطل','Pound']},
+temp:{c:[1,'درجة مئوية','Celsius'],f:[1,'فهرنهايت','Fahrenheit'],k:[1,'كلفن','Kelvin']},
+area:{cm2:[0.0001,'سم²','cm²'],m2:[1,'م²','m²'],km2:[1000000,'كم²','km²'],ft2:[0.09290304,'قدم²','ft²'],acre:[4046.8564224,'فدان إنجليزي (أكر)','Acre'],hectare:[10000,'هكتار','Hectare']},
+volume:{ml:[0.001,'ملليلتر','Millilitre'],l:[1,'لتر','Litre'],m3:[1000,'م³','m³'],gallon:[3.785411784,'جالون أمريكي','US gallon'],cup:[0.2365882365,'كوب','Cup']},
+speed:{kmh:[1,'كم/ساعة','km/h'],mph:[1.609344,'ميل/ساعة','mph'],ms:[3.6,'متر/ثانية','m/s'],knot:[1.852,'عقدة','Knot']}};
+function fillUnits(){var cat=document.getElementById('cat').value,from=document.getElementById('from'),to=document.getElementById('to'),fv=from.value,tv=to.value;
+function fill(sel,keep){sel.innerHTML='';Object.keys(UNITS[cat]).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=UNITS[cat][k][lang==='ar'?1:2];sel.appendChild(o);});if(keep&&UNITS[cat][keep])sel.value=keep;}
+fill(from,fv);fill(to,tv);if(from.value===to.value&&to.options.length>1)to.selectedIndex=1;}
+function beforeLang(){fillUnits();}
+document.getElementById('cat').onchange=function(){document.getElementById('from').value='';document.getElementById('to').value='';fillUnits();};
+document.getElementById('swap').onclick=function(){var f=document.getElementById('from'),t=document.getElementById('to'),tmp=f.value;f.value=t.value;t.value=tmp;calc();};
+fillUnits();
+function calc(){var cat=document.getElementById('cat').value,v=val('value'),f=document.getElementById('from').value,t=document.getElementById('to').value,r;
+if(cat==='temp'){var c=f==='c'?v:f==='f'?(v-32)*5/9:v-273.15;r=t==='c'?c:t==='f'?c*9/5+32:c+273.15;}
+else r=v*UNITS[cat][f][0]/UNITS[cat][t][0];
+var fn=UNITS[cat][f][lang==='ar'?1:2],tn=UNITS[cat][t][lang==='ar'?1:2];
+show('<div class="amount">'+fmt(r,6).replace(/\.?0+$/,'')+'</div>'+fmt(v,6).replace(/\.?0+$/,'')+' '+fn+' = '+fmt(r,6).replace(/\.?0+$/,'')+' '+tn);}
+document.getElementById('calcBtn').onclick=calc;
+</script>
+</body>
+</html>

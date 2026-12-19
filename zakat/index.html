@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة زكاة المال | النصاب 2.5%</title>
+<meta name="description" content="حاسبة زكاة المال: النقد والذهب والفضة وعروض التجارة بعد خصم الديون، بنصاب 85 جرام ذهب أو 595 جرام فضة.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff;font-family:inherit}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="حاسبة زكاة المال" data-en="Zakat Calculator">حاسبة زكاة المال</h1>
+<p class="sub" data-ar="اجمع مالك الزكوي واخصم الديون المستحقة، والحاسبة تقارنه بالنصاب وتحسب الزكاة 2.5% لو بلغ النصاب." data-en="Add your zakatable wealth, deduct debts due, and compare with the nisab; zakat is 2.5% if the nisab is reached.">اجمع مالك الزكوي واخصم الديون المستحقة، والحاسبة تقارنه بالنصاب وتحسب الزكاة 2.5% لو بلغ النصاب.</p>
+<div class="row">
+<div><label data-ar="النقد والمدخرات" data-en="Cash & savings">النقد والمدخرات</label><input id="cash" type="number" min="0" step="any" value="50000"></div>
+<div><label data-ar="عروض التجارة (قيمة البضاعة)" data-en="Trade goods (stock value)">عروض التجارة (قيمة البضاعة)</label><input id="trade" type="number" min="0" step="any" value="10000"></div>
+</div>
+<div class="row">
+<div><label data-ar="الذهب (جرام صافي)" data-en="Gold (pure grams)">الذهب (جرام صافي)</label><input id="goldG" type="number" min="0" step="any" value="100"></div>
+<div><label data-ar="سعر جرام الذهب اليوم" data-en="Gold price per gram today">سعر جرام الذهب اليوم</label><input id="goldP" type="number" min="0" step="any" value="250"></div>
+</div>
+<div class="row">
+<div><label data-ar="الفضة (جرام صافي)" data-en="Silver (pure grams)">الفضة (جرام صافي)</label><input id="silverG" type="number" min="0" step="any" value="0"></div>
+<div><label data-ar="سعر جرام الفضة اليوم" data-en="Silver price per gram today">سعر جرام الفضة اليوم</label><input id="silverP" type="number" min="0" step="any" value="3"></div>
+</div>
+<div class="row">
+<div><label data-ar="ديون مستحقة تُخصم" data-en="Debts due to deduct">ديون مستحقة تُخصم</label><input id="debts" type="number" min="0" step="any" value="5000"></div>
+<div><label data-ar="أساس النصاب" data-en="Nisab basis">أساس النصاب</label>
+<select id="basis">
+<option value="gold" data-ar="الذهب: 85 جرامًا" data-en="Gold: 85 grams">الذهب: 85 جرامًا</option>
+<option value="silver" data-ar="الفضة: 595 جرامًا" data-en="Silver: 595 grams">الفضة: 595 جرامًا</option>
+<option value="lower" data-ar="الأقل من الذهب والفضة" data-en="Lower of gold and silver">الأقل من الذهب والفضة</option>
+</select></div>
+</div>
+<button id="calcBtn" data-ar="احسب الزكاة" data-en="Calculate zakat">احسب الزكاة</button>
+<div class="result" id="result"></div>
+<p class="note" data-ar="النصاب 85 جرامًا من الذهب الخالص أو 595 جرامًا من الفضة الخالصة، والزكاة 2.5% عند بلوغ النصاب ومرور حول قمري كامل، وهي أرقام هيئة الزكاة والضريبة والجمارك السعودية وهيئة الشؤون الإسلامية والأوقاف والزكاة الإماراتية. الحاسبة وسيلة حساب فقط وليست فتوى؛ أحكام الحلي والديون والأسهم فيها خلاف، فراجع مصدرًا شرعيًا موثوقًا لحالتك." data-en="Nisab is 85g of pure gold or 595g of pure silver, and zakat is 2.5% once nisab is reached and a full lunar year passes — figures used by Saudi ZATCA and the UAE General Authority of Islamic Affairs, Endowments and Zakat. This is a calculation aid, not a fatwa; rulings on jewellery, debts, and shares differ, so consult a trusted scholarly source for your case.">النصاب 85 جرامًا من الذهب الخالص أو 595 جرامًا من الفضة الخالصة، والزكاة 2.5% عند بلوغ النصاب ومرور حول قمري كامل، وهي أرقام هيئة الزكاة والضريبة والجمارك السعودية وهيئة الشؤون الإسلامية والأوقاف والزكاة الإماراتية. الحاسبة وسيلة حساب فقط وليست فتوى؛ أحكام الحلي والديون والأسهم فيها خلاف، فراجع مصدرًا شرعيًا موثوقًا لحالتك.</p>
+<p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+var TITLES={ar:'حاسبة زكاة المال | النصاب 2.5%',en:'Zakat Calculator | Nisab & 2.5%'};
+var lang='ar';
+function toggleLang(){lang=(lang==='ar')?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';document.title=TITLES[lang];document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});document.querySelectorAll('[data-ph-ar]').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+lang);});document.getElementById('langBtn').textContent=(lang==='ar')?'English':'العربية';if(typeof onLangChange==='function')onLangChange();}
+const fmt=(n,d=2)=>n.toLocaleString(lang==='ar'?'ar-SA-u-nu-latn':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=id=>parseFloat(document.getElementById(id).value)||0;
+const T=(ar,en)=>lang==='ar'?ar:en;
+function show(html){var b=document.getElementById('result');b.style.display='block';b.innerHTML=html;}
+function onLangChange(){if(typeof beforeLang==='function')beforeLang();if(document.getElementById('result').style.display==='block')calc();}
+
+function calc(){var cash=val('cash'),trade=val('trade'),goldV=val('goldG')*val('goldP'),silverV=val('silverG')*val('silverP'),debts=val('debts'),basis=document.getElementById('basis').value;
+var assets=cash+trade+goldV+silverV,net=Math.max(assets-debts,0);
+var nisabGold=85*val('goldP'),nisabSilver=595*val('silverP');
+var nisab=basis==='gold'?nisabGold:basis==='silver'?nisabSilver:Math.min(nisabGold||Infinity,nisabSilver||Infinity);
+if(!(nisab>0)||!isFinite(nisab))return show(T('اكتب سعر جرام الذهب أو الفضة لحساب النصاب.','Enter the gold or silver price per gram to compute the nisab.'));
+var due=net>=nisab?net*0.025:0;
+show('<div class="amount">'+fmt(due)+'</div>'+T('قيمة الذهب: ','Gold value: ')+fmt(goldV)+'<br>'+T('قيمة الفضة: ','Silver value: ')+fmt(silverV)+'<br>'+T('إجمالي المال الزكوي قبل الديون: ','Zakatable wealth before debts: ')+fmt(assets)+'<br>'+T('الصافي بعد خصم الديون: ','Net after debts: ')+fmt(net)+'<br>'+T('النصاب: ','Nisab: ')+fmt(nisab)+'<br>'+(net>=nisab?T('بلغ مالك النصاب؛ الزكاة 2.5% بشرط مرور حول قمري كامل.','Your wealth reaches the nisab; zakat is 2.5% provided a full lunar year has passed.'):T('مالك أقل من النصاب، فلا زكاة عليه بهذا الحساب.','Your wealth is below the nisab, so no zakat is due on this calculation.')));}
+document.getElementById('calcBtn').onclick=calc;
+</script>
+</body>
+</html>
