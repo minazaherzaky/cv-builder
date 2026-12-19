@@ -8,27 +8,31 @@
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
-  main { max-width:520px; margin:0 auto; padding:36px 18px 48px; }
-  h1 { font-size:26px; margin:0 0 6px; text-align:center; }
-  p.sub { text-align:center; color:#c9d6f2; margin:0 0 20px; font-size:15px; }
-  h2 { font-size:18px; margin:26px 0 12px; color:#ffd9a8; }
-  a.card { display:block; text-decoration:none; color:#12233f; background:#fff; border-radius:16px; padding:18px; margin-bottom:14px; }
-  a.card strong { display:block; font-size:18px; margin-bottom:4px; }
+  main { max-width:520px; margin:0 auto; padding:44px 20px 96px; }
+  h1 { font-size:26px; margin:10px 0 10px; text-align:center; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 24px; line-height:1.7; font-size:15px; }
+  h2 { font-size:18px; margin:0 0 18px; padding-bottom:10px; border-bottom:1px solid #2a4778; color:#ffd9a8; }
+  a.card { display:block; text-decoration:none; color:#12233f; background:#fff; border-radius:16px; padding:20px; margin-bottom:18px; }
+  a.card strong { display:block; font-size:18px; margin-bottom:7px; line-height:1.5; }
   a.card span { display:block; font-size:14px; color:#4a5a75; line-height:1.6; }
   a.card .price { color:#c2540a; font-weight:700; }
   a.free { background:#e8f6ec; }
-  footer { text-align:center; color:#8fa3c8; font-size:13px; margin-top:26px; }
-  #langBtn { display:block; margin:0 auto 8px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+  footer { text-align:center; color:#8fa3c8; font-size:13px; margin-top:48px; }
+  #langBtn { display:block; margin:0 auto 14px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
 
   html { scroll-behavior:smooth; }
-  .searchWrap { margin:18px 0 12px; }
+  .searchWrap { margin:28px 0 18px; }
   #searchBox { width:100%; padding:14px 16px; border-radius:999px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 8px; }
-  .chips a { text-decoration:none; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; }
-  section.group { scroll-margin-top:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:0 0 20px; }
+  .chips a { text-decoration:none; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:10px 16px; line-height:1.5; font-size:14px; font-weight:700; }
+  section.group { scroll-margin-top:20px; margin-top:46px; }
   section.group h2 { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
   .count { font-size:13px; color:#c9d6f2; font-weight:400; white-space:nowrap; }
   #noResults { display:none; text-align:center; color:#c9d6f2; background:#1d3a6b; border-radius:14px; padding:16px; margin:18px 0; }
+
+  #topBtn { position:fixed; bottom:22px; inset-inline-end:18px; z-index:50; background:#ffd9a8; color:#12233f; border:none; border-radius:999px; padding:13px 20px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.4); opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .25s ease, transform .25s ease; }
+  #topBtn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+  #topBtn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 </style>
 </head>
 <body>
@@ -258,6 +262,8 @@
 
   <footer data-ar="Kind_Eagle · منتجات رقمية وأدوات مجانية" data-en="Kind_Eagle · Digital products and free tools">Kind_Eagle · منتجات رقمية وأدوات مجانية</footer>
 </main>
+<button id="topBtn" type="button" aria-label="Back to top | الرجوع لفوق" data-ar="Top ↑ لفوق" data-en="Top ↑" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑ لفوق</button>
+
 <script>
   var lang = 'ar';
   function toggleLang() {
@@ -288,6 +294,11 @@
     });
     document.getElementById('noResults').style.display=any?'none':'block';
   }
+
+  var topBtn=document.getElementById('topBtn');
+  function toggleTopBtn(){ topBtn.classList.toggle('show', window.scrollY>600); }
+  window.addEventListener('scroll', toggleTopBtn, {passive:true});
+  toggleTopBtn();
 </script>
 </body>
 </html>
