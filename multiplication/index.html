@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول الضرب للطباعة | Printable Multiplication Table</title>
+<meta name="description" content="اطبع جدول الضرب من 1 إلى 12 أو صفحة تدريب بفراغات مجانًا. Print a free 1-12 multiplication table or practice sheet with blanks.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Cairo, system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
+  main { max-width:820px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:24px; text-align:center; margin:0 0 6px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 18px; font-size:15px; line-height:1.7; }
+  label { display:block; margin:14px 0 6px; font-size:15px; }
+  select { width:100%; padding:12px; border-radius:10px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  button.action { width:100%; margin-top:18px; padding:14px; border:0; border-radius:12px; background:#e8730c; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+  button.secondary { width:100%; margin-top:10px; padding:12px; border:1px solid #3d5a8f; border-radius:12px; background:#1d3a6b; color:#fff; font-size:15px; cursor:pointer; }
+  #langBtn { display:block; width:auto; margin:0 auto 14px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+  #sheet { margin-top:24px; background:#fff; color:#12233f; border-radius:16px; padding:22px 16px; overflow-x:auto; }
+  .sheetTitle { text-align:center; font-size:22px; font-weight:800; margin-bottom:14px; }
+  table { border-collapse:collapse; margin:0 auto; direction:ltr; }
+  th, td { border:1.5px solid #c9d6f2; width:52px; height:46px; text-align:center; font-size:17px; }
+  th { background:#0f1f3d; color:#fff; font-weight:800; }
+  td.diag { background:#fff3e0; font-weight:700; }
+  td.blank { color:#b9c6dc; font-weight:700; }
+  .note { color:#8fa3c8; font-size:13px; margin-top:18px; line-height:1.7; text-align:center; }
+  @media print {
+    @page { size:A4 landscape; margin:10mm; }
+    body { background:#fff; }
+    main { padding:0; max-width:none; }
+    main > *:not(#sheet) { display:none !important; }
+    #sheet { margin:0; border-radius:0; padding:0; overflow:visible; }
+    th, td { width:58px; height:50px; font-size:18px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button id="langBtn" onclick="toggleLang()">English</button>
+  <h1 data-ar="✖️ جدول الضرب للطباعة" data-en="✖️ Printable Multiplication Table">✖️ جدول الضرب للطباعة</h1>
+  <p class="sub" data-ar="اطبع جدول الضرب كامل، أو صفحة تدريب فيها فراغات يكملها طفلك بنفسه" data-en="Print the full multiplication table, or a practice sheet with blanks for your child to fill in">اطبع جدول الضرب كامل، أو صفحة تدريب فيها فراغات يكملها طفلك بنفسه</p>
+
+  <div class="row">
+    <div>
+      <label data-ar="لحد جدول" data-en="Up to">لحد جدول</label>
+      <select id="rangeSel" onchange="render()">
+        <option value="10" data-ar="10 × 10" data-en="10 × 10">10 × 10</option>
+        <option value="12" selected data-ar="12 × 12" data-en="12 × 12">12 × 12</option>
+      </select>
+    </div>
+    <div>
+      <label data-ar="النوع" data-en="Type">النوع</label>
+      <select id="modeSel" onchange="render()">
+        <option value="full" data-ar="جدول كامل بالإجابات" data-en="Full table with answers">جدول كامل بالإجابات</option>
+        <option value="practice" data-ar="تدريب بفراغات" data-en="Practice with blanks">تدريب بفراغات</option>
+      </select>
+    </div>
+  </div>
+  <button class="secondary" id="shuffleBtn" onclick="shuffle()" data-ar="🔀 غيّر أماكن الفراغات" data-en="🔀 Shuffle the blanks">🔀 غيّر أماكن الفراغات</button>
+  <button class="action" onclick="window.print()" data-ar="🖨️ اطبع / احفظ PDF" data-en="🖨️ Print / Save PDF">🖨️ اطبع / احفظ PDF</button>
+
+  <div id="sheet"></div>
+
+  <p class="note" data-ar="كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره." data-en="Everything runs on your device; no data leaves it.">كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره.</p>
+  <p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+  var lang = 'ar';
+  var seed = 7;
+  function isBlank(i, j) {
+    // deterministic pseudo-random blanks, about 40% of cells (not first row/col answers row)
+    var x = Math.sin(seed * 1000 + i * 37 + j * 91) * 10000;
+    return (x - Math.floor(x)) < 0.4;
+  }
+  function shuffle() { seed = Math.floor(Math.random() * 100000) + 1; render(); }
+  function render() {
+    var n = parseInt(document.getElementById('rangeSel').value, 10);
+    var practice = document.getElementById('modeSel').value === 'practice';
+    document.getElementById('shuffleBtn').style.display = practice ? 'block' : 'none';
+    var html = '<div class="sheetTitle">' + (lang === 'ar' ? 'جدول الضرب ✖️' : 'Multiplication Table ✖️')
+      + (practice ? (lang === 'ar' ? ' — أكمل الفراغات' : ' — Fill in the blanks') : '') + '</div><table><tr><th>×</th>';
+    for (var j = 1; j <= n; j++) html += '<th>' + j + '</th>';
+    html += '</tr>';
+    for (var i = 1; i <= n; i++) {
+      html += '<tr><th>' + i + '</th>';
+      for (var k = 1; k <= n; k++) {
+        if (practice && i > 1 && k > 1 && isBlank(i, k)) {
+          html += '<td class="blank">___</td>';
+        } else {
+          html += '<td' + (i === k ? ' class="diag"' : '') + '>' + (i * k) + '</td>';
+        }
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    document.getElementById('sheet').innerHTML = html;
+  }
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el) { el.innerHTML = el.getAttribute('data-' + lang); });
+    document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+    render();
+  }
+  render();
+</script>
+</body>
+</html>

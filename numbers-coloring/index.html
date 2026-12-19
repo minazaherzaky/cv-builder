@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة تلوين أرقام للأطفال | Numbers Coloring Page for Kids</title>
+<meta name="description" content="اطبع صفحة تلوين مجانية لأرقام 1-10 للأطفال مع أشكال للعد والتلوين. Print a free numbers 1-10 coloring page for kids.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Cairo, system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:24px; text-align:center; margin:0 0 6px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 18px; font-size:15px; line-height:1.7; }
+  label { display:block; margin:14px 0 6px; font-size:15px; }
+  select { width:100%; padding:12px; border-radius:10px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  button.action { width:100%; margin-top:18px; padding:14px; border:0; border-radius:12px; background:#e8730c; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+  #langBtn { display:block; width:auto; margin:0 auto 14px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+  #sheet { margin-top:24px; background:#fff; color:#12233f; border-radius:16px; padding:24px 18px; text-align:center; }
+  .sheetTitle { font-size:22px; font-weight:800; }
+  .bigNumber { font-size:230px; font-weight:900; line-height:1.1; color:transparent; -webkit-text-stroke:4px #12233f; }
+  .numberWord { font-size:30px; font-weight:800; margin-top:-8px; }
+  .countHint { color:#4a5a75; font-size:16px; margin:14px 0 6px; }
+  .shapes { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; max-width:520px; margin:8px auto; }
+  .shapes svg { width:76px; height:76px; }
+  .traceRow { font-size:52px; font-weight:800; letter-spacing:16px; color:#d7dee9; border-top:1px solid #e3e9f4; margin-top:16px; padding-top:10px; direction:ltr; }
+  .cta { margin-top:22px; background:#fff; color:#12233f; border-radius:16px; padding:18px; }
+  .cta strong { display:block; font-size:17px; margin-bottom:6px; }
+  .cta p { margin:0 0 12px; font-size:14px; color:#4a5a75; line-height:1.7; }
+  .cta a { display:block; text-decoration:none; background:#e8f6ec; color:#12233f; border-radius:12px; padding:12px 14px; margin-bottom:10px; font-size:15px; font-weight:700; }
+  .note { color:#8fa3c8; font-size:13px; margin-top:18px; line-height:1.7; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; }
+    main { padding:0; max-width:none; }
+    main > *:not(#sheet) { display:none !important; }
+    #sheet { margin:0; border-radius:0; padding:0; }
+    .bigNumber { font-size:260px; }
+    .traceRow { color:#cfd8e6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button id="langBtn" onclick="toggleLang()">English</button>
+  <h1 data-ar="🔢 صفحة تلوين أرقام للأطفال" data-en="🔢 Numbers Coloring Page for Kids">🔢 صفحة تلوين أرقام للأطفال</h1>
+  <p class="sub" data-ar="اختار رقم من 1 لـ10، واطبع صفحة تلوين وعدّ مجانية لطفلك" data-en="Pick a number from 1 to 10, and print a free coloring and counting page for your child">اختار رقم من 1 لـ10، واطبع صفحة تلوين وعدّ مجانية لطفلك</p>
+
+  <div class="row">
+    <div>
+      <label data-ar="الرقم" data-en="Number">الرقم</label>
+      <select id="numSel" onchange="render()"></select>
+    </div>
+    <div>
+      <label data-ar="الشكل" data-en="Shape">الشكل</label>
+      <select id="shapeSel" onchange="render()">
+        <option value="star" data-ar="نجوم" data-en="Stars">نجوم</option>
+        <option value="heart" data-ar="قلوب" data-en="Hearts">قلوب</option>
+        <option value="circle" data-ar="دوائر" data-en="Circles">دوائر</option>
+        <option value="apple" data-ar="تفاح" data-en="Apples">تفاح</option>
+      </select>
+    </div>
+  </div>
+  <button class="action" onclick="window.print()" data-ar="🖨️ اطبع / احفظ PDF" data-en="🖨️ Print / Save PDF">🖨️ اطبع / احفظ PDF</button>
+
+  <div id="sheet"></div>
+
+  <div class="cta">
+    <strong data-ar="كتب تلوين وأنشطة للأطفال 📚" data-en="Kids coloring &amp; activity books 📚">كتب تلوين وأنشطة للأطفال 📚</strong>
+    <p data-ar="دي صفحة مجانية واحدة. الكتب الكاملة فيها صفحات تلوين وأنشطة أكتر بكتير، جاهزة للطباعة في البيت." data-en="This is one free page. The full books have many more coloring and activity pages, ready to print at home.">دي صفحة مجانية واحدة. الكتب الكاملة فيها صفحات تلوين وأنشطة أكتر بكتير، جاهزة للطباعة في البيت.</p>
+    <a href="https://payhip.com/b/DPqG1" data-ar="🔤 كتاب الحروف العربية والأرقام — 4.99$" data-en="🔤 Arabic Alphabet &amp; Numbers Book — $4.99">🔤 كتاب الحروف العربية والأرقام — 4.99$</a>
+    <a href="https://payhip.com/b/gfXTA" data-ar="🎄 كتاب تلوين وأنشطة الكريسماس — 4.99$" data-en="🎄 Arabic Christmas Coloring &amp; Activity Book — $4.99">🎄 كتاب تلوين وأنشطة الكريسماس — 4.99$</a>
+  </div>
+
+  <p class="note" data-ar="كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره." data-en="Everything runs on your device; no data leaves it.">كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره.</p>
+  <p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+  var lang = 'ar';
+  var WORDS_AR = ['واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'];
+  var WORDS_EN = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+  var SHAPES = {
+    star: '<svg viewBox="0 0 100 100"><path d="M50 5 L62 38 L97 38 L69 59 L79 93 L50 72 L21 93 L31 59 L3 38 L38 38 Z" fill="none" stroke="#12233f" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+    heart: '<svg viewBox="0 0 100 100"><path d="M50 88 C20 62 8 44 8 29 C8 15 19 6 31 6 C41 6 48 12 50 19 C52 12 59 6 69 6 C81 6 92 15 92 29 C92 44 80 62 50 88 Z" fill="none" stroke="#12233f" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+    circle: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#12233f" stroke-width="3.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="#12233f" stroke-width="2.5"/></svg>',
+    apple: '<svg viewBox="0 0 100 100"><path d="M50 30 C44 18 30 14 20 22 C8 32 10 58 20 76 C28 90 40 94 50 88 C60 94 72 90 80 76 C90 58 92 32 80 22 C70 14 56 18 50 30 Z" fill="none" stroke="#12233f" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 28 C50 18 56 10 66 8 C66 18 60 26 50 28 Z" fill="none" stroke="#12233f" stroke-width="3"/></svg>'
+  };
+  function fillSelect() {
+    var sel = document.getElementById('numSel');
+    var cur = sel.value || '3';
+    sel.innerHTML = '';
+    for (var i = 1; i <= 10; i++) {
+      var op = document.createElement('option');
+      op.value = i;
+      op.textContent = i + ' — ' + (lang === 'ar' ? WORDS_AR[i-1] : WORDS_EN[i-1]);
+      sel.appendChild(op);
+    }
+    sel.value = cur;
+  }
+  function render() {
+    var n = parseInt(document.getElementById('numSel').value, 10);
+    var shape = SHAPES[document.getElementById('shapeSel').value];
+    var shapes = '';
+    for (var i = 0; i < n; i++) shapes += shape;
+    document.getElementById('sheet').innerHTML =
+      '<div class="sheetTitle">' + (lang === 'ar' ? 'لوّن الرقم 🎨' : 'Color the Number 🎨') + '</div>'
+      + '<div class="bigNumber">' + n + '</div>'
+      + '<div class="numberWord">' + (lang === 'ar' ? WORDS_AR[n-1] : WORDS_EN[n-1]) + '</div>'
+      + '<div class="countHint">' + (lang === 'ar' ? 'عدّ الأشكال ولوّنها: فيه ' + n + ' بالظبط!' : 'Count and color the shapes: there are exactly ' + n + '!') + '</div>'
+      + '<div class="shapes">' + shapes + '</div>'
+      + '<div class="traceRow">' + (n + ' ').repeat(6) + '</div>';
+  }
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el) { el.innerHTML = el.getAttribute('data-' + lang); });
+    document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+    fillSelect(); render();
+  }
+  fillSelect(); render();
+</script>
+</body>
+</html>

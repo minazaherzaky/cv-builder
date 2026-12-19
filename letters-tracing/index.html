@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة تتبع الحروف العربية | Arabic Letters Tracing Sheet</title>
+<meta name="description" content="اطبع صفحة تتبع مجانية للحروف العربية الـ28 للأطفال. Free printable Arabic letters tracing sheet for kids.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Cairo, system-ui, "Segoe UI", Tahoma, Arial, sans-serif; background:#0f1f3d; color:#fff; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:24px; text-align:center; margin:0 0 6px; }
+  p.sub { text-align:center; color:#c9d6f2; margin:0 0 18px; font-size:15px; line-height:1.7; }
+  label { display:block; margin:14px 0 6px; font-size:15px; }
+  select, input[type="text"] { width:100%; padding:12px; border-radius:10px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
+  button.action { width:100%; margin-top:18px; padding:14px; border:0; border-radius:12px; background:#e8730c; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+  #langBtn { display:block; width:auto; margin:0 auto 14px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+  #sheet { margin-top:24px; background:#fff; color:#12233f; border-radius:16px; padding:22px 18px; }
+  .sheetTitle { text-align:center; font-size:22px; font-weight:800; margin-bottom:4px; }
+  .sheetName { text-align:center; color:#4a5a75; font-size:15px; margin-bottom:16px; min-height:22px; }
+  .letterBlock { border:2px dashed #c9d6f2; border-radius:14px; padding:12px 14px; margin-bottom:16px; page-break-inside:avoid; }
+  .letterHead { display:flex; align-items:center; gap:16px; }
+  .bigLetter { font-size:84px; font-weight:900; line-height:1.15; color:transparent; -webkit-text-stroke:2.5px #12233f; min-width:96px; text-align:center; }
+  .letterName { font-size:22px; font-weight:800; }
+  .letterHint { color:#4a5a75; font-size:14px; margin-top:2px; }
+  .traceRow { font-size:56px; font-weight:800; line-height:1.5; letter-spacing:14px; color:#d7dee9; text-align:center; border-top:1px solid #e3e9f4; border-bottom:1px solid #e3e9f4; margin-top:8px; overflow:hidden; white-space:nowrap; }
+  .practiceRow { display:flex; gap:10px; margin-top:12px; }
+  .practiceBox { flex:1; height:74px; border:2px solid #e3e9f4; border-radius:10px; }
+  .cta { margin-top:22px; background:#fff; color:#12233f; border-radius:16px; padding:18px; }
+  .cta strong { display:block; font-size:17px; margin-bottom:6px; }
+  .cta p { margin:0 0 12px; font-size:14px; color:#4a5a75; line-height:1.7; }
+  .cta a { display:block; text-decoration:none; background:#e8f6ec; color:#12233f; border-radius:12px; padding:12px 14px; font-size:15px; font-weight:700; }
+  .note { color:#8fa3c8; font-size:13px; margin-top:18px; line-height:1.7; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; }
+    main { padding:0; max-width:none; }
+    main > *:not(#sheet) { display:none !important; }
+    #sheet { margin:0; border-radius:0; padding:0; }
+    .traceRow { color:#cfd8e6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <button id="langBtn" onclick="toggleLang()">English</button>
+  <h1 data-ar="✏️ صفحة تتبع الحروف العربية" data-en="✏️ Arabic Letters Tracing Sheet">✏️ صفحة تتبع الحروف العربية</h1>
+  <p class="sub" data-ar="اختار حرف واحد أو الحروف الـ28 كلها، واطبع صفحة تتبع وتدريب مجانية لطفلك" data-en="Pick one letter or all 28, and print a free tracing and practice sheet for your child">اختار حرف واحد أو الحروف الـ28 كلها، واطبع صفحة تتبع وتدريب مجانية لطفلك</p>
+
+  <label data-ar="اسم الطفل (اختياري)" data-en="Child's name (optional)">اسم الطفل (اختياري)</label>
+  <input type="text" id="childName" data-ph-ar="مثال: يوسف" data-ph-en="e.g. Yusuf" placeholder="مثال: يوسف" oninput="render()">
+  <label data-ar="الحروف" data-en="Letters">الحروف</label>
+  <select id="letterSel" onchange="render()"></select>
+  <button class="action" onclick="window.print()" data-ar="🖨️ اطبع / احفظ PDF" data-en="🖨️ Print / Save PDF">🖨️ اطبع / احفظ PDF</button>
+
+  <div id="sheet"></div>
+
+  <div class="cta">
+    <strong data-ar="عايز الكتاب الكامل؟ 📚" data-en="Want the full book? 📚">عايز الكتاب الكامل؟ 📚</strong>
+    <p data-ar="دي صفحة تدريب مجانية واحدة. كتاب الحروف العربية فيه تلوين وتتبع الـ28 حرف وأرقام 1-10 وشهادة إتمام، 38 صفحة جاهزة للطباعة." data-en="This is one free practice sheet. The Arabic Alphabet book has coloring and tracing for all 28 letters, numbers 1-10, and a completion certificate — 38 printable pages.">دي صفحة تدريب مجانية واحدة. كتاب الحروف العربية فيه تلوين وتتبع الـ28 حرف وأرقام 1-10 وشهادة إتمام، 38 صفحة جاهزة للطباعة.</p>
+    <a href="https://payhip.com/b/DPqG1" data-ar="🔤 كتاب الحروف العربية للأطفال — 4.99$" data-en="🔤 Arabic Alphabet Coloring &amp; Tracing Book — $4.99">🔤 كتاب الحروف العربية للأطفال — 4.99$</a>
+  </div>
+
+  <p class="note" data-ar="كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره." data-en="Everything runs on your device; no data leaves it.">كل الشغل بيتم على جهازك، مفيش بيانات بتطلع بره.</p>
+  <p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</main>
+<script>
+  var lang = 'ar';
+  var LETTERS = [
+    ['ا','ألف','Alif'],['ب','باء','Ba'],['ت','تاء','Ta'],['ث','ثاء','Tha'],
+    ['ج','جيم','Jeem'],['ح','حاء','Ha'],['خ','خاء','Kha'],['د','دال','Dal'],
+    ['ذ','ذال','Dhal'],['ر','راء','Ra'],['ز','زاي','Zay'],['س','سين','Seen'],
+    ['ش','شين','Sheen'],['ص','صاد','Sad'],['ض','ضاد','Dad'],['ط','طاء','Ta'],
+    ['ظ','ظاء','Dha'],['ع','عين','Ain'],['غ','غين','Ghain'],['ف','فاء','Fa'],
+    ['ق','قاف','Qaf'],['ك','كاف','Kaf'],['ل','لام','Lam'],['م','ميم','Meem'],
+    ['ن','نون','Noon'],['ه','هاء','Ha'],['و','واو','Waw'],['ي','ياء','Ya']
+  ];
+  function fillSelect() {
+    var sel = document.getElementById('letterSel');
+    var cur = sel.value || 'all';
+    sel.innerHTML = '';
+    var o = document.createElement('option');
+    o.value = 'all';
+    o.textContent = lang === 'ar' ? 'الحروف الـ28 كلها' : 'All 28 letters';
+    sel.appendChild(o);
+    LETTERS.forEach(function(L, i) {
+      var op = document.createElement('option');
+      op.value = i;
+      op.textContent = L[0] + ' — ' + (lang === 'ar' ? L[1] : L[2]);
+      sel.appendChild(op);
+    });
+    sel.value = cur;
+  }
+  function render() {
+    var sel = document.getElementById('letterSel').value;
+    var name = document.getElementById('childName').value.trim();
+    var list = sel === 'all' ? LETTERS : [LETTERS[parseInt(sel, 10)]];
+    var html = '<div class="sheetTitle">' + (lang === 'ar' ? 'تتبع الحروف العربية ✏️' : 'Trace the Arabic Letters ✏️') + '</div>';
+    html += '<div class="sheetName">' + (name ? (lang === 'ar' ? 'اسم البطل: ' : 'Superstar: ') + escapeHtml(name) : '') + '</div>';
+    list.forEach(function(L) {
+      html += '<div class="letterBlock"><div class="letterHead">'
+        + '<div class="bigLetter">' + L[0] + '</div>'
+        + '<div><div class="letterName">' + (lang === 'ar' ? 'حرف ' + L[1] : 'Letter ' + L[2]) + '</div>'
+        + '<div class="letterHint">' + (lang === 'ar' ? 'لوّن الحرف الكبير، وبعدين امشِ على الحروف الخفيفة، وجرّب لوحدك في المربعات' : 'Color the big letter, trace the light letters, then try on your own in the boxes') + '</div></div></div>'
+        + '<div class="traceRow">' + (L[0] + ' ').repeat(8) + '</div>'
+        + '<div class="practiceRow"><div class="practiceBox"></div><div class="practiceBox"></div><div class="practiceBox"></div><div class="practiceBox"></div><div class="practiceBox"></div></div>'
+        + '</div>';
+    });
+    document.getElementById('sheet').innerHTML = html;
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el) { el.innerHTML = el.getAttribute('data-' + lang); });
+    document.querySelectorAll('[data-ph-ar]').forEach(function(el) { el.placeholder = el.getAttribute('data-ph-' + lang); });
+    document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+    fillSelect(); render();
+  }
+  fillSelect(); render();
+</script>
+</body>
+</html>
