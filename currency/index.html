@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محول عملات الخليج والعالم | أسعار لحظية مجانًا</title>
+<meta name="description" content="حوّل بين عملات الخليج (درهم، ريال سعودي، دينار كويتي، ريال قطري، ريال عماني، دينار بحريني) وأشهر العملات العالمية زي الدولار واليورو والجنيه الإسترليني، بأسعار محدثة يوميًا.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f7fb;color:#17202a;margin:0;padding:20px}
+.card{max-width:640px;margin:auto;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 35px #0001}
+h1{font-size:28px;margin:0 0 8px}.sub{color:#5b6b7a;line-height:1.8}
+label{display:block;font-weight:700;margin:18px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cfd8e3;border-radius:12px;font-size:17px;background:#fff}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#0b7a55;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+#langBtn{display:block;width:auto;margin:0 auto 16px;background:#17202a;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400}
+#swapBtn{background:#fff;color:#17202a;border:1px solid #17202a;margin-top:14px}
+.result{display:none;margin-top:22px;background:#eaf7f1;border:1px solid #bfe6d4;border-radius:16px;padding:18px;line-height:2}
+.amount{font-size:34px;font-weight:900;color:#075f42}
+.cta{margin-top:24px;background:#fff7e6;border:1px solid #ffe1a8;border-radius:16px;padding:18px;line-height:1.9}
+.cta a{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:10px;background:#17202a;color:#fff;text-decoration:none;font-weight:800}
+.cta a.alt{background:#fff;color:#17202a;border:1px solid #17202a}
+.note{font-size:13px;color:#6b7a89;line-height:1.8;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<button id="langBtn" onclick="toggleLang()">English</button>
+<h1 data-ar="محول عملات الخليج والعالم 💱" data-en="Gulf & World Currency Converter 💱">محول عملات الخليج والعالم 💱</h1>
+<p class="sub" data-ar="حوّل بين عملات الخليج وأشهر العملات العالمية بأسعار محدثة يوميًا، من غير تسجيل." data-en="Convert between Gulf currencies and the world's most popular currencies with daily updated rates, no signup needed.">حوّل بين عملات الخليج وأشهر العملات العالمية بأسعار محدثة يوميًا، من غير تسجيل.</p>
+
+<label for="amount" data-ar="المبلغ" data-en="Amount">المبلغ</label>
+<input id="amount" type="number" min="0" step="any" value="1000">
+
+<label for="from" data-ar="من عملة" data-en="From currency">من عملة</label>
+<select id="from"></select>
+
+<button id="swapBtn" data-ar="⇅ اعكس العملتين" data-en="⇅ Swap currencies">⇅ اعكس العملتين</button>
+
+<label for="to" data-ar="إلى عملة" data-en="To currency">إلى عملة</label>
+<select id="to"></select>
+
+<button id="calc" data-ar="حوّل" data-en="Convert">حوّل</button>
+
+<section class="result" id="result" aria-live="polite"></section>
+
+<section class="cta">
+<b data-ar="شغال في الخليج وبتفكر في فرصة أحسن؟" data-en="Working in the Gulf and thinking of a better opportunity?">شغال في الخليج وبتفكر في فرصة أحسن؟</b><br>
+<span data-ar="اعمل CV احترافي مجانًا، واحسب مكافأة نهاية خدمتك قبل ما تقرر." data-en="Build a professional CV for free, and calculate your end-of-service award before you decide.">اعمل CV احترافي مجانًا، واحسب مكافأة نهاية خدمتك قبل ما تقرر.</span>
+<a href="https://minazaherzaky.github.io/cv-builder/" data-ar="اعمل CV مجانًا" data-en="Build your CV for free">اعمل CV مجانًا</a>
+<a class="alt" href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" data-ar="كل أدواتنا المجانية في لينك واحد" data-en="All our free tools in one link">كل أدواتنا المجانية في لينك واحد</a>
+</section>
+
+<p class="note" data-ar="تنبيه: الأسعار استرشادية ومحدثة يوميًا من مصدر أسعار صرف مفتوح، وسعر الصرف الفعلي في البنك أو شركة الصرافة ممكن يختلف بسبب الرسوم والهامش. اتأكد من السعر النهائي قبل أي تحويل." data-en="Note: Rates are indicative, updated daily from an open exchange-rate source. The actual bank or exchange-house rate may differ due to fees and margins, so confirm the final rate before any transfer.">تنبيه: الأسعار استرشادية ومحدثة يوميًا من مصدر أسعار صرف مفتوح، وسعر الصرف الفعلي في البنك أو شركة الصرافة ممكن يختلف بسبب الرسوم والهامش. اتأكد من السعر النهائي قبل أي تحويل.</p>
+</main>
+<script>
+var lang = 'ar';
+var CUR = [
+  ['AED','درهم إماراتي','UAE Dirham'],
+  ['SAR','ريال سعودي','Saudi Riyal'],
+  ['KWD','دينار كويتي','Kuwaiti Dinar'],
+  ['QAR','ريال قطري','Qatari Riyal'],
+  ['OMR','ريال عماني','Omani Rial'],
+  ['BHD','دينار بحريني','Bahraini Dinar'],
+  ['USD','دولار أمريكي','US Dollar'],
+  ['EUR','يورو','Euro'],
+  ['GBP','جنيه إسترليني','British Pound'],
+  ['EGP','جنيه مصري','Egyptian Pound'],
+  ['INR','روبية هندية','Indian Rupee'],
+  ['PKR','روبية باكستانية','Pakistani Rupee'],
+  ['PHP','بيزو فلبيني','Philippine Peso'],
+  ['BDT','تاكا بنجلاديشي','Bangladeshi Taka'],
+  ['LKR','روبية سريلانكية','Sri Lankan Rupee'],
+  ['NPR','روبية نيبالية','Nepalese Rupee'],
+  ['IDR','روبية إندونيسية','Indonesian Rupiah'],
+  ['CNY','يوان صيني','Chinese Yuan'],
+  ['JPY','ين ياباني','Japanese Yen'],
+  ['CHF','فرنك سويسري','Swiss Franc'],
+  ['CAD','دولار كندي','Canadian Dollar'],
+  ['AUD','دولار أسترالي','Australian Dollar'],
+  ['TRY','ليرة تركية','Turkish Lira'],
+  ['JOD','دينار أردني','Jordanian Dinar'],
+  ['MAD','درهم مغربي','Moroccan Dirham'],
+  ['TND','دينار تونسي','Tunisian Dinar'],
+  ['DZD','دينار جزائري','Algerian Dinar'],
+  ['LBP','ليرة لبنانية','Lebanese Pound'],
+  ['IQD','دينار عراقي','Iraqi Dinar'],
+  ['YER','ريال يمني','Yemeni Rial'],
+  ['SDG','جنيه سوداني','Sudanese Pound']
+];
+var rates = null, ratesDate = '';
+function fillSelects() {
+  var from = document.getElementById('from'), to = document.getElementById('to');
+  var fv = from.value || 'AED', tv = to.value || 'EGP';
+  [from, to].forEach(function(sel) {
+    sel.innerHTML = '';
+    CUR.forEach(function(c) {
+      var o = document.createElement('option');
+      o.value = c[0];
+      o.textContent = c[0] + ' — ' + (lang === 'ar' ? c[1] : c[2]);
+      sel.appendChild(o);
+    });
+  });
+  from.value = fv; to.value = tv;
+}
+function toggleLang() {
+  lang = (lang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.title = (lang === 'ar') ? 'محول عملات الخليج والعالم | أسعار لحظية مجانًا' : 'Gulf & World Currency Converter | Free Daily Rates';
+  document.querySelectorAll('[data-ar]').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+  fillSelects();
+  if (document.getElementById('result').style.display === 'block') convert();
+}
+const fmt=n=>n.toLocaleString(lang==='ar'?'ar-AE':'en-AE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function nameOf(code){var c=CUR.filter(function(x){return x[0]===code;})[0];return c?(lang==='ar'?c[1]:c[2]):code;}
+function convert(){
+  const amount=parseFloat(document.getElementById('amount').value);
+  const from=document.getElementById('from').value;
+  const to=document.getElementById('to').value;
+  const box=document.getElementById('result'); box.style.display='block';
+  if(!(amount>0)){box.innerHTML=(lang==='ar')?'اكتب مبلغ صح أكبر من صفر.':'Please enter an amount greater than zero.';return;}
+  if(!rates){box.innerHTML=(lang==='ar')?'جاري تحميل الأسعار... جرب تاني بعد ثواني.':'Loading rates... please try again in a few seconds.';return;}
+  const rate=rates[to]/rates[from];
+  const result=amount*rate;
+  box.innerHTML=(lang==='ar')
+    ? '<div class="amount">'+fmt(result)+' '+nameOf(to)+'</div>'+
+      fmt(amount)+' '+nameOf(from)+' = '+fmt(result)+' '+nameOf(to)+'<br>'+
+      'سعر الصرف: 1 '+from+' = '+rate.toFixed(6)+' '+to+'<br>'+
+      'آخر تحديث للأسعار: '+ratesDate
+    : '<div class="amount">'+fmt(result)+' '+nameOf(to)+'</div>'+
+      fmt(amount)+' '+nameOf(from)+' = '+fmt(result)+' '+nameOf(to)+'<br>'+
+      'Exchange rate: 1 '+from+' = '+rate.toFixed(6)+' '+to+'<br>'+
+      'Rates last updated: '+ratesDate;
+}
+document.getElementById('calc').onclick=convert;
+document.getElementById('swapBtn').onclick=function(){
+  var from=document.getElementById('from'), to=document.getElementById('to');
+  var t=from.value; from.value=to.value; to.value=t;
+  if(document.getElementById('result').style.display==='block') convert();
+};
+fillSelects();
+fetch('https://open.er-api.com/v6/latest/USD')
+  .then(function(r){return r.json();})
+  .then(function(d){rates=d.rates;ratesDate=d.time_last_update_utc;})
+  .catch(function(){rates=null;});
+</script>
+</body>
+</html>
