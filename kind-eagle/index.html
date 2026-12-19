@@ -19,6 +19,16 @@
   a.free { background:#e8f6ec; }
   footer { text-align:center; color:#8fa3c8; font-size:13px; margin-top:26px; }
   #langBtn { display:block; margin:0 auto 8px; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 20px; font-size:15px; cursor:pointer; }
+
+  html { scroll-behavior:smooth; }
+  .searchWrap { margin:18px 0 12px; }
+  #searchBox { width:100%; padding:14px 16px; border-radius:999px; border:1px solid #3d5a8f; background:#fff; color:#12233f; font-size:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 8px; }
+  .chips a { text-decoration:none; background:#1d3a6b; color:#fff; border:1px solid #3d5a8f; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; }
+  section.group { scroll-margin-top:16px; }
+  section.group h2 { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .count { font-size:13px; color:#c9d6f2; font-weight:400; white-space:nowrap; }
+  #noResults { display:none; text-align:center; color:#c9d6f2; background:#1d3a6b; border-radius:14px; padding:16px; margin:18px 0; }
 </style>
 </head>
 <body>
@@ -27,14 +37,23 @@
   <h1 data-ar="أهلًا بيك 👋" data-en="Welcome 👋">أهلًا بيك 👋</h1>
   <p class="sub" data-ar="كل منتجاتي وأدواتي المجانية في مكان واحد" data-en="All my products and free tools in one place">كل منتجاتي وأدواتي المجانية في مكان واحد</p>
 
-  <h2 data-ar="🆓 أدوات مجانية" data-en="🆓 Free tools">🆓 أدوات مجانية</h2>
+<div class="searchWrap">
+    <input type="search" id="searchBox" data-ph-ar="🔎 ابحث عن أداة… | Search tools…" data-ph-en="🔎 Search tools… | ابحث عن أداة…" placeholder="🔎 ابحث عن أداة… | Search tools…" oninput="filterCards()">
+  </div>
+  <nav class="chips" aria-label="Tool groups">
+    <a href="#jobs" data-ar="💼 شغل ورواتب الخليج | Gulf Jobs & Salaries" data-en="💼 Gulf Jobs & Salaries | شغل ورواتب الخليج">💼 شغل ورواتب الخليج | Gulf Jobs & Salaries</a> <a href="#docs" data-ar="🧾 أوراق ومكتب | Documents & Office" data-en="🧾 Documents & Office | أوراق ومكتب">🧾 أوراق ومكتب | Documents & Office</a> <a href="#daily" data-ar="🧮 حاسبات يومية | Everyday Calculators" data-en="🧮 Everyday Calculators | حاسبات يومية">🧮 حاسبات يومية | Everyday Calculators</a> <a href="#kids" data-ar="🎨 أطفال وتعليم | Kids & Education" data-en="🎨 Kids & Education | أطفال وتعليم">🎨 أطفال وتعليم | Kids & Education</a> <a href="#paid" data-ar="💳 منتجات مدفوعة | Paid Products" data-en="💳 Paid Products | منتجات مدفوعة">💳 منتجات مدفوعة | Paid Products</a>
+  </nav>
+  <p class="sub" data-ar="🆓 35 أداة مجانية في 4 مجموعات | 35 free tools in 4 groups" data-en="🆓 35 free tools in 4 groups | 35 أداة مجانية في 4 مجموعات">🆓 35 أداة مجانية في 4 مجموعات | 35 free tools in 4 groups</p>
+  <div id="noResults" data-ar="مفيش أداة مطابقة، جرّب كلمة تانية | No matching tool, try another word" data-en="No matching tool, try another word | مفيش أداة مطابقة، جرّب كلمة تانية">مفيش أداة مطابقة، جرّب كلمة تانية | No matching tool, try another word</div>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/">
+<section class="group" id="jobs">
+  <h2><span data-ar="💼 شغل ورواتب الخليج | Gulf Jobs & Salaries" data-en="💼 Gulf Jobs & Salaries | شغل ورواتب الخليج">💼 شغل ورواتب الخليج | Gulf Jobs & Salaries</span><span class="count" data-ar="13 أدوات مجانية" data-en="13 free tools">13 أدوات مجانية</span></h2>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/">
     <strong data-ar="منشئ سيرة ذاتية مجاني" data-en="Free CV Builder">منشئ سيرة ذاتية مجاني</strong>
     <span data-ar="اعمل CV متوافق مع أنظمة ATS وحمّله PDF، من غير تسجيل." data-en="Build an ATS-friendly CV and download it as PDF, no signup needed.">اعمل CV متوافق مع أنظمة ATS وحمّله PDF، من غير تسجيل.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/gratuity/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/gratuity/">
     <strong data-ar="حاسبة مكافأة نهاية الخدمة في الإمارات" data-en="UAE End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في الإمارات</strong>
     <span data-ar="احسب مكافأتك بالعربي في ثواني على حسب راتبك الأساسي وسنين شغلك." data-en="Calculate your gratuity in seconds from your basic salary and years of service.">احسب مكافأتك بالعربي في ثواني على حسب راتبك الأساسي وسنين شغلك.</span>
   </a>
@@ -44,190 +63,198 @@
     <span data-ar="احسب مكافأتك بالعربي في ثواني حسب المادتين 84 و85، مع نسبة الاستقالة." data-en="Calculate your award in seconds under Articles 84 and 85, including the resignation share.">احسب مكافأتك بالعربي في ثواني حسب المادتين 84 و85، مع نسبة الاستقالة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/leave/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/qatar-gratuity/">
+    <strong data-ar="حاسبة مكافأة نهاية الخدمة في قطر" data-en="Qatar End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في قطر</strong>
+    <span data-ar="احسب مكافأتك حسب المادة 54: 21 يوم من آخر راتب أساسي عن كل سنة خدمة." data-en="Calculate your gratuity under Article 54: 21 days of last basic salary per year of service.">احسب مكافأتك حسب المادة 54: 21 يوم من آخر راتب أساسي عن كل سنة خدمة.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/kuwait-gratuity/">
+    <strong data-ar="حاسبة مكافأة نهاية الخدمة في الكويت" data-en="Kuwait End-of-Service Indemnity Calculator">حاسبة مكافأة نهاية الخدمة في الكويت</strong>
+    <span data-ar="احسب مكافأتك حسب المواد 51 إلى 53، مع نسب الاستقالة وحد أقصى راتب سنة ونصف." data-en="Calculate your indemnity under Articles 51-53, including resignation shares and the 18-month cap.">احسب مكافأتك حسب المواد 51 إلى 53، مع نسب الاستقالة وحد أقصى راتب سنة ونصف.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/oman-gratuity/">
+    <strong data-ar="حاسبة مكافأة نهاية الخدمة في عُمان" data-en="Oman End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في عُمان</strong>
+    <span data-ar="راتب أساسي شهر عن كل سنة حسب المادة 61، مع حساب خدمة ما قبل يوليو 2023 بالقانون القديم." data-en="One month of basic wage per year under Article 61, including pre-July 2023 service under the old law.">راتب أساسي شهر عن كل سنة حسب المادة 61، مع حساب خدمة ما قبل يوليو 2023 بالقانون القديم.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/bahrain-gratuity/">
+    <strong data-ar="حاسبة مكافأة نهاية الخدمة في البحرين" data-en="Bahrain End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في البحرين</strong>
+    <span data-ar="نصف راتب أول 3 سنين وراتب شهر بعدها، مع توضيح مين يدفع: صاحب العمل ولا التأمين الاجتماعي." data-en="Half a month for the first 3 years and one month after, showing who pays: employer or SIO.">نصف راتب أول 3 سنين وراتب شهر بعدها، مع توضيح مين يدفع: صاحب العمل ولا التأمين الاجتماعي.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/saudi-salary/">
+    <strong data-ar="حاسبة صافي الراتب في السعودية" data-en="Saudi Net Salary Calculator">حاسبة صافي الراتب في السعودية</strong>
+    <span data-ar="احسب صافي راتبك بعد خصم التأمينات GOSI، مع الفرق بين المسجلين قبل وبعد يوليو 2024." data-en="Calculate your net salary after GOSI, including the pre/post July 2024 registration difference.">احسب صافي راتبك بعد خصم التأمينات GOSI، مع الفرق بين المسجلين قبل وبعد يوليو 2024.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/uae-salary/">
+    <strong data-ar="حاسبة صافي الراتب في الإمارات" data-en="UAE Net Salary Calculator">حاسبة صافي الراتب في الإمارات</strong>
+    <span data-ar="صافي راتب الوافد من غير خصم، وخصم معاشات المواطن 5% أو 11% حسب تاريخ التحاقه بالعمل." data-en="Expat net pay with no deduction, and UAE national pension at 5% or 11% by joining date.">صافي راتب الوافد من غير خصم، وخصم معاشات المواطن 5% أو 11% حسب تاريخ التحاقه بالعمل.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/leave/">
     <strong data-ar="حاسبة إجازات الإمارات" data-en="UAE Annual Leave Calculator">حاسبة إجازات الإمارات</strong>
     <span data-ar="احسب رصيد إجازتك السنوية ومقابلها المادي حسب قانون العمل." data-en="Calculate your annual leave balance and its cash value under UAE labour law.">احسب رصيد إجازتك السنوية ومقابلها المادي حسب قانون العمل.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/invoice/">
-    <strong data-ar="مولد فواتير مجاني" data-en="Free Invoice Generator">مولد فواتير مجاني</strong>
-    <span data-ar="اعمل فاتورة احترافية بالعربي أو الإنجليزي مع ضريبة القيمة المضافة وحمّلها PDF." data-en="Create a professional invoice in Arabic or English with VAT and save it as PDF.">اعمل فاتورة احترافية بالعربي أو الإنجليزي مع ضريبة القيمة المضافة وحمّلها PDF.</span>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/saudi-leave/">
+    <strong data-ar="حاسبة الإجازة السنوية في السعودية" data-en="Saudi Annual Leave Calculator">حاسبة الإجازة السنوية في السعودية</strong>
+    <span data-ar="استحقاقك 21 أو 30 يوم حسب سنين خدمتك، وقيمة أيام الإجازة غير المستخدمة." data-en="Your 21 or 30 day entitlement by years of service, and the value of unused leave days.">استحقاقك 21 أو 30 يوم حسب سنين خدمتك، وقيمة أيام الإجازة غير المستخدمة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/coloring-name/">
-    <strong data-ar="صفحة تلوين باسم طفلك" data-en="Kids Name Coloring Page">صفحة تلوين باسم طفلك</strong>
-    <span data-ar="اكتب اسم طفلك واطبع صفحة تلوين مخصوصة ليه مجانًا." data-en="Type your child's name and print a free personalized coloring page.">اكتب اسم طفلك واطبع صفحة تلوين مخصوصة ليه مجانًا.</span>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/overtime/">
+    <strong data-ar="حاسبة الراتب بالساعة والأوفرتايم" data-en="Hourly Wage & Overtime Calculator">حاسبة الراتب بالساعة والأوفرتايم</strong>
+    <span data-ar="أجر ساعتك وقيمة الأوفرتايم العادي والليلي بمعاملات تقدر تعدلها حسب بلدك." data-en="Your hourly wage and ordinary/night overtime pay with multipliers you can adjust for your country.">أجر ساعتك وقيمة الأوفرتايم العادي والليلي بمعاملات تقدر تعدلها حسب بلدك.</span>
   </a>
 
 <a class="card free" href="https://minazaherzaky.github.io/cv-builder/resignation/">
     <strong data-ar="مولد خطاب استقالة" data-en="Resignation Letter Generator">مولد خطاب استقالة</strong>
     <span data-ar="اعمل خطاب استقالة احترافي بالعربي أو الإنجليزي في دقيقة وحمّله PDF." data-en="Create a professional resignation letter in Arabic or English in a minute and save it as PDF.">اعمل خطاب استقالة احترافي بالعربي أو الإنجليزي في دقيقة وحمّله PDF.</span>
   </a>
+  </section>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/currency/">
-    <strong data-ar="محول عملات الخليج والعالم" data-en="Gulf & World Currency Converter">محول عملات الخليج والعالم</strong>
-    <span data-ar="حوّل بين عملات الخليج والدولار واليورو وأشهر العملات العالمية بأسعار محدثة يوميًا." data-en="Convert between Gulf currencies, the dollar, the euro, and top world currencies with daily rates.">حوّل بين عملات الخليج والدولار واليورو وأشهر العملات العالمية بأسعار محدثة يوميًا.</span>
+<section class="group" id="docs">
+  <h2><span data-ar="🧾 أوراق ومكتب | Documents & Office" data-en="🧾 Documents & Office | أوراق ومكتب">🧾 أوراق ومكتب | Documents & Office</span><span class="count" data-ar="9 أدوات مجانية" data-en="9 free tools">9 أدوات مجانية</span></h2>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/invoice/">
+    <strong data-ar="مولد فواتير مجاني" data-en="Free Invoice Generator">مولد فواتير مجاني</strong>
+    <span data-ar="اعمل فاتورة احترافية بالعربي أو الإنجليزي مع ضريبة القيمة المضافة وحمّلها PDF." data-en="Create a professional invoice in Arabic or English with VAT and save it as PDF.">اعمل فاتورة احترافية بالعربي أو الإنجليزي مع ضريبة القيمة المضافة وحمّلها PDF.</span>
   </a>
 
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/saudi-salary/">
-    <strong data-ar="حاسبة صافي الراتب في السعودية" data-en="Saudi Net Salary Calculator">حاسبة صافي الراتب في السعودية</strong>
-    <span data-ar="احسب صافي راتبك بعد خصم التأمينات GOSI، مع الفرق بين المسجلين قبل وبعد يوليو 2024." data-en="Calculate your net salary after GOSI, including the pre/post July 2024 registration difference.">احسب صافي راتبك بعد خصم التأمينات GOSI، مع الفرق بين المسجلين قبل وبعد يوليو 2024.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/qatar-gratuity/">
-    <strong data-ar="حاسبة مكافأة نهاية الخدمة في قطر" data-en="Qatar End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في قطر</strong>
-    <span data-ar="احسب مكافأتك حسب المادة 54: 21 يوم من آخر راتب أساسي عن كل سنة خدمة." data-en="Calculate your gratuity under Article 54: 21 days of last basic salary per year of service.">احسب مكافأتك حسب المادة 54: 21 يوم من آخر راتب أساسي عن كل سنة خدمة.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/qr/">
-    <strong data-ar="مولد QR Code مجاني" data-en="Free QR Code Generator">مولد QR Code مجاني</strong>
-    <span data-ar="اعمل QR لأي لينك أو نص أو واتساب وحمّله PNG، من غير ما بياناتك تطلع بره جهازك." data-en="Create a QR code for any link, text, or WhatsApp and download it as PNG, with your data staying on your device.">اعمل QR لأي لينك أو نص أو واتساب وحمّله PNG، من غير ما بياناتك تطلع بره جهازك.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/vat/">
-    <strong data-ar="حاسبة ضريبة القيمة المضافة" data-en="VAT Calculator">حاسبة ضريبة القيمة المضافة</strong>
-    <span data-ar="ضيف الضريبة أو استخرجها بنسب الخليج: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%." data-en="Add or extract VAT at Gulf rates: UAE and Oman 5%, Saudi Arabia 15%, Bahrain 10%.">ضيف الضريبة أو استخرجها بنسب الخليج: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/kuwait-gratuity/">
-    <strong data-ar="حاسبة مكافأة نهاية الخدمة في الكويت" data-en="Kuwait End-of-Service Indemnity Calculator">حاسبة مكافأة نهاية الخدمة في الكويت</strong>
-    <span data-ar="احسب مكافأتك حسب المواد 51 إلى 53، مع نسب الاستقالة وحد أقصى راتب سنة ونصف." data-en="Calculate your indemnity under Articles 51-53, including resignation shares and the 18-month cap.">احسب مكافأتك حسب المواد 51 إلى 53، مع نسب الاستقالة وحد أقصى راتب سنة ونصف.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/oman-gratuity/">
-    <strong data-ar="حاسبة مكافأة نهاية الخدمة في عُمان" data-en="Oman End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في عُمان</strong>
-    <span data-ar="راتب أساسي شهر عن كل سنة حسب المادة 61، مع حساب خدمة ما قبل يوليو 2023 بالقانون القديم." data-en="One month of basic wage per year under Article 61, including pre-July 2023 service under the old law.">راتب أساسي شهر عن كل سنة حسب المادة 61، مع حساب خدمة ما قبل يوليو 2023 بالقانون القديم.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/bahrain-gratuity/">
-    <strong data-ar="حاسبة مكافأة نهاية الخدمة في البحرين" data-en="Bahrain End-of-Service Gratuity Calculator">حاسبة مكافأة نهاية الخدمة في البحرين</strong>
-    <span data-ar="نصف راتب أول 3 سنين وراتب شهر بعدها، مع توضيح مين يدفع: صاحب العمل ولا التأمين الاجتماعي." data-en="Half a month for the first 3 years and one month after, showing who pays: employer or SIO.">نصف راتب أول 3 سنين وراتب شهر بعدها، مع توضيح مين يدفع: صاحب العمل ولا التأمين الاجتماعي.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/saudi-leave/">
-    <strong data-ar="حاسبة الإجازة السنوية في السعودية" data-en="Saudi Annual Leave Calculator">حاسبة الإجازة السنوية في السعودية</strong>
-    <span data-ar="استحقاقك 21 أو 30 يوم حسب سنين خدمتك، وقيمة أيام الإجازة غير المستخدمة." data-en="Your 21 or 30 day entitlement by years of service, and the value of unused leave days.">استحقاقك 21 أو 30 يوم حسب سنين خدمتك، وقيمة أيام الإجازة غير المستخدمة.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/overtime/">
-    <strong data-ar="حاسبة الراتب بالساعة والأوفرتايم" data-en="Hourly Wage & Overtime Calculator">حاسبة الراتب بالساعة والأوفرتايم</strong>
-    <span data-ar="أجر ساعتك وقيمة الأوفرتايم العادي والليلي بمعاملات تقدر تعدلها حسب بلدك." data-en="Your hourly wage and ordinary/night overtime pay with multipliers you can adjust for your country.">أجر ساعتك وقيمة الأوفرتايم العادي والليلي بمعاملات تقدر تعدلها حسب بلدك.</span>
-  </a>
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/uae-salary/">
-    <strong data-ar="حاسبة صافي الراتب في الإمارات" data-en="UAE Net Salary Calculator">حاسبة صافي الراتب في الإمارات</strong>
-    <span data-ar="صافي راتب الوافد من غير خصم، وخصم معاشات المواطن 5% أو 11% حسب تاريخ التحاقه بالعمل." data-en="Expat net pay with no deduction, and UAE national pension at 5% or 11% by joining date.">صافي راتب الوافد من غير خصم، وخصم معاشات المواطن 5% أو 11% حسب تاريخ التحاقه بالعمل.</span>
-  </a>
-
-
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/quotation/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/quotation/">
     <strong data-ar="مولد عرض سعر مجاني" data-en="Free Quotation Generator">مولد عرض سعر مجاني</strong>
     <span data-ar="اعمل عرض سعر احترافي بالبنود وضريبة القيمة المضافة واطبعه PDF." data-en="Create a professional quotation with items and VAT and save it as PDF.">اعمل عرض سعر احترافي بالبنود وضريبة القيمة المضافة واطبعه PDF.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/receipt/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/receipt/">
     <strong data-ar="مولد إيصال استلام" data-en="Payment Receipt Generator">مولد إيصال استلام</strong>
     <span data-ar="اعمل إيصال استلام مبلغ جاهز للطباعة بالعربي أو الإنجليزي." data-en="Create a printable payment receipt in Arabic or English.">اعمل إيصال استلام مبلغ جاهز للطباعة بالعربي أو الإنجليزي.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/leave-request/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/leave-request/">
     <strong data-ar="مولد خطاب طلب إجازة" data-en="Leave Request Letter Generator">مولد خطاب طلب إجازة</strong>
     <span data-ar="طلب إجازة سنوية أو مرضية أو طارئة احترافي في دقيقة." data-en="A professional annual, sick, or emergency leave request in a minute.">طلب إجازة سنوية أو مرضية أو طارئة احترافي في دقيقة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/experience-certificate/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/experience-certificate/">
     <strong data-ar="مولد شهادة خبرة" data-en="Experience Certificate Generator">مولد شهادة خبرة</strong>
     <span data-ar="قالب شهادة خبرة احترافي بالعربي أو الإنجليزي جاهز للطباعة." data-en="A professional printable experience certificate template in Arabic or English.">قالب شهادة خبرة احترافي بالعربي أو الإنجليزي جاهز للطباعة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/salary-certificate/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/salary-certificate/">
     <strong data-ar="مولد خطاب تعريف بالراتب" data-en="Salary Certificate Generator">مولد خطاب تعريف بالراتب</strong>
     <span data-ar="خطاب تعريف بالراتب بالأساسي والبدلات، جاهز للطباعة." data-en="A salary certificate letter with basic salary and allowances, ready to print.">خطاب تعريف بالراتب بالأساسي والبدلات، جاهز للطباعة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/word-counter/">
-    <strong data-ar="عداد الكلمات والحروف" data-en="Word & Character Counter">عداد الكلمات والحروف</strong>
-    <span data-ar="كلمات وحروف وجمل وفقرات ووقت قراءة للنص العربي والإنجليزي." data-en="Words, characters, sentences, paragraphs, and reading time for Arabic and English text.">كلمات وحروف وجمل وفقرات ووقت قراءة للنص العربي والإنجليزي.</span>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/qr/">
+    <strong data-ar="مولد QR Code مجاني" data-en="Free QR Code Generator">مولد QR Code مجاني</strong>
+    <span data-ar="اعمل QR لأي لينك أو نص أو واتساب وحمّله PNG، من غير ما بياناتك تطلع بره جهازك." data-en="Create a QR code for any link, text, or WhatsApp and download it as PNG, with your data staying on your device.">اعمل QR لأي لينك أو نص أو واتساب وحمّله PNG، من غير ما بياناتك تطلع بره جهازك.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/tafqeet/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/tafqeet/">
     <strong data-ar="تفقيط الأرقام إلى كلمات" data-en="Number to Words (Tafqeet)">تفقيط الأرقام إلى كلمات</strong>
     <span data-ar="حوّل المبلغ لكلمات بالعربي والإنجليزي للشيكات والعقود بعملات الخليج." data-en="Convert amounts to Arabic and English words for cheques and contracts in Gulf currencies.">حوّل المبلغ لكلمات بالعربي والإنجليزي للشيكات والعقود بعملات الخليج.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/discount/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/word-counter/">
+    <strong data-ar="عداد الكلمات والحروف" data-en="Word & Character Counter">عداد الكلمات والحروف</strong>
+    <span data-ar="كلمات وحروف وجمل وفقرات ووقت قراءة للنص العربي والإنجليزي." data-en="Words, characters, sentences, paragraphs, and reading time for Arabic and English text.">كلمات وحروف وجمل وفقرات ووقت قراءة للنص العربي والإنجليزي.</span>
+  </a>
+  </section>
+
+<section class="group" id="daily">
+  <h2><span data-ar="🧮 حاسبات يومية | Everyday Calculators" data-en="🧮 Everyday Calculators | حاسبات يومية">🧮 حاسبات يومية | Everyday Calculators</span><span class="count" data-ar="8 أدوات مجانية" data-en="8 free tools">8 أدوات مجانية</span></h2>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/currency/">
+    <strong data-ar="محول عملات الخليج والعالم" data-en="Gulf & World Currency Converter">محول عملات الخليج والعالم</strong>
+    <span data-ar="حوّل بين عملات الخليج والدولار واليورو وأشهر العملات العالمية بأسعار محدثة يوميًا." data-en="Convert between Gulf currencies, the dollar, the euro, and top world currencies with daily rates.">حوّل بين عملات الخليج والدولار واليورو وأشهر العملات العالمية بأسعار محدثة يوميًا.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/vat/">
+    <strong data-ar="حاسبة ضريبة القيمة المضافة" data-en="VAT Calculator">حاسبة ضريبة القيمة المضافة</strong>
+    <span data-ar="ضيف الضريبة أو استخرجها بنسب الخليج: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%." data-en="Add or extract VAT at Gulf rates: UAE and Oman 5%, Saudi Arabia 15%, Bahrain 10%.">ضيف الضريبة أو استخرجها بنسب الخليج: الإمارات وعُمان 5%، السعودية 15%، البحرين 10%.</span>
+  </a>
+
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/discount/">
     <strong data-ar="حاسبة الخصم والنسبة المئوية" data-en="Discount & Percentage Calculator">حاسبة الخصم والنسبة المئوية</strong>
     <span data-ar="السعر بعد الخصم ونسبة من مبلغ ونسبة الزيادة أو النقصان." data-en="Discounted price, percentage of an amount, and percentage change.">السعر بعد الخصم ونسبة من مبلغ ونسبة الزيادة أو النقصان.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/loan/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/loan/">
     <strong data-ar="حاسبة قسط القرض" data-en="Loan Installment Calculator">حاسبة قسط القرض</strong>
     <span data-ar="القسط الشهري وإجمالي الفائدة بالطريقتين الثابتة والمتناقصة." data-en="Monthly installment and total interest, flat or reducing balance.">القسط الشهري وإجمالي الفائدة بالطريقتين الثابتة والمتناقصة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/units/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/units/">
     <strong data-ar="محول الوحدات" data-en="Unit Converter">محول الوحدات</strong>
     <span data-ar="طول ووزن وحرارة ومساحة وحجم وسرعة بين الوحدات الشائعة." data-en="Length, weight, temperature, area, volume, and speed conversions.">طول ووزن وحرارة ومساحة وحجم وسرعة بين الوحدات الشائعة.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/age/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/age/">
     <strong data-ar="حاسبة العمر" data-en="Age Calculator">حاسبة العمر</strong>
     <span data-ar="عمرك بالسنوات والشهور والأيام وعيد ميلادك القادم ويوم ولادتك." data-en="Your age in years, months, and days, next birthday, and birth weekday.">عمرك بالسنوات والشهور والأيام وعيد ميلادك القادم ويوم ولادتك.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/bmi/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/bmi/">
     <strong data-ar="حاسبة مؤشر كتلة الجسم BMI" data-en="BMI Calculator">حاسبة مؤشر كتلة الجسم BMI</strong>
     <span data-ar="مؤشر كتلة جسمك وتصنيفه ونطاق الوزن الصحي لطولك." data-en="Your body mass index, category, and healthy weight range.">مؤشر كتلة جسمك وتصنيفه ونطاق الوزن الصحي لطولك.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/zakat/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/zakat/">
     <strong data-ar="حاسبة زكاة المال" data-en="Zakat Calculator">حاسبة زكاة المال</strong>
     <span data-ar="النقد والذهب والفضة وعروض التجارة بعد الديون، مقارنة بالنصاب وزكاة 2.5%." data-en="Cash, gold, silver, and trade goods after debts, against the nisab at 2.5%.">النقد والذهب والفضة وعروض التجارة بعد الديون، مقارنة بالنصاب وزكاة 2.5%.</span>
   </a>
+  </section>
 
+<section class="group" id="kids">
+  <h2><span data-ar="🎨 أطفال وتعليم | Kids & Education" data-en="🎨 Kids & Education | أطفال وتعليم">🎨 أطفال وتعليم | Kids & Education</span><span class="count" data-ar="5 أدوات مجانية" data-en="5 free tools">5 أدوات مجانية</span></h2>
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/coloring-name/">
+    <strong data-ar="صفحة تلوين باسم طفلك" data-en="Kids Name Coloring Page">صفحة تلوين باسم طفلك</strong>
+    <span data-ar="اكتب اسم طفلك واطبع صفحة تلوين مخصوصة ليه مجانًا." data-en="Type your child's name and print a free personalized coloring page.">اكتب اسم طفلك واطبع صفحة تلوين مخصوصة ليه مجانًا.</span>
+  </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/letters-tracing/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/letters-tracing/">
     <strong data-ar="صفحة تتبع الحروف العربية" data-en="Arabic Letters Tracing Sheet">صفحة تتبع الحروف العربية</strong>
     <span data-ar="اختار حرف أو الحروف الـ28 كلها واطبع صفحة تتبع وتدريب لطفلك." data-en="Pick one letter or all 28 and print a tracing and practice sheet for your child.">اختار حرف أو الحروف الـ28 كلها واطبع صفحة تتبع وتدريب لطفلك.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/kids-certificate/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/kids-certificate/">
     <strong data-ar="شهادة تقدير للأطفال" data-en="Kids Appreciation Certificate">شهادة تقدير للأطفال</strong>
     <span data-ar="شهادة ملونة باسم طفلك وإنجازه، جاهزة للطباعة والتشجيع." data-en="A colorful certificate with your child's name and achievement, ready to print.">شهادة ملونة باسم طفلك وإنجازه، جاهزة للطباعة والتشجيع.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/multiplication/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/multiplication/">
     <strong data-ar="جدول الضرب للطباعة" data-en="Printable Multiplication Table">جدول الضرب للطباعة</strong>
     <span data-ar="جدول ضرب 1-12 كامل، أو صفحة تدريب بفراغات يكملها طفلك." data-en="Full 1-12 multiplication table, or a practice sheet with blanks to fill in.">جدول ضرب 1-12 كامل، أو صفحة تدريب بفراغات يكملها طفلك.</span>
   </a>
 
-  <a class="card free" href="https://minazaherzaky.github.io/cv-builder/numbers-coloring/">
+<a class="card free" href="https://minazaherzaky.github.io/cv-builder/numbers-coloring/">
     <strong data-ar="صفحة تلوين أرقام للأطفال" data-en="Numbers Coloring Page for Kids">صفحة تلوين أرقام للأطفال</strong>
     <span data-ar="رقم كبير للتلوين مع أشكال للعدّ، من 1 لـ10." data-en="A big number to color with shapes to count, from 1 to 10.">رقم كبير للتلوين مع أشكال للعدّ، من 1 لـ10.</span>
   </a>
+  </section>
 
-  <h2 data-ar="💳 أدوات ومنتجات مدفوعة" data-en="💳 Paid products">💳 أدوات ومنتجات مدفوعة</h2>
-
-  <a class="card" href="https://payhip.com/b/gfXTA">
+<section class="group" id="paid">
+  <h2><span data-ar="💳 منتجات مدفوعة | Paid Products" data-en="💳 Paid Products | منتجات مدفوعة">💳 منتجات مدفوعة | Paid Products</span></h2>
+<a class="card" href="https://payhip.com/b/gfXTA">
     <strong data-ar="🎄 كتاب تلوين وأنشطة الكريسماس للأطفال" data-en="🎄 Arabic Christmas Coloring & Activity Book for Kids">🎄 كتاب تلوين وأنشطة الكريسماس للأطفال</strong>
     <span><span data-ar="30 صفحة بالعربي للأطفال من 3 لـ7 سنين، جاهز للطباعة في البيت أو الحضانة أو خدمة الأطفال." data-en="30 Arabic pages for kids ages 3-7, ready to print at home, nursery, or kids ministry.">30 صفحة بالعربي للأطفال من 3 لـ7 سنين، جاهز للطباعة في البيت أو الحضانة أو خدمة الأطفال.</span> <span class="price">4.99$</span></span>
   </a>
 
-  <a class="card" href="https://payhip.com/b/DPqG1">
+<a class="card" href="https://payhip.com/b/DPqG1">
     <strong data-ar="🔤 كتاب الحروف العربية للأطفال" data-en="🔤 Arabic Alphabet Coloring & Tracing Book">🔤 كتاب الحروف العربية للأطفال</strong>
     <span><span data-ar="تلوين وتتبع الحروف العربية الـ28 وأرقام 1-10 للأطفال من 3 لـ7 سنين، 38 صفحة جاهزة للطباعة." data-en="Color and trace all 28 Arabic letters and numbers 1-10, ages 3-7, 38 printable pages.">تلوين وتتبع الحروف العربية الـ28 وأرقام 1-10 للأطفال من 3 لـ7 سنين، 38 صفحة جاهزة للطباعة.</span> <span class="price">4.99$</span></span>
   </a>
 
-  <a class="card" href="https://payhip.com/b/GSdse">
+<a class="card" href="https://payhip.com/b/GSdse">
     <strong data-ar="🌙 جمّول في رمضان" data-en="🌙 Jammool in Ramadan">🌙 جمّول في رمضان</strong>
     <span><span data-ar="كتاب تلوين وأنشطة رمضان والعيد للأطفال من 3 لـ7 سنين مع جمّول الجمل، 31 صفحة جاهزة للطباعة." data-en="Ramadan and Eid coloring and activity book for kids ages 3-7 with Jammool the camel, 31 printable pages.">كتاب تلوين وأنشطة رمضان والعيد للأطفال من 3 لـ7 سنين مع جمّول الجمل، 31 صفحة جاهزة للطباعة.</span> <span class="price">5.99$</span></span>
   </a>
 
-  <a class="card" href="https://payhip.com/b/hOgeP">
+<a class="card" href="https://payhip.com/b/hOgeP">
     <strong data-ar="💼 باقة CV احترافية للخليج" data-en="💼 Gulf CV Pro Pack">💼 باقة CV احترافية للخليج</strong>
     <span><span data-ar="قوالب ATS وأمثلة جاهزة للكول سنتر والمبيعات والإدارة، وكلمات مفتاحية وأسئلة مقابلة." data-en="ATS templates and ready examples for call center, sales, and admin, plus keywords and interview questions.">قوالب ATS وأمثلة جاهزة للكول سنتر والمبيعات والإدارة، وكلمات مفتاحية وأسئلة مقابلة.</span> <span class="price">4.99$</span></span>
   </a>
+  </section>
 
   <footer data-ar="Kind_Eagle · منتجات رقمية وأدوات مجانية" data-en="Kind_Eagle · Digital products and free tools">Kind_Eagle · منتجات رقمية وأدوات مجانية</footer>
 </main>
@@ -241,6 +268,25 @@
       el.textContent = el.getAttribute('data-' + lang);
     });
     document.getElementById('langBtn').textContent = (lang === 'ar') ? 'English' : 'العربية';
+    var sb=document.getElementById('searchBox'); sb.placeholder=sb.getAttribute('data-ph-'+lang);
+    filterCards();
+  }
+
+  function norm(t){return (t||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/إ|أ|آ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();}
+  function filterCards(){
+    var q=norm(document.getElementById('searchBox').value);
+    var any=false;
+    document.querySelectorAll('section.group').forEach(function(sec){
+      var visible=0;
+      sec.querySelectorAll('a.card').forEach(function(card){
+        var hay=card.textContent+' '+Array.from(card.querySelectorAll('[data-ar],[data-en]')).map(function(e){return e.getAttribute('data-ar')+' '+e.getAttribute('data-en');}).join(' ');
+        var show=!q || norm(hay).indexOf(q)>-1;
+        card.style.display=show?'block':'none';
+        if(show){visible++; any=true;}
+      });
+      sec.style.display=visible?'block':'none';
+    });
+    document.getElementById('noResults').style.display=any?'none':'block';
   }
 </script>
 </body>
