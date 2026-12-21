@@ -42,6 +42,13 @@ button.sw[style*="#1f8a5b"]{background:#1f8a5b!important}
 button.sw[style*="#222"]{background:#222!important}
 button.sw[style*="#8a1f4c"]{background:#8a1f4c!important}
 button.del{background:#fde8e8!important;color:#b00!important;box-shadow:none!important}
+
+/* Mina 2026-12-21: lang button no overlap, LTR placeholders, last button white */
+.hero .lang{position:static!important;display:block;margin:0 auto 12px}
+.hero{padding-top:8px}
+.row>*{min-width:0}
+input,textarea,select{min-width:0}
+input::placeholder,textarea::placeholder{direction:ltr;text-align:left;unicode-bidi:plaintext}
 @media print{.hero{display:none}.wrap{width:auto}}
 </style>
 </head><body>
@@ -88,5 +95,5 @@ $("score").textContent=(en?"Completeness: ":"اكتمال السي في: ")+Math
 function col(c){document.documentElement.style.setProperty("--c",c)}
 function tog(){en=!en;document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";build()}
 build();if(location.hash=="#en")tog();
-</script><script data-goatcounter="https://gulfcvbuilder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>document.getElementById("pb").addEventListener("click",function(){try{window.goatcounter.count({path:"download-pdf",title:"Download PDF click",event:true})}catch(e){}})</script><p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
+</script><script data-goatcounter="https://gulfcvbuilder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>document.getElementById("pb").addEventListener("click",function(){try{window.goatcounter.count({path:"download-pdf",title:"Download PDF click",event:true})}catch(e){}})</script><p style="text-align:center;margin-top:22px"><a href="https://minazaherzaky.github.io/cv-builder/kind-eagle/" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#fff;color:#171a4e;border:2px solid #1bb4b2;text-decoration:none;font-weight:800" data-ar="🧰 كل الأدوات | All Tools" data-en="🧰 All Tools | كل الأدوات">🧰 كل الأدوات | All Tools</a></p>
 </body></html>
