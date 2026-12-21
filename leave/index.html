@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة إجازات الإمارات | UAE Annual Leave Calculator</title>
+<title>حاسبة الإجازات السنوية في الإمارات | Annual Leave Calculator in UAE</title>
 <meta name="description" content="احسب رصيد إجازتك السنوية ومقابلها المادي في الإمارات حسب المادة 29 من قانون العمل.">
 <style>
   * { box-sizing: border-box; }
@@ -34,7 +34,7 @@ p.sub{color:#5b6b7a}.note{color:#6b7a89}a{color:#0b7f7d}#copied{color:#0b7f7d}
 
 <main>
   <button id="langBtn" onclick="toggleLang()">English</button>
-  <h1 data-ar="🏖️ حاسبة إجازات الإمارات" data-en="🏖️ UAE Annual Leave Calculator">🏖️ حاسبة إجازات الإمارات</h1>
+  <h1 data-ar="🏖️ حاسبة الإجازات السنوية في الإمارات" data-en="🏖️ Annual Leave Calculator in UAE">🏖️ حاسبة الإجازات السنوية في الإمارات</h1>
   <p class="sub" data-ar="رصيد إجازتك السنوية ومقابلها المادي حسب المادة 29 من قانون العمل الإماراتي" data-en="Your annual leave balance and its cash value under Article 29 of the UAE Labour Law">رصيد إجازتك السنوية ومقابلها المادي حسب المادة 29 من قانون العمل الإماراتي</p>
 
   <label data-ar="تاريخ بداية الشغل" data-en="Employment start date">تاريخ بداية الشغل</label>
@@ -59,7 +59,7 @@ p.sub{color:#5b6b7a}.note{color:#6b7a89}a{color:#0b7f7d}#copied{color:#0b7f7d}
     lang = (lang === 'ar') ? 'en' : 'ar';
     document.documentElement.lang = lang;
     document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-    document.title = (lang === 'ar') ? 'حاسبة إجازات الإمارات | UAE Annual Leave Calculator' : 'UAE Annual Leave Calculator | حاسبة إجازات الإمارات';
+    document.title = (lang === 'ar') ? 'حاسبة الإجازات السنوية في الإمارات | Annual Leave Calculator in UAE' : 'Annual Leave Calculator in UAE | حاسبة الإجازات السنوية في الإمارات';
     document.querySelectorAll('[data-ar]').forEach(function(el) {
       el.textContent = el.getAttribute('data-' + lang);
     });
